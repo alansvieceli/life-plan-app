@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Spec 005 - Compras com preços (maquete aprovada v5)</title></head>
+<body style="margin:16px;font-family:system-ui;background:#fff">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&display=swap');
+  .lp-wrap { display:flex; gap:28px; flex-wrap:wrap; justify-content:center; }
+  .lp-col { display:flex; flex-direction:column; align-items:center; gap:10px; }
+  .lp-phone { width:340px; height:700px; background:#F6F1E9; border-radius:34px; border:10px solid #2b2a27;
+    box-shadow:0 10px 30px rgba(0,0,0,.25); overflow:hidden; display:flex; flex-direction:column; position:relative;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color:#3B3A36; }
+  .lp-phone * { box-sizing:border-box; }
+  .num { font-variant-numeric: tabular-nums; white-space:nowrap; }
+  .lp-status { height:24px; font-size:11px; color:#8A8578; display:flex; justify-content:space-between; padding:4px 18px 0; flex:none; }
+  .lp-title { font-family:'Fraunces', Georgia, serif; font-weight:600; font-size:24px; line-height:30px; padding:6px 16px 8px; flex:none; }
+  .lp-scroll { flex:1; overflow:auto; padding:0 16px 12px; display:flex; flex-direction:column; gap:8px; }
+  .lp-scroll > * { flex:none; }
+  .lp-tabs { height:58px; flex:none; background:#fff; border-top:1px solid #E2D9C8; display:flex; justify-content:space-around; align-items:center; font-size:12px; font-weight:700; color:#8A8578; }
+  .lp-tabs .on { color:#7C9A7E; }
+  .lp-tabs div { display:flex; flex-direction:column; align-items:center; gap:2px; }
+  .lp-chips { display:flex; gap:6px; flex-wrap:wrap; }
+  .lp-chip { padding:6px 12px; border-radius:16px; background:#EEE7DA; font-size:13px; font-weight:700; }
+  .lp-chip.on { background:#7C9A7E; color:#fff; }
+  .lp-add { display:flex; flex-direction:column; gap:6px; }
+  .lp-add2 { display:flex; gap:6px; align-items:center; }
+  .lp-input { flex:1; min-width:0; min-height:44px; background:#fff; border:1px solid #E2D9C8; border-radius:12px; padding:0 12px; display:flex; align-items:center; color:#8A8578; font-size:16px; font-weight:500; }
+  .lp-plus { width:44px; height:44px; flex:none; border-radius:50%; background:#7C9A7E; color:#fff; display:flex; align-items:center; justify-content:center; font-size:26px; line-height:1; }
+  /* título de grupo: nome encolhe com reticências, subtotal nunca quebra */
+  .lp-group { display:flex; align-items:baseline; gap:12px; margin:8px 0 2px; }
+  .lp-group .n { flex:1; min-width:0; font-family:'Fraunces', Georgia, serif; font-weight:600; font-size:18px; line-height:24px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .lp-group .v { flex:none; font-size:14px; font-weight:700; }
+  /* linha do item: nome ocupa toda a largura; valor desce para a 2ª linha */
+  .lp-row { min-height:44px; background:#fff; border:1px solid #E2D9C8; border-radius:12px; display:flex; align-items:center; padding-left:12px; gap:10px; }
+  .lp-check { width:24px; height:24px; border-radius:50%; border:2px solid #E2D9C8; flex:none; }
+  .lp-check.done { background:#7C9A7E; border-color:#7C9A7E; position:relative; }
+  .lp-check.done::after { content:'✓'; color:#fff; font-size:14px; position:absolute; left:5px; top:1px; }
+  .lp-body { flex:1; min-width:0; padding:8px 0; }
+  .lp-name { font-size:16px; font-weight:700; line-height:22px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .lp-name.done { color:#8A8578; text-decoration:line-through; -webkit-line-clamp:1; }
+  .lp-val { font-size:14px; font-weight:500; line-height:20px; color:#3B3A36; }
+  .lp-val.zero { color:#8A8578; font-style:italic; }
+  .lp-trash { width:44px; height:44px; flex:none; display:flex; align-items:center; justify-content:center; color:#8A8578; }
+  .lp-trash svg, .lp-clear svg { width:20px; height:20px; }
+  /* resumo: total numa linha, casas em lista com valor alinhado à direita */
+  .lp-summary { background:#fff; border:1px solid #E2D9C8; border-radius:16px; padding:14px 16px; }
+  .lp-summary .lbl { font-size:11px; font-weight:800; letter-spacing:.06em; color:#8A8578; text-transform:uppercase; line-height:15px; }
+  .lp-summary .big { font-family:'Fraunces', Georgia, serif; font-weight:600; font-size:28px; line-height:34px; margin:2px 0 6px; }
+  .lp-summary .big small, .lp-footer .r small { font-size:16px; margin-right:3px; }
+  .lp-houses { border-top:1px solid #E2D9C8; padding-top:6px; display:flex; flex-direction:column; }
+  .lp-houses div { display:flex; align-items:baseline; gap:12px; min-height:24px; font-size:14px; line-height:20px; }
+  .lp-houses .hn { flex:1; min-width:0; color:#8A8578; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .lp-houses .hv { font-weight:700; }
+  .lp-clear { align-self:flex-start; min-height:44px; padding:0 12px; border-radius:12px; border:1px solid #E2D9C8; background:#fff; font-size:13px; font-weight:700; display:flex; align-items:center; gap:6px; }
+  /* rodapé B */
+  .lp-footer { flex:none; background:#3B3A36; color:#fff; padding:8px 16px 10px; }
+  .lp-footer .top { display:flex; align-items:baseline; gap:12px; }
+  .lp-footer .l { flex:1; min-width:0; font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; opacity:.8; line-height:15px; }
+  .lp-footer .r { font-family:'Fraunces', Georgia, serif; font-size:22px; line-height:28px; }
+  .lp-footer .s { display:flex; flex-wrap:wrap; column-gap:14px; font-size:12px; line-height:17px; opacity:.8; }
+  .lp-footer .s > span { white-space:nowrap; }
+  .lp-overlay { position:absolute; inset:0; background:rgba(59,58,54,.4); display:flex; align-items:flex-end; }
+  .lp-sheet { background:#F6F1E9; width:100%; border-radius:20px 20px 0 0; padding:16px; display:flex; flex-direction:column; gap:10px; }
+  .lp-sheet .t { font-family:'Fraunces', Georgia, serif; font-size:20px; font-weight:600; display:flex; justify-content:space-between; }
+  .lp-field-l { font-size:11px; font-weight:800; color:#8A8578; text-transform:uppercase; letter-spacing:.05em; margin-bottom:-6px; }
+  .lp-btn { min-height:44px; border-radius:12px; background:#7C9A7E; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; }
+  .lp-btn.del { background:#fff; color:#C0705F; border:1px solid #E2D9C8; }
+  .lp-cap { max-width:340px; font-size:13px; text-align:center; }
+  .lp-fab { position:absolute; right:16px; bottom:74px; width:56px; height:56px; border-radius:28px; background:#7C9A7E; color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:32px; line-height:1; box-shadow:0 4px 10px rgba(0,0,0,.25); }
+  .lp-scroll.fabpad { padding-bottom:80px; }
+  .lp-input.ph { color:#8A8578; }
+</style>
+
+<svg width="0" height="0" style="position:absolute"><symbol id="lp-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></symbol></svg>
+
+<h2>Aba Compras · v5: opção A com botão + para adicionar</h2>
+<p class="subtitle">Os campos de adicionar não ficam mais na tela. O + abre a mesma janela da edição. Responda no terminal.</p>
+
+<div class="lp-wrap">
+  <div class="lp-col">
+    <div class="lp-phone">
+      <div class="lp-status"><span>9:41</span><span>▮▮▮ 82%</span></div>
+      <div class="lp-title">Compras</div>
+      <div class="lp-scroll fabpad">        <div class="lp-summary">
+          <div class="lbl">Falta comprar</div>
+          <div class="big num"><small>R$</small>187.542,88</div>
+          <div class="lp-houses">
+            <div><span class="hn">Casa 1</span><span class="hv num">R$ 120.098,89</span></div>
+            <div><span class="hn">Casa 2</span><span class="hv num">R$ 67.443,99</span></div>
+          </div>
+        </div>
+<div class="lp-chips"><span class="lp-chip on">Todas</span><span class="lp-chip">Casa 1</span><span class="lp-chip">Casa 2</span></div>
+<div class="lp-group"><span class="n">Casa 1</span><span class="v num">R$ 120.098,89</span></div>
+<div class="lp-row"><span class="lp-check"></span><div class="lp-body"><div class="lp-name">Geladeira frost free duplex 480 L</div><div class="lp-val num">R$ 99.999,99</div></div><span class="lp-trash"><svg><use href="#lp-trash"/></svg></span></div>
+<div class="lp-row"><span class="lp-check"></span><div class="lp-body"><div class="lp-name">Filtro de água</div><div class="lp-val num">R$ 20.098,90</div></div><span class="lp-trash"><svg><use href="#lp-trash"/></svg></span></div>
+<div class="lp-row"><span class="lp-check"></span><div class="lp-body"><div class="lp-name">Lâmpada</div><div class="lp-val zero">Sem preço</div></div><span class="lp-trash"><svg><use href="#lp-trash"/></svg></span></div>
+<div class="lp-row"><span class="lp-check done"></span><div class="lp-body"><div class="lp-name done">Detergente</div></div><span class="lp-trash"><svg><use href="#lp-trash"/></svg></span></div>
+<div class="lp-group"><span class="n">Casa 2</span><span class="v num">R$ 67.443,99</span></div>
+<div class="lp-row"><span class="lp-check"></span><div class="lp-body"><div class="lp-name">Sofá retrátil 3 lugares</div><div class="lp-val num">R$ 67.443,99</div></div><span class="lp-trash"><svg><use href="#lp-trash"/></svg></span></div>
+<div class="lp-clear"><svg><use href="#lp-trash"/></svg>Limpar comprados</div></div>
+      <div class="lp-fab">+</div>
+      <div class="lp-tabs"><div>📅<span>Semana</span></div><div class="on">🛒<span>Compras</span></div><div>🧊<span>3D</span></div><div>⚙️<span>Manutenção</span></div></div>
+    </div>
+    <div class="lp-cap"><b>A, sem os campos fixos.</b> A linha de adicionar e a escolha de casa saíram da tela. O botão + no canto (o mesmo da aba Semana) abre a janela «Novo item».</div>
+  </div>
+  <div class="lp-col">
+    <div class="lp-phone">
+      <div class="lp-status"><span>9:41</span><span>▮▮▮ 82%</span></div>
+      <div class="lp-title">Compras</div>
+      <div class="lp-scroll fabpad">        <div class="lp-summary">
+          <div class="lbl">Falta comprar</div>
+          <div class="big num"><small>R$</small>287.542,87</div>
+          <div class="lp-houses">
+            <div><span class="hn">Casa 1</span><span class="hv num">R$ 120.098,89</span></div>
+            <div><span class="hn">Casa 2</span><span class="hv num">R$ 67.443,99</span></div>
+            <div><span class="hn">Casa da praia em Garopaba</span><span class="hv num">R$ 99.999,99</span></div>
+            <div><span class="hn">Casa 4</span><span class="hv num">R$ 0,00</span></div>
+          </div>
+        </div>
+<div class="lp-chips"><span class="lp-chip on">Todas</span><span class="lp-chip">Casa 1</span><span class="lp-chip">Casa 2</span><span class="lp-chip">Casa da praia em Garopaba</span><span class="lp-chip">Casa 4</span></div>
+<div class="lp-row"><span class="lp-check"></span><div class="lp-body"><div class="lp-name">Geladeira frost free duplex 480 L</div><div class="lp-val num">R$ 99.999,99</div></div><span class="lp-trash"><svg><use href="#lp-trash"/></svg></span></div></div>
+      <div class="lp-fab">+</div>
+      <div class="lp-tabs"><div>📅<span>Semana</span></div><div class="on">🛒<span>Compras</span></div><div>🧊<span>3D</span></div><div>⚙️<span>Manutenção</span></div></div>
+    </div>
+    <div class="lp-cap"><b>A com 4 casas.</b> Sem os campos de adicionar, a lista sobe e cabe mais item na primeira tela.</div>
+  </div>
+  <div class="lp-col">
+    <div class="lp-phone">
+      <div class="lp-status"><span>9:41</span><span>▮▮▮ 82%</span></div>
+      <div class="lp-title">Compras</div>
+      <div class="lp-scroll" style="opacity:.5">        <div class="lp-summary">
+          <div class="lbl">Falta comprar</div>
+          <div class="big num"><small>R$</small>187.542,88</div>
+          <div class="lp-houses">
+            <div><span class="hn">Casa 1</span><span class="hv num">R$ 120.098,89</span></div>
+            <div><span class="hn">Casa 2</span><span class="hv num">R$ 67.443,99</span></div>
+          </div>
+        </div></div>
+      <div class="lp-overlay">
+        <div class="lp-sheet">
+          <div class="t"><span>Novo item</span><span style="color:#8A8578">✕</span></div>
+          <div class="lp-field-l">Nome</div>
+          <div class="lp-input ph">Ex.: Filtro de água</div>
+          <div class="lp-field-l">Preço</div>
+          <div class="lp-input num ph">R$ 0,00 (opcional)</div>
+          <div class="lp-field-l">Casa</div>
+          <div class="lp-chips"><span class="lp-chip on">Casa 1</span><span class="lp-chip">Casa 2</span></div>
+          <div class="lp-btn">Adicionar</div>
+        </div>
+      </div>
+      <div class="lp-tabs"><div>📅<span>Semana</span></div><div class="on">🛒<span>Compras</span></div><div>🧊<span>3D</span></div><div>⚙️<span>Manutenção</span></div></div>
+    </div>
+    <div class="lp-cap"><b>Novo item (o botão +).</b> Mesma janela da edição. A casa já vem marcada: a do filtro, se houver um; senão a primeira. Preço vazio vale «Sem preço».</div>
+  </div>
+  <div class="lp-col">
+    <div class="lp-phone">
+      <div class="lp-status"><span>9:41</span><span>▮▮▮ 82%</span></div>
+      <div class="lp-title">Compras</div>
+      <div class="lp-scroll" style="opacity:.5">        <div class="lp-summary">
+          <div class="lbl">Falta comprar</div>
+          <div class="big num"><small>R$</small>187.542,88</div>
+          <div class="lp-houses">
+            <div><span class="hn">Casa 1</span><span class="hv num">R$ 120.098,89</span></div>
+            <div><span class="hn">Casa 2</span><span class="hv num">R$ 67.443,99</span></div>
+          </div>
+        </div></div>
+      <div class="lp-overlay">
+        <div class="lp-sheet">
+          <div class="t"><span>Editar item</span><span style="color:#8A8578">✕</span></div>
+          <div class="lp-field-l">Nome</div>
+          <div class="lp-input" style="color:#3B3A36">Geladeira frost free duplex 480 L</div>
+          <div class="lp-field-l">Preço</div>
+          <div class="lp-input num" style="color:#3B3A36">R$ 99.999,99</div>
+          <div class="lp-field-l">Casa</div>
+          <div class="lp-chips"><span class="lp-chip on">Casa 1</span><span class="lp-chip">Casa 2</span></div>
+          <div class="lp-btn">Salvar</div>
+          <div class="lp-btn del">Excluir item</div>
+        </div>
+      </div>
+      <div class="lp-tabs"><div>📅<span>Semana</span></div><div class="on">🛒<span>Compras</span></div><div>🧊<span>3D</span></div><div>⚙️<span>Manutenção</span></div></div>
+    </div>
+    <div class="lp-cap"><b>Editar (tocar no item).</b> Igual ao Novo item, com Salvar e Excluir.</div>
+  </div>
+</div>
+</body></html>
