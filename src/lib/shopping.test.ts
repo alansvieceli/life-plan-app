@@ -3,7 +3,10 @@ import {
   clearBought,
   deleteItem,
   groupByHouse,
+  pendingTotalCents,
+  pendingTotalsByHouse,
   toggleBought,
+  updateItem,
 } from './shopping';
 import { createSampleState } from './stateFixtures';
 
@@ -87,5 +90,100 @@ describe('groupByHouse', () => {
   it('treats an unknown filter as "all"', () => {
     const groups = groupByHouse(stateWithItems(), 'house-zzz');
     expect(groups.map((group) => group.house.id)).toEqual(['house-a', 'house-b']);
+  });
+});
+
+describe('addItem with price', () => {
+  it('stores a valid price', () => {
+    const state = addItem(createSampleState(), 'i9', 'Arroz', 'house-a', 1890);
+    expect(state.shoppingItems.at(-1)?.priceCents).toBe(1890);
+  });
+
+  it.each([null, 0, undefined])('stores no priceCents key for %s', (price) => {
+    const state = addItem(createSampleState(), 'i9', 'Arroz', 'house-a', price);
+    expect(state.shoppingItems.at(-1)).not.toHaveProperty('priceCents');
+  });
+
+  it('ignores a price above the maximum', () => {
+    const sample = createSampleState();
+    expect(addItem(sample, 'i9', 'Arroz', 'house-a', 10000000)).toBe(sample);
+  });
+});
+
+describe('updateItem', () => {
+  const changes = { name: 'Pão', priceCents: null, houseId: 'house-a' };
+
+  it('trims the name, changes house and keeps bought', () => {
+    const state = updateItem(stateWithItems(), 'i1', {
+      ...changes,
+      name: '  Café forte ',
+      houseId: 'house-b',
+    });
+    expect(state.shoppingItems[0]).toEqual({
+      id: 'i1',
+      name: 'Café forte',
+      houseId: 'house-b',
+      bought: true,
+    });
+  });
+
+  it('sets a price and removes it with null', () => {
+    const priced = updateItem(stateWithItems(), 'i2', { ...changes, priceCents: 500 });
+    expect(priced.shoppingItems[1].priceCents).toBe(500);
+    const cleared = updateItem(priced, 'i2', changes);
+    expect(cleared.shoppingItems[1]).not.toHaveProperty('priceCents');
+  });
+
+  it('treats a zero price as no price', () => {
+    const state = updateItem(stateWithItems(), 'i2', { ...changes, priceCents: 0 });
+    expect(state.shoppingItems[1]).not.toHaveProperty('priceCents');
+  });
+
+  it.each([
+    ['empty name', 'i2', { ...changes, name: '  ' }],
+    ['unknown house', 'i2', { ...changes, houseId: 'house-zzz' }],
+    ['unknown id', 'nope', changes],
+    ['invalid price', 'i2', { ...changes, priceCents: -1 }],
+    ['price too high', 'i2', { ...changes, priceCents: 10000000 }],
+  ])('returns the same state for %s', (_label, id, bad) => {
+    const state = stateWithItems();
+    expect(updateItem(state, id, bad)).toBe(state);
+  });
+});
+
+describe('pending totals', () => {
+  function priced() {
+    const state = createSampleState();
+    state.shoppingItems = [
+      { id: 'a', name: 'A', houseId: 'house-a', bought: true, priceCents: 1000 },
+      { id: 'b', name: 'B', houseId: 'house-a', bought: false, priceCents: 250 },
+      { id: 'c', name: 'C', houseId: 'house-a', bought: false },
+    ];
+    return state;
+  }
+
+  it('sums unbought prices and follows toggles', () => {
+    const state = priced();
+    expect(pendingTotalCents(state)).toBe(250);
+    const once = toggleBought(state, 'a');
+    expect(pendingTotalCents(once)).toBe(1250);
+    expect(pendingTotalCents(toggleBought(once, 'a'))).toBe(250);
+  });
+
+  it('totals per house in order, including empty houses', () => {
+    const state = priced();
+    state.shoppingItems.push({
+      id: 'd',
+      name: 'D',
+      houseId: 'house-b',
+      bought: false,
+      priceCents: 700,
+    });
+    const totals = pendingTotalsByHouse(state);
+    expect(totals.map((t) => t.house.id)).toEqual(state.houses.map((h) => h.id));
+    expect(totals.find((t) => t.house.id === 'house-a')?.totalCents).toBe(250);
+    expect(totals.find((t) => t.house.id === 'house-b')?.totalCents).toBe(700);
+    const empty = pendingTotalsByHouse({ ...state, shoppingItems: [] });
+    expect(empty.every((t) => t.totalCents === 0)).toBe(true);
   });
 });
