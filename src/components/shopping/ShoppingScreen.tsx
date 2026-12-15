@@ -49,7 +49,7 @@ export function ShoppingScreen({ store }: { store: AppStore }) {
         options={[{ id: ALL, label: 'Todas' }, ...houseOptions]}
         selectedId={filter}
       />
-      <AddItemRow onAdd={(name) => store.addShoppingItem(name, targetHouseId)} />
+      <AddItemRow onAdd={(name) => store.addShoppingItem(name, targetHouseId, null)} />
       {filter === ALL ? (
         <ChipRow
           onSelect={setChosenHouseId}

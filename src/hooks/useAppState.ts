@@ -20,7 +20,14 @@ import {
   countExpiredOneOffs as countExpired,
   purgeOldOneOffs as purgeOneOffs,
 } from '../lib/retention';
-import { addItem, clearBought, deleteItem, toggleBought } from '../lib/shopping';
+import {
+  addItem,
+  clearBought,
+  deleteItem,
+  type ItemChanges,
+  toggleBought,
+  updateItem,
+} from '../lib/shopping';
 import {
   addTask,
   deleteTask,
@@ -80,8 +87,10 @@ export function useAppState() {
     renameHouse: (id: string, name: string) => update(renameHouse(state, id, name)),
     deleteHouse: (id: string) => update(deleteHouse(state, id)),
     getDeleteBlock: (id: string): DeleteBlock | null => deleteBlockReason(state, id),
-    addShoppingItem: (name: string, houseId: string) =>
-      update(addItem(state, createId('item'), name, houseId)),
+    addShoppingItem: (name: string, houseId: string, priceCents: number | null) =>
+      update(addItem(state, createId('item'), name, houseId, priceCents)),
+    updateShoppingItem: (id: string, changes: ItemChanges) =>
+      update(updateItem(state, id, changes)),
     toggleShoppingItem: (id: string) => update(toggleBought(state, id)),
     deleteShoppingItem: (id: string) => update(deleteItem(state, id)),
     clearBoughtItems: () => update(clearBought(state)),
