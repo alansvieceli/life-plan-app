@@ -1,3 +1,4 @@
+import { isValidPriceCents } from './money';
 import { isValidUrl } from './printItems';
 
 export type House = { id: string; name: string };
@@ -23,6 +24,7 @@ export type ShoppingItem = {
   name: string;
   houseId: string;
   bought: boolean;
+  priceCents?: number;
 };
 
 export type Task = { id: string; title: string; date: string; done: boolean };
@@ -156,16 +158,21 @@ function parseShoppingItem(value: unknown): ShoppingItem | null {
     !isText(value.id) ||
     !isText(value.name) ||
     !isText(value.houseId) ||
-    typeof value.bought !== 'boolean'
+    typeof value.bought !== 'boolean' ||
+    (value.priceCents !== undefined && !isValidPriceCents(value.priceCents))
   ) {
     return null;
   }
-  return {
+  const item: ShoppingItem = {
     id: value.id,
     name: value.name.trim(),
     houseId: value.houseId,
     bought: value.bought,
   };
+  if (typeof value.priceCents === 'number' && value.priceCents > 0) {
+    item.priceCents = value.priceCents;
+  }
+  return item;
 }
 
 function parseTask(value: unknown): Task | null {

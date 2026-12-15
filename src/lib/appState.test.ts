@@ -164,3 +164,34 @@ describe('parseStoredState', () => {
     });
   });
 });
+
+describe('validateAppState shopping prices', () => {
+  function withPrice(price?: unknown) {
+    const sample = createSampleState();
+    const item = { ...sample.shoppingItems[0] };
+    return {
+      ...sample,
+      shoppingItems: [price === undefined ? item : { ...item, priceCents: price }],
+    };
+  }
+
+  it('accepts an item without price and adds no key', () => {
+    const check = validateAppState(withPrice());
+    expect(check.ok && 'priceCents' in check.state.shoppingItems[0]).toBe(false);
+  });
+
+  it('keeps a valid price', () => {
+    const check = validateAppState(withPrice(1890));
+    expect(check.ok && check.state.shoppingItems[0].priceCents).toBe(1890);
+  });
+
+  it('drops a zero price', () => {
+    const check = validateAppState(withPrice(0));
+    expect(check.ok).toBe(true);
+    expect(check.ok && 'priceCents' in check.state.shoppingItems[0]).toBe(false);
+  });
+
+  it.each([-1, 1.5, 10_000_000, '1890'])('rejects price %p', (price) => {
+    expect(validateAppState(withPrice(price)).ok).toBe(false);
+  });
+});
