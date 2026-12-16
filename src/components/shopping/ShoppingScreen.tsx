@@ -86,7 +86,7 @@ export function ShoppingScreen({ store }: { store: AppStore }) {
                 <Text numberOfLines={1} style={styles.groupName}>
                   {group.house.name}
                 </Text>
-                <Text numberOfLines={1} style={styles.groupTotal}>
+                <Text adjustsFontSizeToFit numberOfLines={1} style={styles.groupTotal}>
                   {subtotalOf(group.house.id)}
                 </Text>
               </View>

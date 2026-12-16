@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { ScrollView, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
+import { NestableScrollContainer } from 'react-native-draggable-flatlist';
 
 import type { AppStore } from '../../hooks/useAppState';
 import type { DeviceSetting } from '../../hooks/useDeviceSetting';
@@ -94,12 +95,13 @@ export function MaintenanceScreen({
   }
 
   return (
-    <ScrollView contentContainerStyle={styles.content}>
+    <NestableScrollContainer contentContainerStyle={styles.content}>
       <HousesSection
         getDeleteBlock={store.getDeleteBlock}
         houses={store.state.houses}
         onAdd={() => store.addHouse(`Casa ${store.state.houses.length + 1}`)}
         onDelete={store.deleteHouse}
+        onMove={store.moveHouse}
         onRename={store.renameHouse}
       />
       <RemindersSection
@@ -115,7 +117,7 @@ export function MaintenanceScreen({
         onRestore={handleRestore}
         status={status}
       />
-    </ScrollView>
+    </NestableScrollContainer>
   );
 }
 

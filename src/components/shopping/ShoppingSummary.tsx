@@ -21,7 +21,7 @@ export function ShoppingSummary({ totalCents, houseTotals }: ShoppingSummaryProp
             <Text numberOfLines={1} style={styles.houseName}>
               {house.name}
             </Text>
-            <Text numberOfLines={1} style={styles.houseValue}>
+            <Text adjustsFontSizeToFit numberOfLines={1} style={styles.houseValue}>
               {formatCents(cents)}
             </Text>
           </View>

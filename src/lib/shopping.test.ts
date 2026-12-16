@@ -106,7 +106,7 @@ describe('addItem with price', () => {
 
   it('ignores a price above the maximum', () => {
     const sample = createSampleState();
-    expect(addItem(sample, 'i9', 'Arroz', 'house-a', 10000000)).toBe(sample);
+    expect(addItem(sample, 'i9', 'Arroz', 'house-a', 1000000000000000)).toBe(sample);
   });
 });
 
@@ -144,7 +144,7 @@ describe('updateItem', () => {
     ['unknown house', 'i2', { ...changes, houseId: 'house-zzz' }],
     ['unknown id', 'nope', changes],
     ['invalid price', 'i2', { ...changes, priceCents: -1 }],
-    ['price too high', 'i2', { ...changes, priceCents: 10000000 }],
+    ['price too high', 'i2', { ...changes, priceCents: 1000000000000000 }],
   ])('returns the same state for %s', (_label, id, bad) => {
     const state = stateWithItems();
     expect(updateItem(state, id, bad)).toBe(state);

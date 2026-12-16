@@ -38,7 +38,7 @@ Practical rules for this app. Keep code simple; apply a rule when it removes rea
 - Respect safe areas with `react-native-safe-area-context` insets (top and bottom). Forms must stay usable with the keyboard open and with large font scale; do not disable font scaling.
 - Text must not overflow: use `numberOfLines` where a single line is intended.
 - Use platform-neutral code; this app targets Android only, so do not add iOS or web branches.
-- Icons come from `@expo/vector-icons` (Ionicons) only. Do not add another icon set.
+- Icons come from `@expo/vector-icons` (Ionicons) only. Do not add another icon set. Exception approved by the owner: the six-dot drag grip `MaterialIcons/drag-indicator` in `HouseRow.tsx`, which Ionicons lacks.
 
 ## Expo and dependencies
 

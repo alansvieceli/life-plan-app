@@ -193,7 +193,7 @@ describe('validateAppState shopping prices', () => {
     expect(check.ok && 'priceCents' in check.state.shoppingItems[0]).toBe(false);
   });
 
-  it.each([-1, 1.5, 10_000_000, '1890'])('rejects price %p', (price) => {
+  it.each([-1, 1.5, 1_000_000_000_000_000, '1890'])('rejects price %p', (price) => {
     expect(validateAppState(withPrice(price)).ok).toBe(false);
   });
 });

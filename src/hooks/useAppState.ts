@@ -7,6 +7,7 @@ import {
   type DeleteBlock,
   deleteBlockReason,
   deleteHouse,
+  moveHouse,
   renameHouse,
 } from '../lib/houses';
 import { createId } from '../lib/ids';
@@ -85,6 +86,7 @@ export function useAppState() {
     saveError,
     addHouse: (name: string) => update(addHouse(state, createId('house'), name)),
     renameHouse: (id: string, name: string) => update(renameHouse(state, id, name)),
+    moveHouse: (id: string, toIndex: number) => update(moveHouse(state, id, toIndex)),
     deleteHouse: (id: string) => update(deleteHouse(state, id)),
     getDeleteBlock: (id: string): DeleteBlock | null => deleteBlockReason(state, id),
     addShoppingItem: (name: string, houseId: string, priceCents: number | null) =>

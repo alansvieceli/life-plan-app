@@ -37,7 +37,7 @@ type ShoppingItem = {
   name: string;
   houseId: string;
   bought: boolean;
-  priceCents?: number; // integer, 0..9_999_999 (R$ 0,00 to R$ 99.999,99)
+  priceCents?: number; // integer, 0..999_999_999_999_999 (R$ 0,00 to R$ 9.999.999.999.999,99)
 };
 ```
 
@@ -62,7 +62,7 @@ Sums are integers; the largest possible total (many items at the maximum) stays 
 ## Money format and input
 
 - Display: `R$ 1.234,56` (pt-BR: dot for thousands, comma for cents, `R$` plus a space). A pure, hand-written `formatCents(cents)` in `src/lib/` does it, with tests (see Small decisions).
-- Input: a cents mask. Each digit typed shifts in from the right (`1` → `0,01`, `12` → `0,12`, `1234` → `12,34`). Non-digits are ignored; an edit that would make more than 7 digits keeps the previous value. Pure `nextPriceCents(previous, text)` and `maskCents(cents)` in `src/lib/`, with tests. Keyboard: `number-pad`.
+- Input: a cents mask. Each digit typed shifts in from the right (`1` → `0,01`, `12` → `0,12`, `1234` → `12,34`). Non-digits are ignored; an edit that would make more than 15 digits keeps the previous value. Pure `nextPriceCents(previous, text)` and `maskCents(cents)` in `src/lib/`, with tests. Keyboard: `number-pad`.
 - Empty field means no price.
 
 ## UX Behavior
