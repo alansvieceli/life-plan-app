@@ -62,7 +62,7 @@ Sums are integers; the largest possible total (many items at the maximum) stays 
 ## Money format and input
 
 - Display: `R$ 1.234,56` (pt-BR: dot for thousands, comma for cents, `R$` plus a space). A pure, hand-written `formatCents(cents)` in `src/lib/` does it, with tests (see Small decisions).
-- Input: a cents mask. Each digit typed shifts in from the right (`1` → `0,01`, `12` → `0,12`, `1234` → `12,34`). Non-digits are ignored; more than 7 digits is not accepted. Pure `centsFromDigits(text)` and `maskCents(cents)` in `src/lib/`, with tests. Keyboard: `number-pad`.
+- Input: a cents mask. Each digit typed shifts in from the right (`1` → `0,01`, `12` → `0,12`, `1234` → `12,34`). Non-digits are ignored; an edit that would make more than 7 digits keeps the previous value. Pure `nextPriceCents(previous, text)` and `maskCents(cents)` in `src/lib/`, with tests. Keyboard: `number-pad`.
 - Empty field means no price.
 
 ## UX Behavior
@@ -107,7 +107,7 @@ Values up to `R$ 99.999,99` per item and totals above that must never break acro
 
 - `src/lib/appState.ts`: `priceCents` on the type, optional parsing with range check.
 - `src/lib/shopping.ts`: `addItem` takes an optional price; new `updateItem(state, id, { name, priceCents, houseId })` (trim, reject empty name, unknown house, or invalid price by returning the same state); `pendingTotalCents`, `pendingTotalsByHouse`.
-- `src/lib/money.ts` (new, pure): `formatCents`, `centsFromDigits`, `maskCents`, `MAX_PRICE_CENTS`.
+- `src/lib/money.ts` (new, pure): `formatCents`, `nextPriceCents`, `maskCents`, `isValidPriceCents` (`MAX_PRICE_CENTS` stays internal).
 - `useAppState`: `updateShoppingItem` action through the existing `update`; `addShoppingItem` accepts the price.
 - Components: `ShoppingSummary.tsx` (card), `ShoppingItemRow.tsx` (two-line body), `ShoppingItemFormModal.tsx` (new/edit, uses `ModalShell`), `PriceInput.tsx` (mask, in `components/common/` only if a second screen needs it, otherwise in `components/shopping/`). `AddItemRow.tsx` is deleted. `ShoppingScreen.tsx` stays under ~200 lines by moving the summary and the form out.
 - Houses deleted in `Manutenção` keep the existing rule (a house with items cannot be deleted), so every item's house exists.
@@ -116,7 +116,7 @@ Values up to `R$ 99.999,99` per item and totals above that must never break acro
 
 - `appState`: item without `priceCents` loads as no price; valid price round trips; negative, fractional, above maximum and non-number prices are rejected.
 - `backup`: round trip with prices; old backup without prices restores; tampering with a price fails the hash check.
-- `money`: `formatCents` (0, 1, 99, 100, 123456, 9 999 999, a total above 10 000 000); `centsFromDigits` (empty, letters ignored, leading zeros, 7-digit limit); `maskCents`.
+- `money`: `formatCents` (0, 1, 99, 100, 123456, 9 999 999, a total above 10 000 000); `nextPriceCents` (empty, letters ignored, leading zeros, an 8th digit typed anywhere keeps the previous value); `maskCents`.
 - `shopping`: add with and without price; `updateItem` (name trim, empty name rejected, house change, unknown house rejected, invalid price rejected, same object when rejected); totals ignore bought items, include zero-price items as zero, list every house in order, sum per house; toggling bought keeps the price.
 - Visual components need no tests.
 
