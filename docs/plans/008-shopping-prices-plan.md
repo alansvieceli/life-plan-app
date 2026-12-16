@@ -19,7 +19,7 @@
 - `priceCents` missing or `0` = no price (shown `Sem preço`, counts as zero). Saving `R$ 0,00` leaves the field out.
 - State key `@life-plan-app/state/v1` unchanged; backup `formatVersion` stays `1`.
 - UI copy, verbatim from the spec: `Falta comprar`, `Sem preço`, `Novo item`, `Editar item`, `Nome`, `Preço`, `Casa`, `Adicionar`, `Salvar`, `Excluir item`, placeholder `R$ 0,00 (opcional)`, error `Informe o nome.`
-- Commits `type: message`, ending with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
+- Commits `type: message`, with no co-author or AI attribution line (a local hook blocks them).
 - Branch: `feat/shopping-prices` from `main`.
 
 ## Review Focus

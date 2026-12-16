@@ -83,6 +83,35 @@ describe('backup with tasks and print items', () => {
   });
 });
 
+describe('backup with shopping prices', () => {
+  function pricedState() {
+    const state = createSampleState();
+    state.shoppingItems[0] = { ...state.shoppingItems[0], priceCents: 1890 };
+    return state;
+  }
+
+  it('restores a priced item exactly', async () => {
+    const text = await createBackupText(pricedState(), exportedAt, sha256);
+    const result = await parseBackupText(text, sha256);
+    expect(result.ok && result.state).toEqual(pricedState());
+  });
+
+  it('restores a backup with no prices equal', async () => {
+    const result = await parseBackupText(await sampleBackup(), sha256);
+    expect(result.ok && result.state).toEqual(createSampleState());
+  });
+
+  it('rejects a price edited after export', async () => {
+    const text = await createBackupText(pricedState(), exportedAt, sha256);
+    const envelope = JSON.parse(text);
+    envelope.data.shoppingItems[0].priceCents = 1;
+    expect(await parseBackupText(JSON.stringify(envelope), sha256)).toEqual({
+      ok: false,
+      error: 'Backup inválido: o conteúdo foi alterado ou está corrompido.',
+    });
+  });
+});
+
 describe('parseBackupText rejections', () => {
   it('rejects text that is not JSON', async () => {
     expect(await parseBackupText('{oops', sha256)).toEqual({
