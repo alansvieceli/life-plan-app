@@ -1,4 +1,4 @@
-import { centsFromDigits, formatCents, isValidPriceCents, maskCents } from './money';
+import { formatCents, isValidPriceCents, maskCents, nextPriceCents } from './money';
 
 describe('formatCents', () => {
   it.each([
@@ -19,7 +19,7 @@ describe('formatCents', () => {
   });
 });
 
-describe('centsFromDigits', () => {
+describe('nextPriceCents from an empty field', () => {
   it.each([
     ['', null],
     ['abc', null],
@@ -31,10 +31,10 @@ describe('centsFromDigits', () => {
     ['R$ 12,3', 123],
     ['R$ 1.234,56', 123456],
     ['1.234,56', 123456],
-    ['99999999', 9999999],
-    ['R$ 99.999,991', 9999999],
+    ['9999999', 9999999],
+    ['99999999', null],
   ])('parses %j', (text, expected) => {
-    expect(centsFromDigits(text)).toBe(expected);
+    expect(nextPriceCents(null, text)).toBe(expected);
   });
 });
 
@@ -55,5 +55,19 @@ describe('isValidPriceCents', () => {
 
   it.each([-1, 1.5, 10000000, '100', Number.NaN, undefined])('rejects %p', (value) => {
     expect(isValidPriceCents(value)).toBe(false);
+  });
+});
+
+describe('nextPriceCents', () => {
+  it.each([
+    [1234567, 'R$ 912.345,67', 1234567],
+    [1234567, 'R$ 12.345,679', 1234567],
+    [null, '12345678', null],
+    [12, 'R$ 0,123', 123],
+    [123, 'R$ 12,3', 123],
+    [1234, 'R$ 12,3', 123],
+    [5, '', null],
+  ])('from %p with %j gives %p', (previous, text, expected) => {
+    expect(nextPriceCents(previous, text)).toBe(expected);
   });
 });

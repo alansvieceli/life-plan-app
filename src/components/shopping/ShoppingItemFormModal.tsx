@@ -54,7 +54,10 @@ export function ShoppingItemFormModal({
       <Text style={styles.label}>Nome</Text>
       <TextInput
         accessibilityLabel="Nome"
-        onChangeText={setName}
+        onChangeText={(text) => {
+          setName(text);
+          if (text.trim() !== '') setError(null);
+        }}
         placeholder="Nome"
         placeholderTextColor={colors.textSecondary}
         style={styles.input}

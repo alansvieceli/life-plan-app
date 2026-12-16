@@ -6,8 +6,10 @@ export function formatCents(cents: number): string {
   return `R$ ${reais},${rest}`;
 }
 
-export function centsFromDigits(text: string): number | null {
-  const digits = text.replace(/\D/g, '').slice(0, 7);
+// A digit past the 7th is ignored wherever it lands: the value stays as it was.
+export function nextPriceCents(previous: number | null, text: string): number | null {
+  const digits = text.replace(/\D/g, '');
+  if (digits.length > 7) return previous;
   const value = digits === '' ? 0 : Number(digits);
   return value === 0 ? null : value;
 }

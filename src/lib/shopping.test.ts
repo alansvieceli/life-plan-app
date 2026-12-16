@@ -179,11 +179,21 @@ describe('pending totals', () => {
       bought: false,
       priceCents: 700,
     });
-    const totals = pendingTotalsByHouse(state);
-    expect(totals.map((t) => t.house.id)).toEqual(state.houses.map((h) => h.id));
-    expect(totals.find((t) => t.house.id === 'house-a')?.totalCents).toBe(250);
-    expect(totals.find((t) => t.house.id === 'house-b')?.totalCents).toBe(700);
-    const empty = pendingTotalsByHouse({ ...state, shoppingItems: [] });
-    expect(empty.every((t) => t.totalCents === 0)).toBe(true);
+    const ids = state.houses.map((h) => h.id);
+    expect(pendingTotalsByHouse(state).map((t) => [t.house.id, t.totalCents])).toEqual([
+      ['house-a', 250],
+      ['house-b', 700],
+    ]);
+    const onlyB = {
+      ...state,
+      shoppingItems: state.shoppingItems.filter((i) => i.houseId === 'house-b'),
+    };
+    expect(pendingTotalsByHouse(onlyB).map((t) => [t.house.id, t.totalCents])).toEqual([
+      ['house-a', 0],
+      ['house-b', 700],
+    ]);
+    expect(
+      pendingTotalsByHouse({ ...state, shoppingItems: [] }).map((t) => t.house.id),
+    ).toEqual(ids);
   });
 });

@@ -177,7 +177,9 @@ describe('validateAppState shopping prices', () => {
 
   it('accepts an item without price and adds no key', () => {
     const check = validateAppState(withPrice());
-    expect(check.ok && 'priceCents' in check.state.shoppingItems[0]).toBe(false);
+    expect(check.ok).toBe(true);
+    if (!check.ok) return;
+    expect('priceCents' in check.state.shoppingItems[0]).toBe(false);
   });
 
   it('keeps a valid price', () => {

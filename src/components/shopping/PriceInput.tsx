@@ -1,6 +1,6 @@
 import { StyleSheet, TextInput } from 'react-native';
 
-import { centsFromDigits, maskCents } from '../../lib/money';
+import { maskCents, nextPriceCents } from '../../lib/money';
 import { colors } from '../../theme/colors';
 import { typography } from '../../theme/typography';
 
@@ -14,7 +14,7 @@ export function PriceInput({ value, onChange }: PriceInputProps) {
     <TextInput
       accessibilityLabel="Preço"
       keyboardType="number-pad"
-      onChangeText={(text) => onChange(centsFromDigits(text))}
+      onChangeText={(text) => onChange(nextPriceCents(value, text))}
       placeholder="R$ 0,00 (opcional)"
       placeholderTextColor={colors.textSecondary}
       style={styles.input}
