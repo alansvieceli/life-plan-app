@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { StyleSheet, Text, TextInput, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+import { NestableDraggableFlatList } from 'react-native-draggable-flatlist';
 
 import type { House } from '../../lib/appState';
 import type { DeleteBlock } from '../../lib/houses';
@@ -8,11 +9,13 @@ import { typography } from '../../theme/typography';
 import { confirmAction } from '../common/confirmAction';
 import { IconButton } from '../common/IconButton';
 import { SectionCard } from '../common/SectionCard';
+import { HouseRow } from './HouseRow';
 
 type HousesSectionProps = {
   houses: House[];
   onAdd: () => void;
   onRename: (id: string, name: string) => void;
+  onMove: (id: string, toIndex: number) => void;
   onDelete: (id: string) => void;
   getDeleteBlock: (id: string) => DeleteBlock | null;
 };
@@ -26,6 +29,7 @@ export function HousesSection({
   houses,
   onAdd,
   onRename,
+  onMove,
   onDelete,
   getDeleteBlock,
 }: HousesSectionProps) {
@@ -49,14 +53,24 @@ export function HousesSection({
 
   return (
     <SectionCard title="Casas">
-      {houses.map((house) => (
-        <HouseRow
-          house={house}
-          key={`${house.id}:${house.name}`}
-          onDelete={() => handleDelete(house)}
-          onRename={onRename}
-        />
-      ))}
+      <NestableDraggableFlatList
+        data={houses}
+        keyExtractor={(house) => `${house.id}:${house.name}`}
+        onDragEnd={({ from, to }) => {
+          if (from !== to) onMove(houses[from].id, to);
+        }}
+        renderItem={({ item: house, getIndex, drag, isActive }) => (
+          <HouseRow
+            drag={drag}
+            house={house}
+            index={getIndex() ?? 0}
+            isActive={isActive}
+            onDelete={() => handleDelete(house)}
+            onMove={(toIndex) => onMove(house.id, toIndex)}
+            onRename={onRename}
+          />
+        )}
+      />
       {message ? <Text style={styles.message}>{message}</Text> : null}
       <AddHouseRow onAdd={onAdd} />
     </SectionCard>
@@ -77,56 +91,7 @@ function AddHouseRow({ onAdd }: { onAdd: () => void }) {
   );
 }
 
-type HouseRowProps = {
-  house: House;
-  onRename: (id: string, name: string) => void;
-  onDelete: () => void;
-};
-
-function HouseRow({ house, onRename, onDelete }: HouseRowProps) {
-  const [draft, setDraft] = useState(house.name);
-
-  function commit() {
-    if (draft.trim() === '') {
-      setDraft(house.name);
-      return;
-    }
-    onRename(house.id, draft);
-  }
-
-  return (
-    <View style={styles.row}>
-      <TextInput
-        accessibilityLabel={`Nome da casa ${house.name}`}
-        onChangeText={setDraft}
-        onEndEditing={commit}
-        style={styles.input}
-        value={draft}
-      />
-      <IconButton
-        icon="trash-outline"
-        label={`Excluir ${house.name}`}
-        onPress={onDelete}
-      />
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
-  row: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    gap: 4,
-  },
-  input: {
-    backgroundColor: colors.surfaceMuted,
-    borderRadius: 12,
-    color: colors.textPrimary,
-    flex: 1,
-    minHeight: 44,
-    paddingHorizontal: 12,
-    ...typography.input,
-  },
   message: {
     color: colors.negative,
     ...typography.bodySmall,

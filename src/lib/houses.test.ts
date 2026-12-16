@@ -1,5 +1,57 @@
-import { addHouse, deleteBlockReason, deleteHouse, renameHouse } from './houses';
+import {
+  addHouse,
+  deleteBlockReason,
+  deleteHouse,
+  moveHouse,
+  renameHouse,
+} from './houses';
 import { createSampleState } from './stateFixtures';
+
+describe('moveHouse', () => {
+  const threeHouses = () => addHouse(createSampleState(), 'house-c', 'Praia');
+  const names = (state: ReturnType<typeof createSampleState>) =>
+    state.houses.map((house) => house.name);
+
+  it('moves a house up', () => {
+    expect(names(moveHouse(threeHouses(), 'house-c', 0))).toEqual([
+      'Praia',
+      'Casa 1',
+      'Sítio',
+    ]);
+  });
+
+  it('moves a house down', () => {
+    expect(names(moveHouse(threeHouses(), 'house-a', 1))).toEqual([
+      'Sítio',
+      'Casa 1',
+      'Praia',
+    ]);
+  });
+
+  it('clamps the target index to the list', () => {
+    expect(names(moveHouse(threeHouses(), 'house-a', 99))).toEqual([
+      'Sítio',
+      'Praia',
+      'Casa 1',
+    ]);
+    expect(names(moveHouse(threeHouses(), 'house-c', -5))).toEqual([
+      'Praia',
+      'Casa 1',
+      'Sítio',
+    ]);
+  });
+
+  it('returns the same state for an unknown id', () => {
+    const sample = threeHouses();
+    expect(moveHouse(sample, 'nope', 0)).toBe(sample);
+  });
+
+  it('returns the same state when the position does not change', () => {
+    const sample = threeHouses();
+    expect(moveHouse(sample, 'house-b', 1)).toBe(sample);
+    expect(moveHouse(sample, 'house-c', 10)).toBe(sample);
+  });
+});
 
 describe('addHouse', () => {
   it('appends a trimmed house', () => {

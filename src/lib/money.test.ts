@@ -10,6 +10,8 @@ describe('formatCents', () => {
     [9999999, 'R$ 99.999,99'],
     [18754288, 'R$ 187.542,88'],
     [100000000, 'R$ 1.000.000,00'],
+    [15000000, 'R$ 150.000,00'],
+    [999999999999999, 'R$ 9.999.999.999.999,99'],
   ])('formats %i', (cents, expected) => {
     expect(formatCents(cents)).toBe(expected);
   });
@@ -32,7 +34,10 @@ describe('nextPriceCents from an empty field', () => {
     ['R$ 1.234,56', 123456],
     ['1.234,56', 123456],
     ['9999999', 9999999],
-    ['99999999', null],
+    ['15000000', 15000000],
+    ['R$ 150.000,00', 15000000],
+    ['999999999999999', 999999999999999],
+    ['9999999999999999', null],
   ])('parses %j', (text, expected) => {
     expect(nextPriceCents(null, text)).toBe(expected);
   });
@@ -49,20 +54,24 @@ describe('maskCents', () => {
 });
 
 describe('isValidPriceCents', () => {
-  it.each([0, 1, 9999999])('accepts %p', (value) => {
+  it.each([0, 1, 9999999, 999999999999999])('accepts %p', (value) => {
     expect(isValidPriceCents(value)).toBe(true);
   });
 
-  it.each([-1, 1.5, 10000000, '100', Number.NaN, undefined])('rejects %p', (value) => {
-    expect(isValidPriceCents(value)).toBe(false);
-  });
+  it.each([-1, 1.5, 1000000000000000, '100', Number.NaN, undefined])(
+    'rejects %p',
+    (value) => {
+      expect(isValidPriceCents(value)).toBe(false);
+    },
+  );
 });
 
 describe('nextPriceCents', () => {
   it.each([
-    [1234567, 'R$ 912.345,67', 1234567],
-    [1234567, 'R$ 12.345,679', 1234567],
-    [null, '12345678', null],
+    [1234567, 'R$ 912.345,67', 91234567],
+    [1234567, 'R$ 12.345,679', 12345679],
+    [999999999999999, 'R$ 9.999.999.999.999,991', 999999999999999],
+    [null, '1234567890123456', null],
     [12, 'R$ 0,123', 123],
     [123, 'R$ 12,3', 123],
     [1234, 'R$ 12,3', 123],

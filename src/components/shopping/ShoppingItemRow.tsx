@@ -50,6 +50,7 @@ export function ShoppingItemRow({
         </Text>
         {item.bought ? null : (
           <Text
+            adjustsFontSizeToFit
             numberOfLines={1}
             style={[styles.value, hasPrice ? null : styles.noPrice]}
           >
