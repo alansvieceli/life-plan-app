@@ -1,4 +1,4 @@
-export const MAX_PRICE_CENTS = 9_999_999;
+const MAX_PRICE_CENTS = 9_999_999;
 
 export function formatCents(cents: number): string {
   const reais = String(Math.floor(cents / 100)).replace(/\B(?=(\d{3})+$)/g, '.');
