@@ -1,5 +1,13 @@
 import type { ReactNode } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import {
+  KeyboardAvoidingView,
+  Modal,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 
 import { colors } from '../../theme/colors';
 import { typography } from '../../theme/typography';
@@ -10,7 +18,9 @@ type ModalShellProps = { title: string; onClose: () => void; children: ReactNode
 export function ModalShell({ title, onClose, children }: ModalShellProps) {
   return (
     <Modal animationType="fade" onRequestClose={onClose} transparent visible>
-      <View style={styles.overlay}>
+      {/* The modal is its own Android window and edge-to-edge does not resize it, so
+          `softwareKeyboardLayoutMode: resize` has no effect here: lift the sheet. */}
+      <KeyboardAvoidingView behavior="padding" style={styles.overlay}>
         <Pressable
           accessibilityLabel="Fechar"
           onPress={onClose}
@@ -28,7 +38,7 @@ export function ModalShell({ title, onClose, children }: ModalShellProps) {
             {children}
           </ScrollView>
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }
