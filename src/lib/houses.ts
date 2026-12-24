@@ -1,4 +1,5 @@
 import type { AppState } from './appState';
+import { moveById } from './moveById';
 
 export type DeleteBlock = 'has-items' | 'last-house';
 
@@ -31,11 +32,6 @@ export function deleteHouse(state: AppState, id: string): AppState {
 }
 
 export function moveHouse(state: AppState, id: string, toIndex: number): AppState {
-  const from = state.houses.findIndex((house) => house.id === id);
-  const to = Math.min(Math.max(toIndex, 0), state.houses.length - 1);
-  if (from === -1 || from === to) return state;
-  const houses = [...state.houses];
-  const [house] = houses.splice(from, 1);
-  houses.splice(to, 0, house);
-  return { ...state, houses };
+  const houses = moveById(state.houses, id, toIndex);
+  return houses === state.houses ? state : { ...state, houses };
 }

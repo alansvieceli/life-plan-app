@@ -4,7 +4,7 @@ import {
   clearPrinted,
   deletePrintItem,
   isValidUrl,
-  sortPrintItems,
+  movePrintItem,
   togglePrinted,
   urlHost,
 } from './printItems';
@@ -52,11 +52,26 @@ describe('print item changes', () => {
   });
 });
 
-describe('sortPrintItems', () => {
-  it('puts pending first, keeps creation order and does not mutate', () => {
-    const items = [item('a', true), item('b'), item('c')];
-    expect(sortPrintItems(items).map((i) => i.id)).toEqual(['b', 'c', 'a']);
-    expect(items.map((i) => i.id)).toEqual(['a', 'b', 'c']);
+describe('movePrintItem', () => {
+  const ids = (state: AppState) => state.printItems.map((i) => i.id);
+
+  it('moves a pending item up and down', () => {
+    const state = stateWith([item('a'), item('b'), item('c')]);
+    expect(ids(movePrintItem(state, 'c', 0))).toEqual(['c', 'a', 'b']);
+    expect(ids(movePrintItem(state, 'a', 1))).toEqual(['b', 'a', 'c']);
+  });
+
+  it('counts positions among pending items and keeps printed ones in place', () => {
+    const state = stateWith([item('a'), item('x', true), item('b'), item('c')]);
+    expect(ids(movePrintItem(state, 'c', 0))).toEqual(['c', 'x', 'a', 'b']);
+  });
+
+  it('returns the same state for a printed or unknown item or no change', () => {
+    const state = stateWith([item('a'), item('x', true), item('b')]);
+    expect(movePrintItem(state, 'x', 0)).toBe(state);
+    expect(movePrintItem(state, 'nope', 0)).toBe(state);
+    expect(movePrintItem(state, 'b', 1)).toBe(state);
+    expect(movePrintItem(state, 'b', 99)).toBe(state);
   });
 });
 

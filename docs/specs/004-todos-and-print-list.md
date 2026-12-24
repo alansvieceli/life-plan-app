@@ -96,7 +96,7 @@ It does **not** run after a backup restore or a reset; the next start or foregro
 ### Aba 3D
 
 - Top: `Título` and `Link` inputs and an `Adicionar` button. An invalid link shows `Cole um link que comece com http:// ou https://` under the field and nothing is saved.
-- List in creation order, printed items struck through and sorted to the end. Each row: check circle (printed), title, the link host (`printables.com`) in small text, an open icon and a trash icon.
+- Pending items first, in the order the user sets by dragging the six-dot handle (new items go to the end); printed items struck through, at the end, without a handle. Each row: check circle (printed), title, the link host (`printables.com`) in small text, an open icon and a trash icon.
 - Tapping the title or the open icon opens the link with `Linking.openURL`. If it cannot be opened, a short message replaces the host line for a moment: `Não foi possível abrir o link.`.
 - The trash icon deletes immediately, like shopping items. `Limpar impressos` removes all printed items after confirmation.
 - Empty state: a friendly message, in the same tone as `Compras`.
@@ -109,7 +109,7 @@ No new section. `Histórico` text changes as described above. `Limpar tudo` and 
 
 - `src/lib/appState.ts`: add the two types, `parseTask`, `parsePrintItem`, optional parsing, defaults.
 - `src/lib/tasks.ts` (pure): `addTask`, `updateTask`, `toggleTask`, `deleteTask`, `tasksForDate` (sorted), `hasPendingTask(state, dateKey)`, `rollOverTasks`. Reuses `dates.ts`.
-- `src/lib/printItems.ts` (pure): `isValidUrl`, `urlHost`, `addPrintItem`, `togglePrinted`, `deletePrintItem`, `clearPrinted`, `sortPrintItems`.
+- `src/lib/printItems.ts` (pure): `isValidUrl`, `urlHost`, `addPrintItem`, `togglePrinted`, `deletePrintItem`, `clearPrinted`, `movePrintItem`.
 - `src/lib/retention.ts`: extend the shared filter to done tasks; keep the same-object-when-unchanged contract.
 - `useAppState`: actions for tasks and print items through the existing `update`; a `rollOverTasks()` action. `LifePlanApp.tsx` calls it at start (guarded like the cleanup) and on foreground via an effect with a small subscription to `AppState`.
 - Components: `components/week/TaskList.tsx` (block), `TaskFormModal.tsx` (uses `ModalShell`), `AddChoiceSheet.tsx`; `DayStrip` gets the pending dot; `components/print/PrintScreen.tsx` and `PrintItemRow.tsx`; `TabBar` receives the new tab from `LifePlanApp.tsx`.
@@ -123,7 +123,7 @@ No new section. `Histórico` text changes as described above. `Limpar tudo` and 
 - `tasks`: add (trim, empty title rejected), toggle, delete, `tasksForDate` order (pending first, done last), `hasPendingTask`.
 - `rollOverTasks`: pending past task moves to today; done past task stays; today and future untouched; same object when nothing changes; month and year boundary.
 - `retention`: done task exactly `keepDays` old kept, one day older deleted; pending old task kept; print items untouched; `countExpiredOneOffs` includes tasks; same object when nothing expires.
-- `printItems`: `isValidUrl` (http, https, no scheme, `javascript:`, empty host, spaces), `urlHost`, toggle, delete, `clearPrinted`, sort order.
+- `printItems`: `isValidUrl` (http, https, no scheme, `javascript:`, empty host, spaces), `urlHost`, toggle, delete, `clearPrinted`, `movePrintItem` (up, down, clamp, printed items keep their place).
 - Visual components need no tests.
 
 ## Acceptance Criteria

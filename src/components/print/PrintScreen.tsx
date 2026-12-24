@@ -1,18 +1,26 @@
 import { useEffect, useRef, useState } from 'react';
-import { Linking, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Linking, StyleSheet, Text, TextInput, View } from 'react-native';
+import {
+  NestableDraggableFlatList,
+  NestableScrollContainer,
+} from 'react-native-draggable-flatlist';
 
 import type { AppStore } from '../../hooks/useAppState';
-import { isValidUrl, sortPrintItems } from '../../lib/printItems';
+import type { PrintItem } from '../../lib/appState';
+import { isValidUrl } from '../../lib/printItems';
 import { colors } from '../../theme/colors';
 import { typography } from '../../theme/typography';
 import { ActionButton } from '../common/ActionButton';
 import { confirmAction } from '../common/confirmAction';
+import { DragHandle } from '../common/DragHandle';
 import { PrintItemRow } from './PrintItemRow';
 
 const LINK_ERROR_MS = 2500;
 
 export function PrintScreen({ store }: { store: AppStore }) {
   const { printItems } = store.state;
+  const pending = printItems.filter((item) => !item.printed);
+  const printed = printItems.filter((item) => item.printed);
   const [title, setTitle] = useState('');
   const [link, setLink] = useState('');
   const [formError, setFormError] = useState<string | null>(null);
@@ -52,8 +60,16 @@ export function PrintScreen({ store }: { store: AppStore }) {
     if (confirmed) store.clearPrintedItems();
   }
 
+  const rowProps = (item: PrintItem) => ({
+    item,
+    linkError: failedId === item.id,
+    onDelete: () => store.deletePrintItem(item.id),
+    onOpen: () => handleOpen(item.id, item.url),
+    onToggle: () => store.togglePrintItem(item.id),
+  });
+
   return (
-    <ScrollView
+    <NestableScrollContainer
       contentContainerStyle={styles.content}
       keyboardShouldPersistTaps="handled"
     >
@@ -85,25 +101,41 @@ export function PrintScreen({ store }: { store: AppStore }) {
         </Text>
       ) : null}
       <View>
-        {sortPrintItems(printItems).map((item) => (
-          <PrintItemRow
-            item={item}
-            key={item.id}
-            linkError={failedId === item.id}
-            onDelete={() => store.deletePrintItem(item.id)}
-            onOpen={() => handleOpen(item.id, item.url)}
-            onToggle={() => store.togglePrintItem(item.id)}
-          />
+        <NestableDraggableFlatList
+          data={pending}
+          keyboardShouldPersistTaps="handled"
+          keyExtractor={(item) => item.id}
+          onDragEnd={({ from, to }) => {
+            if (from !== to) store.movePrintItem(pending[from].id, to);
+          }}
+          renderItem={({ item, getIndex, drag, isActive }) => (
+            <PrintItemRow
+              {...rowProps(item)}
+              handle={
+                <DragHandle
+                  drag={drag}
+                  index={getIndex() ?? 0}
+                  isActive={isActive}
+                  name={item.title}
+                  onMove={(toIndex) => store.movePrintItem(item.id, toIndex)}
+                />
+              }
+              isActive={isActive}
+            />
+          )}
+        />
+        {printed.map((item) => (
+          <PrintItemRow {...rowProps(item)} key={item.id} />
         ))}
       </View>
-      {printItems.some((item) => item.printed) ? (
+      {printed.length > 0 ? (
         <ActionButton
           icon="trash-bin-outline"
           label="Limpar impressos"
           onPress={handleClearPrinted}
         />
       ) : null}
-    </ScrollView>
+    </NestableScrollContainer>
   );
 }
 

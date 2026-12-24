@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { PrintItem } from '../../lib/appState';
@@ -10,6 +11,8 @@ import { IconButton } from '../common/IconButton';
 type PrintItemRowProps = {
   item: PrintItem;
   linkError: boolean;
+  handle?: ReactNode;
+  isActive?: boolean;
   onToggle: () => void;
   onOpen: () => void;
   onDelete: () => void;
@@ -18,12 +21,21 @@ type PrintItemRowProps = {
 export function PrintItemRow({
   item,
   linkError,
+  handle,
+  isActive = false,
   onToggle,
   onOpen,
   onDelete,
 }: PrintItemRowProps) {
   return (
-    <View style={styles.row}>
+    <View
+      style={[
+        styles.row,
+        handle ? styles.rowWithHandle : null,
+        isActive ? styles.rowActive : null,
+      ]}
+    >
+      {handle}
       <Pressable
         accessibilityLabel={`Marcar ${item.title}`}
         accessibilityRole="checkbox"
@@ -70,6 +82,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     marginBottom: 6,
     paddingLeft: 12,
+  },
+  rowWithHandle: {
+    paddingLeft: 0,
+  },
+  rowActive: {
+    elevation: 6,
   },
   check: {
     justifyContent: 'center',
