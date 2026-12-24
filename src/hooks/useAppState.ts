@@ -15,6 +15,7 @@ import {
   addPrintItem,
   clearPrinted,
   deletePrintItem,
+  movePrintItem,
   togglePrinted,
 } from '../lib/printItems';
 import {
@@ -117,6 +118,8 @@ export function useAppState() {
     addPrintItem: (title: string, url: string) =>
       update(addPrintItem(state, createId('print'), title, url)),
     togglePrintItem: (id: string) => update(togglePrinted(state, id)),
+    movePrintItem: (id: string, toIndex: number) =>
+      update(movePrintItem(state, id, toIndex)),
     deletePrintItem: (id: string) => update(deletePrintItem(state, id)),
     clearPrintedItems: () => update(clearPrinted(state)),
     countExpiredOneOffs: (keepDays: number) =>

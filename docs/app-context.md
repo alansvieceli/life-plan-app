@@ -14,7 +14,7 @@ One JSON state document in AsyncStorage (`houses`, `routines`, `oneOffs`, `shopp
 
 ## Tasks and print list
 
-A task has a title, a date and a done flag (no time, duration or notification). It shows in the `Tarefas` block of its day in `Semana`; the day strip marks days with a pending task. Unfinished tasks from past days move to today on app start (after a successful read) and every time the app returns to the foreground; done tasks stay on their day. Rollover does not run after a restore or reset. A print item has a title, a link (`http://` or `https://` with a host, validated on save and on restore) and a printed flag; the link is only opened in the external browser, the app makes no network call. Print items are never deleted automatically.
+A task has a title, a date and a done flag (no time, duration or notification). It shows in the `Tarefas` block of its day in `Semana`; the day strip marks days with a pending task. Unfinished tasks from past days move to today on app start (after a successful read) and every time the app returns to the foreground; done tasks stay on their day. Rollover does not run after a restore or reset. A print item has a title, a link (`http://` or `https://` with a host, validated on save and on restore) and a printed flag; the link is only opened in the external browser, the app makes no network call. Pending print items are reordered in the `3D` tab with the same drag handle and screen reader actions as houses (`src/components/common/DragHandle.tsx`); printed items stay at the end, in stored order, without a handle. Print items are never deleted automatically.
 
 ## Retention
 

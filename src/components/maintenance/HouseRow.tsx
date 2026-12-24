@@ -1,17 +1,10 @@
-// MaterialIcons only for the six-dot drag grip, which Ionicons lacks (owner-approved exception).
-import { MaterialIcons } from '@expo/vector-icons';
 import { useState } from 'react';
-import {
-  type AccessibilityActionEvent,
-  Pressable,
-  StyleSheet,
-  TextInput,
-  View,
-} from 'react-native';
+import { StyleSheet, TextInput, View } from 'react-native';
 
 import type { House } from '../../lib/appState';
 import { colors } from '../../theme/colors';
 import { typography } from '../../theme/typography';
+import { DragHandle } from '../common/DragHandle';
 import { IconButton } from '../common/IconButton';
 
 type HouseRowProps = {
@@ -24,11 +17,6 @@ type HouseRowProps = {
   onMove: (toIndex: number) => void;
 };
 
-const moveActions = [
-  { name: 'decrement', label: 'Mover para cima' },
-  { name: 'increment', label: 'Mover para baixo' },
-];
-
 export function HouseRow({
   house,
   index,
@@ -40,10 +28,6 @@ export function HouseRow({
 }: HouseRowProps) {
   const [draft, setDraft] = useState(house.name);
 
-  function handleAccessibilityAction(event: AccessibilityActionEvent) {
-    onMove(index + (event.nativeEvent.actionName === 'increment' ? 1 : -1));
-  }
-
   function commit() {
     if (draft.trim() === '') {
       setDraft(house.name);
@@ -54,19 +38,13 @@ export function HouseRow({
 
   return (
     <View style={[styles.row, isActive ? styles.rowActive : null]}>
-      <Pressable
-        accessibilityActions={moveActions}
-        accessibilityHint="Segure e arraste para mudar a ordem"
-        accessibilityLabel={`Mover ${house.name}`}
-        accessibilityRole="adjustable"
-        delayLongPress={150}
-        disabled={isActive}
-        onAccessibilityAction={handleAccessibilityAction}
-        onLongPress={drag}
-        style={styles.handle}
-      >
-        <MaterialIcons color={colors.textSecondary} name="drag-indicator" size={24} />
-      </Pressable>
+      <DragHandle
+        drag={drag}
+        index={index}
+        isActive={isActive}
+        name={house.name}
+        onMove={onMove}
+      />
       <TextInput
         accessibilityLabel={`Nome da casa ${house.name}`}
         onChangeText={setDraft}
@@ -94,12 +72,6 @@ const styles = StyleSheet.create({
   },
   rowActive: {
     elevation: 6,
-  },
-  handle: {
-    alignItems: 'center',
-    height: 44,
-    justifyContent: 'center',
-    width: 44,
   },
   input: {
     backgroundColor: colors.surfaceMuted,

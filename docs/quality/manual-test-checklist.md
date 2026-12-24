@@ -41,6 +41,7 @@ Verificações que os testes unitários não cobrem. Rode no emulador ou em um a
 - [ ] Adicione um item com link válido; um link inválido (`printables.com`, `javascript:alert(1)`) mostra `Cole um link que comece com http:// ou https://` e não salva nada.
 - [ ] A linha mostra o domínio (por exemplo `printables.com`); tocar no título ou no ícone de abrir abre o navegador.
 - [ ] Marque como impresso: fica riscado e vai para o fim. A lixeira exclui na hora.
+- [ ] Segure a alça de seis pontos de um item pendente e arraste: a ordem muda e continua igual ao reabrir o app. Itens impressos não têm alça.
 - [ ] `Limpar impressos` pede confirmação e remove só os itens impressos.
 
 ## 5. Backup e restauração
