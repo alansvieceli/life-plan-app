@@ -3,6 +3,8 @@ import { foldText } from './text';
 
 const MAX_SPOOLS = 999;
 
+export const MAX_COLORS = 4;
+
 export type FilamentDraft = Omit<Filament, 'id'>;
 
 export type OptionList = 'filamentTypes' | 'filamentBrands';
@@ -20,6 +22,20 @@ const HEX_PATTERN = /^#?([0-9a-f]{6})$/i;
 export function normalizeHex(text: string): string | null {
   const match = HEX_PATTERN.exec(text.trim());
   return match ? `#${match[1].toUpperCase()}` : null;
+}
+
+// The stored extra colors: [] when there are none, null when they are invalid.
+export function normalizeExtraHexes(value: unknown): string[] | null {
+  if (value === undefined) return [];
+  if (!Array.isArray(value) || value.length > MAX_COLORS - 1) return null;
+  const hexes = value.map((hex) =>
+    typeof hex === 'string' ? normalizeHex(hex) : null,
+  );
+  return hexes.every((hex) => hex !== null) ? hexes : null;
+}
+
+export function filamentHexes(filament: FilamentDraft): string[] {
+  return [filament.colorHex, ...(filament.extraHexes ?? [])];
 }
 
 export function isValidSpools(value: unknown): value is number {
@@ -82,16 +98,26 @@ export function saveFilament(
 ): AppState {
   const colorName = draft.colorName.trim();
   const colorHex = normalizeHex(draft.colorHex);
+  const extraHexes = normalizeExtraHexes(draft.extraHexes);
   if (
     colorName === '' ||
     colorHex === null ||
+    extraHexes === null ||
     !isValidSpools(draft.spools) ||
     !state.filamentTypes.some((type) => type.id === draft.typeId) ||
     !state.filamentBrands.some((brand) => brand.id === draft.brandId)
   ) {
     return state;
   }
-  const saved: Filament = { ...draft, id: id ?? newId, colorName, colorHex };
+  const saved: Filament = {
+    id: id ?? newId,
+    typeId: draft.typeId,
+    brandId: draft.brandId,
+    colorName,
+    colorHex,
+    ...(extraHexes.length > 0 ? { extraHexes } : null),
+    spools: draft.spools,
+  };
   return {
     ...state,
     filaments:

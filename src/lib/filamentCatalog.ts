@@ -6,13 +6,13 @@ type CatalogLine = {
   material: string;
   line: string;
   isApproximate?: boolean;
-  colors: Record<string, string>;
+  colors: Record<string, string | string[]>;
 };
 
 export type CatalogColor = {
   key: string;
   name: string;
-  hex: string;
+  hexes: string[];
   line: string;
   isApproximate: boolean;
 };
@@ -26,8 +26,10 @@ const brandAliases: Record<string, string> = { volt3d: 'voolt3d', bambu: 'bambul
 // Most brands publish color names in English; the user types in Portuguese.
 const englishWords: Record<string, string[]> = {
   amarelo: ['yellow'],
+  arco: ['rainbow'],
   azul: ['blue'],
   bege: ['beige'],
+  bicolor: ['dual', 'duo'],
   branco: ['white'],
   ciano: ['cyan'],
   cinza: ['grey', 'gray'],
@@ -35,7 +37,9 @@ const englishWords: Record<string, string[]> = {
   cobre: ['copper'],
   creme: ['cream'],
   dourado: ['gold', 'golden'],
+  duo: ['dual'],
   escuro: ['dark'],
+  iris: ['rainbow'],
   laranja: ['orange'],
   lilas: ['lilac', 'lavender'],
   madeira: ['wood'],
@@ -46,6 +50,7 @@ const englishWords: Record<string, string[]> = {
   rosa: ['pink'],
   roxo: ['purple', 'violet'],
   transparente: ['transparent', 'clear'],
+  tricolor: ['tri'],
   turquesa: ['turquoise', 'teal'],
   verde: ['green'],
   vermelho: ['red'],
@@ -92,11 +97,17 @@ function prefixesFor(typed: string): string[] {
 
 // 0 when every typed word begins a word of the name, 1 when some is only inside one,
 // null when the name does not match.
-function matchRank(typedWords: string[], nameWords: string[]): 0 | 1 | null {
+function matchRank(
+  typedWords: string[],
+  nameWords: string[],
+  lineWords: string[],
+): 0 | 1 | null {
   let rank: 0 | 1 = 0;
   for (const typed of typedWords) {
     const prefixes = prefixesFor(typed);
-    if (nameWords.some((word) => prefixes.some((p) => word.startsWith(p)))) continue;
+    // A line such as "Silk PLA+ Rainbow" says what its names ("Rainbow 02") do not.
+    const words = typed.length > 2 ? [...nameWords, ...lineWords] : nameWords;
+    if (words.some((word) => prefixes.some((p) => word.startsWith(p)))) continue;
     if (!nameWords.some((word) => word.includes(typed))) return null;
     rank = 1;
   }
@@ -112,15 +123,16 @@ export function searchCatalog(
   if (wanted.length === 0) return [];
   const found: { rank: number; color: CatalogColor }[] = [];
   for (const line of linesFor(brandName, typeName)) {
-    for (const [name, hex] of Object.entries(line.colors)) {
-      const rank = matchRank(wanted, wordsOf(name));
+    const lineWords = wordsOf(line.line).filter((word) => !/^(pla|petg)/.test(word));
+    for (const [name, value] of Object.entries(line.colors)) {
+      const rank = matchRank(wanted, wordsOf(name), lineWords);
       if (rank === null) continue;
       found.push({
         rank,
         color: {
           key: `${line.material}|${line.line}|${name}`,
           name,
-          hex,
+          hexes: Array.isArray(value) ? value : [value],
           line: line.line,
           isApproximate: line.isApproximate === true,
         },

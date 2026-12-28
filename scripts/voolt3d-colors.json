@@ -106,5 +106,23 @@
     "Natural Cosmos": "#94948F",
     "Vermelho Marte Cosmos": "#C3290E",
     "Verde Oliva": "#546638"
+  },
+  "PLA Duo Color V-Silk": {
+    "Dourado com Preto": ["#CEA31C", "#262424"],
+    "Azul com Preto": ["#1171C9", "#262424"],
+    "Dourado com Verde": ["#CEA31C", "#058142"],
+    "Dourado com Ametista": ["#CEA31C", "#742761"],
+    "Verde com Preto": ["#058142", "#262424"],
+    "Laranja com Preto": ["#FD6A03", "#262424"],
+    "Verde com Ametista": ["#058142", "#742761"],
+    "Rosa com Preto": ["#F01190", "#262424"],
+    "Azul Safira com Ametista": ["#112C99", "#742761"],
+    "Vermelho com Preto": ["#CF182A", "#262424"]
+  },
+  "PLA Tri Color V-Silk": {
+    "Azul / Laranja / Verde Neon": ["#1171C9", "#FD6A03", "#9AE829"],
+    "Azul Safira / Dourado / Verde": ["#112C99", "#CEA31C", "#058142"],
+    "Ametista / Azul Safira / Dourado": ["#742761", "#112C99", "#CEA31C"],
+    "Dourado / Rosa Choque / Verde": ["#CEA31C", "#D7043E", "#058142"]
   }
 }

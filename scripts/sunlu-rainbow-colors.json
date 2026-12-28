@@ -1,0 +1,23 @@
+{
+  "source": "Measured from the product photos of https://store.sunlu.com on 2026-12-28; approximate values, one per color band.",
+  "PLA Rainbow": {
+    "Rainbow 01": ["#DB393C", "#EEB446", "#358B8F", "#86557B"],
+    "Rainbow 02": ["#CE5850", "#2BB4E7", "#4067DF", "#C35990"],
+    "Rainbow 03": ["#9A56E7", "#ED75C7", "#7545D0", "#C8A4EB"],
+    "Rainbow 04": ["#148BF9", "#63D8BA", "#FAC863", "#D577C2"]
+  },
+  "Silk PLA+ Rainbow": {
+    "Silk Rainbow 01": ["#439298", "#BEAF33", "#C05D5F", "#A17490"],
+    "Silk Rainbow 02": ["#3E5DCA", "#AD3E62", "#7D50A0"],
+    "Silk Rainbow 03": ["#8D6DCD", "#F0CBE0", "#F58DC3"],
+    "Silk Rainbow 04": ["#2DB3F6", "#DA7CCE", "#EAB763", "#7BC4A5"],
+    "Silk Rainbow 05": ["#CDBA86", "#82CDBD", "#CD997F", "#D2809F"],
+    "Silk Rainbow 06": ["#2DA5E1", "#BD5B9B", "#61C191"]
+  },
+  "PLA Transparent Rainbow": {
+    "Transparent Rainbow 01": ["#C24725", "#7A304B", "#3D7CA7", "#689C56"],
+    "Transparent Rainbow 02": ["#A73D52", "#4866BA"],
+    "Transparent Rainbow 03": ["#8A4BD8", "#B659B3"],
+    "Transparent Rainbow 04": ["#2BA8B2", "#A16A75", "#5EAA99"]
+  }
+}

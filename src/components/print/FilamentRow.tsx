@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import type { FilamentRowData } from '../../lib/filaments';
+import { type FilamentRowData, filamentHexes } from '../../lib/filaments';
 import { colors } from '../../theme/colors';
 import { listStyles } from '../../theme/listStyles';
 import { typography } from '../../theme/typography';
@@ -23,7 +23,7 @@ export function FilamentRow({ row, onEdit, onChangeSpools }: FilamentRowProps) {
         onPress={onEdit}
         style={[styles.body, filament.spools === 0 ? styles.finished : null]}
       >
-        <ColorSwatch hex={filament.colorHex} size={32} />
+        <ColorSwatch hexes={filamentHexes(filament)} size={32} />
         <View style={styles.texts}>
           <Text numberOfLines={2} style={styles.name}>
             {filament.colorName}

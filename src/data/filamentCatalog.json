@@ -173,6 +173,21 @@
   {
     "brand": "Bambu Lab",
     "material": "PLA",
+    "line": "PLA Basic Gradient",
+    "colors": {
+      "Arctic Whisper": ["#9CDBD9", "#FFFFFF"],
+      "Blueberry Bubblegum": ["#6FCAEF", "#8573DD"],
+      "Cotton Candy Cloud": ["#E7C1D5", "#8EC9E9"],
+      "Dusk Glare": ["#ED9558", "#CE4406"],
+      "Mint Lime": ["#B6FF43", "#4EC939"],
+      "Ocean to Meadow": ["#307FE2", "#54FF9B"],
+      "Pink Citrus": ["#F78F77", "#E4505A"],
+      "Solar Breeze": ["#E94B3C", "#FFFFFF"]
+    }
+  },
+  {
+    "brand": "Bambu Lab",
+    "material": "PLA",
     "line": "PLA Galaxy",
     "colors": {
       "Brown": "#684A43",
@@ -280,6 +295,23 @@
       "Purple": "#854CE4",
       "Silver": "#EAECEB",
       "White": "#FFFFFF"
+    }
+  },
+  {
+    "brand": "Bambu Lab",
+    "material": "PLA",
+    "line": "PLA Silk Dual Color",
+    "colors": {
+      "Aurora Purple": ["#7F3696", "#006EC9"],
+      "Blue Hawaii (Blue-Green)": ["#60A4E8", "#4CE4A0"],
+      "Dawn Radiance": ["#EC984C", "#6CD4BC", "#A66EB9", "#D89694"],
+      "Gilded Rose (Pink-Gold)": ["#FF9425", "#FCA2BF"],
+      "Midnight Blaze (Blue-Red)": ["#0047BB", "#7D1B49"],
+      "Mystic Magenta (Green-Purple)": ["#720062", "#3A913F"],
+      "Neon City (Blue-Magenta)": ["#0047BB", "#BB22A3"],
+      "Phantom Blue (Blue-Black)": ["#00629B", "#000000"],
+      "South Beach": ["#F772A4", "#00918B"],
+      "Velvet Eclipse (Black-Red)": ["#000000", "#A34342"]
     }
   },
   {
@@ -613,16 +645,6 @@
   {
     "brand": "Creality",
     "material": "PLA",
-    "line": "Hyper Rainbow PLA",
-    "colors": {
-      "Spring Lake": "#92CCA8",
-      "Wild Blossom-Long": "#D7A7A8",
-      "Wild Blossom-Short": "#68B484"
-    }
-  },
-  {
-    "brand": "Creality",
-    "material": "PLA",
     "line": "PLA",
     "colors": {
       "Apple Green": "#9AEE6C",
@@ -641,6 +663,8 @@
       "Ivory White": "#E2DEDB",
       "Jade Green": "#98FBCB",
       "Navy Blue": "#005DA4",
+      "Rainbow": ["#FF8B47", "#771B6B", "#00A594", "#F5E457"],
+      "Rainbow Upgrade": ["#36DBE7", "#F7A7A1", "#F297DA", "#8846AE"],
       "Red": "#D21B3C",
       "Silver": "#C9D0D4",
       "Upgrade + Jade Green": "#98FBCB",
@@ -673,10 +697,15 @@
     "colors": {
       "Blue": "#0378D0",
       "Gold": "#F6C500",
+      "Golden-Red": ["#F6C500", "#E03F26"],
+      "Golden-Silver": ["#ABACB0", "#F6C500"],
+      "Pink-Purple": ["#8846AE", "#FF72B6"],
       "Purple": "#8846AE",
+      "Rainbow": ["#8846AE", "#4E7642", "#FCE575", "#AD4F54"],
       "Red Copper": "#C06341",
       "Silver": "#C9D0D4",
-      "White": "#FFFFFF"
+      "White": "#FFFFFF",
+      "Yellow-Blue": ["#FBF942", "#0078BF"]
     }
   },
   {
@@ -1062,13 +1091,20 @@
     "colors": {
       "Black": "#4B4B4C",
       "Black Green": "#668000",
+      "Black Purple": ["#000000", "#AE00FF"],
+      "Black Red": ["#000000", "#C80181"],
+      "Blue Green": ["#0099E6", "#41A840"],
+      "Blue Green Orange": ["#0353BA", "#3D9441", "#FA8423"],
       "Blue Magenta": "#77398B",
+      "Blue Purple": ["#0353BA", "#B645A9"],
+      "Blue Purple Black": ["#0353BA", "#6C47B2", "#000000"],
       "Bluish Purple": "#6054CF",
       "Bronze": "#A45B27",
       "Copper": "#B2744F",
       "Coral Pink": "#FC8397",
       "Gold": "#FFD10E",
       "Golden Yellow": "#E1BB31",
+      "Green Red": ["#3D9441", "#ED1536"],
       "Holly Green": "#408E67",
       "Mint Green": "#9AE0DD",
       "Peach Pink": "#F7CFD4",
@@ -1221,6 +1257,21 @@
   {
     "brand": "eSUN",
     "material": "PLA",
+    "line": "Mystic Silk PLA",
+    "colors": {
+      "Blue Orange Green": ["#60AB61", "#BB6D48", "#0353BA"],
+      "Blue Red Purple": ["#0E21AE", "#ED1536", "#8846AE"],
+      "Bronze Purple Green": ["#1D7C6A", "#926043", "#6C47B2"],
+      "Gold Silver Copper": ["#E3B145", "#C9D0D4", "#863938"],
+      "Red Black Gold": ["#E3B145", "#000000", "#C01616"],
+      "Red Gold Purple": ["#FFCB47", "#E03F26", "#8846AE"],
+      "Red Green Blue": ["#206233", "#386DFF", "#E34A94"],
+      "Red Yellow Blue": ["#386DFF", "#C01616", "#FBE200"]
+    }
+  },
+  {
+    "brand": "eSUN",
+    "material": "PLA",
     "line": "Peak PLA",
     "colors": {
       "Green": "#00CC00",
@@ -1358,16 +1409,10 @@
     "material": "PLA",
     "line": "PLA-Luminous",
     "colors": {
+      "eStars Luminous Shiny Galaxy Black": ["#000000", "#206233"],
       "Luminous Blue": "#007BD5",
-      "Luminous Green": "#01DC8A"
-    }
-  },
-  {
-    "brand": "eSUN",
-    "material": "PLA",
-    "line": "PLA-Luminous Rainbow",
-    "colors": {
-      "Luminous Rainbow": "#52DDE6"
+      "Luminous Green": "#01DC8A",
+      "Luminous Rainbow": ["#F297DA", "#62E480", "#FFFFFF", "#1ADAFB"]
     }
   },
   {
@@ -1396,6 +1441,15 @@
       "Black White": "#403C3C",
       "Dark Grey": "#3F4964",
       "Deep Black": "#202022",
+      "Dual Color Black White": ["#FFFFFF", "#000000"],
+      "Dual Color Green Blue": ["#008059", "#005DA4"],
+      "Dual Color Green Pink": ["#62E480", "#F87FB5"],
+      "Dual Color Green Purple": ["#8846AE", "#62E480"],
+      "Dual Color Purple Blue": ["#9761B5", "#2E56F1"],
+      "Dual Color Purple Yellow": ["#8846AE", "#F3C102"],
+      "Dual Color Red Black": ["#E20010", "#000000"],
+      "Dual Color Red Blue": ["#2E56F1", "#E20010"],
+      "Dual Color Red Yellow": ["#E03F26", "#FCE575"],
       "Green Blue": "#69B09C",
       "Green Pink": "#BB989A",
       "Green Purple": "#9CA89A",
@@ -1412,7 +1466,8 @@
       "Peach Pink": "#FCF4F6",
       "Purple Blue": "#727FEA",
       "Purple Yellow": "#976DA1",
-      "Rainbow": "#DDE5BE",
+      "Rainbow Paddy Field": ["#FCE575", "#62E480"],
+      "Rainbow Sunrise": ["#FCE575", "#F67405", "#E03F26"],
       "Red Black": "#B95E5D",
       "Red Blue": "#8E5B6D",
       "Strawberry Red": "#FE7083",
@@ -1441,6 +1496,7 @@
       "Jacinth": "#E03F26",
       "Lime": "#A3E60B",
       "Purple": "#6120AC",
+      "Rainbow": ["#FBE200", "#D18136", "#ADEBB3"],
       "Red": "#FC2922",
       "Silver": "#ABACB0",
       "Violet": "#E856A2",
@@ -1453,12 +1509,44 @@
     "material": "PLA",
     "line": "PLA-Silk Candy",
     "colors": {
-      "Blue+Green": "#042B16",
-      "Red+Gold": "#FF4945",
-      "Red+Gold+Blue": "#C5532E",
-      "Red+Gold+Green": "#CCAA46",
-      "Silver+Black": "#6B747B",
-      "Silver+Blue": "#19479C"
+      "Blue Green": ["#0078BF", "#06924D"],
+      "Gold Blue Green": ["#F6C500", "#06B100", "#0078BF"],
+      "Red Gold": ["#ED1536", "#F6C500"],
+      "Red Gold Blue": ["#FFCB47", "#F00C00", "#2E56F1"],
+      "Silver Black": ["#C9D0D4", "#000000"]
+    }
+  },
+  {
+    "brand": "eSUN",
+    "material": "PLA",
+    "line": "PLA-Silk Candy",
+    "colors": {
+      "Blue+Green": ["#1F5FD0", "#1FA25A"],
+      "Red+Gold": ["#D7202E", "#D4A514"],
+      "Red+Gold+Blue": ["#D7202E", "#D4A514", "#1F5FD0"],
+      "Red+Gold+Green": ["#D7202E", "#D4A514", "#1FA25A"],
+      "Silver+Black": ["#BFC3C8", "#1A1A1A"],
+      "Silver+Blue": ["#BFC3C8", "#1F5FD0"]
+    },
+    "isApproximate": true
+  },
+  {
+    "brand": "eSUN",
+    "material": "PLA",
+    "line": "PLA-Silk Magic",
+    "colors": {
+      "Black Green": ["#000000", "#1D7C6A"],
+      "Black Purple": ["#8846AE", "#000000"],
+      "Brone+Purple+Green": "#C58C88",
+      "Bule+Orange+Green": "#7DD297",
+      "Dark Twinkling Blue": "#3B3F6B",
+      "Dark Twinkling Gold": ["#1C393D", "#AF7D00"],
+      "Dark Twinkling Green": ["#663D7E", "#1C393D"],
+      "Dark Twinkling Purple": ["#771B6B", "#4C5E46"],
+      "Green Blue": ["#4E7642", "#0353BA"],
+      "Purple Gold": ["#8846AE", "#E3B145"],
+      "Red Gold": ["#FB6066", "#E3B145"],
+      "Red Green": ["#4E7642", "#D33D3D"]
     }
   },
   {
@@ -1466,30 +1554,28 @@
     "material": "PLA",
     "line": "PLA-Silk Magic",
     "colors": {
-      "Black+Gold": "#B0A34E",
-      "Black+Green": "#004E35",
-      "Black+Purple": "#333137",
-      "Black+Red": "#712821",
-      "Black Gold": "#CE8D00",
-      "Blue+Red+Purple": "#AB5A97",
-      "Blue+Silver": "#042882",
-      "Brone+Purple+Green": "#C58C88",
-      "Bule+Orange+Green": "#7DD297",
-      "Dark Twinkling Blue": "#3B3F6B",
-      "Gold+Green+Black": "#334534",
-      "Gold+Red+Green": "#D96098",
-      "Gold+Silver": "#DDD9C8",
-      "Gold+Silver+Copper": "#BC5347",
-      "Green+Blue": "#195860",
-      "Purple+Gold": "#E9BC96",
-      "Red+Black+Gold": "#55414B",
-      "Red+Blue": "#868DD3",
-      "Red+Gold": "#EF3324",
-      "Red+Gold+Purple": "#BB7069",
-      "Red+Green": "#713B2C",
-      "Red+Green+Blue": "#B28C8C",
-      "Red+Yellow+Blue": "#5E2120"
-    }
+      "Black+Gold": ["#1A1A1A", "#D4A514"],
+      "Black+Green": ["#1A1A1A", "#1FA25A"],
+      "Black+Purple": ["#1A1A1A", "#7A3FC4"],
+      "Black+Red": ["#1A1A1A", "#D7202E"],
+      "Black Gold": ["#1A1A1A", "#D4A514"],
+      "Blue+Red+Purple": ["#1F5FD0", "#D7202E", "#7A3FC4"],
+      "Blue+Silver": ["#1F5FD0", "#BFC3C8"],
+      "Gold+Green+Black": ["#D4A514", "#1FA25A", "#1A1A1A"],
+      "Gold+Red+Green": ["#D4A514", "#D7202E", "#1FA25A"],
+      "Gold+Silver": ["#D4A514", "#BFC3C8"],
+      "Gold+Silver+Copper": ["#D4A514", "#BFC3C8", "#B8693D"],
+      "Green+Blue": ["#1FA25A", "#1F5FD0"],
+      "Purple+Gold": ["#7A3FC4", "#D4A514"],
+      "Red+Black+Gold": ["#D7202E", "#1A1A1A", "#D4A514"],
+      "Red+Blue": ["#D7202E", "#1F5FD0"],
+      "Red+Gold": ["#D7202E", "#D4A514"],
+      "Red+Gold+Purple": ["#D7202E", "#D4A514", "#7A3FC4"],
+      "Red+Green": ["#D7202E", "#1FA25A"],
+      "Red+Green+Blue": ["#D7202E", "#1FA25A", "#1F5FD0"],
+      "Red+Yellow+Blue": ["#D7202E", "#F7D21E", "#1F5FD0"]
+    },
+    "isApproximate": true
   },
   {
     "brand": "eSUN",
@@ -1507,17 +1593,7 @@
     "material": "PLA",
     "line": "PLA-Silk Rainbow",
     "colors": {
-      "CORAL": "#145559",
-      "DRAGON PALACE": "#ED8770",
-      "FLAMING MOUNTAIN": "#E89865",
-      "FOREST": "#00AB84",
-      "HUAGUO MOUNTAIN": "#AFB1C0",
-      "JADE POOL": "#7C8BAC",
-      "MOON PALACE": "#D4AFA7",
-      "MORNING GLORY": "#978092",
-      "RAINBOW A": "#042B16",
-      "SCORCHING SUN": "#C61F19",
-      "UNIVERSE": "#2A4A32"
+      "Metal": ["#FF8133", "#9CBF60", "#BB6D48", "#5FBCDD"]
     }
   },
   {
@@ -1669,6 +1745,8 @@
       "Blue To Glow Blue": "#39B9DB",
       "Green To Glow Green": "#00CC00",
       "Red To Glow Red": "#F00C00",
+      "White To Glow Blue": ["#1ADAFB", "#F5F5F5"],
+      "White To Glow Green": ["#46DF55", "#FFFFFF"],
       "Yellow To Glow Yellow": "#E4FF33"
     }
   },
@@ -1805,6 +1883,8 @@
       "Blue": "#0099E6",
       "Green": "#00CC00",
       "Red": "#F00C00",
+      "White to Glow Blue": ["#FFFFFF", "#39B9DB"],
+      "White to Glow Green": ["#00CC00", "#F5F5F5"],
       "Yellow": "#E4FF33"
     }
   },
@@ -1936,6 +2016,7 @@
       "Pink": "#F4A0B1",
       "Pink(Sakura Pink)": "#EEAFB8",
       "Purple": "#A67DFF",
+      "Rainbow": ["#E03F26", "#488D94", "#FBE200", "#9F6979"],
       "Red": "#F61F1F",
       "Roasted Chestnut": "#9D8C7C",
       "Roasted Chestnut Black": "#242422",
@@ -2057,14 +2138,15 @@
     "material": "PLA",
     "line": "PLA Matte Dual-Color",
     "colors": {
-      "Black Blue": "#0D146E",
-      "Black Red": "#6A0611",
-      "Green Purple": "#578EB2",
-      "Orange Red": "#EB4C3F",
-      "Red Blue": "#7E1FA8",
-      "Red Yellow": "#E56428",
-      "Yellow Cyan": "#95CB70"
-    }
+      "Black Blue": ["#1A1A1A", "#1F5FD0"],
+      "Black Red": ["#1A1A1A", "#D7202E"],
+      "Green Purple": ["#1FA25A", "#7A3FC4"],
+      "Orange Red": ["#F5761A", "#D7202E"],
+      "Red Blue": ["#D7202E", "#1F5FD0"],
+      "Red Yellow": ["#D7202E", "#F7D21E"],
+      "Yellow Cyan": ["#F7D21E", "#25B7D3"]
+    },
+    "isApproximate": true
   },
   {
     "brand": "SUNLU",
@@ -2080,11 +2162,12 @@
     "brand": "SUNLU",
     "material": "PLA",
     "line": "PLA Rainbow",
+    "isApproximate": true,
     "colors": {
-      "Rainbow01": "#9D563C",
-      "Rainbow02": "#8C6C9B",
-      "Rainbow03": "#A861AF",
-      "Rainbow04": "#A861AF"
+      "Rainbow 01": ["#DB393C", "#EEB446", "#358B8F", "#86557B"],
+      "Rainbow 02": ["#CE5850", "#2BB4E7", "#4067DF", "#C35990"],
+      "Rainbow 03": ["#9A56E7", "#ED75C7", "#7545D0", "#C8A4EB"],
+      "Rainbow 04": ["#148BF9", "#63D8BA", "#FAC863", "#D577C2"]
     }
   },
   {
@@ -2101,11 +2184,12 @@
     "brand": "SUNLU",
     "material": "PLA",
     "line": "PLA Transparent Rainbow",
+    "isApproximate": true,
     "colors": {
-      "01": "#ACA4A5",
-      "02": "#A8A1B9",
-      "03": "#B8A8C2",
-      "04": "#AAAAB0"
+      "Transparent Rainbow 01": ["#C24725", "#7A304B", "#3D7CA7", "#689C56"],
+      "Transparent Rainbow 02": ["#A73D52", "#4866BA"],
+      "Transparent Rainbow 03": ["#8A4BD8", "#B659B3"],
+      "Transparent Rainbow 04": ["#2BA8B2", "#A16A75", "#5EAA99"]
     }
   },
   {
@@ -2300,40 +2384,43 @@
     "material": "PLA",
     "line": "Silk PLA+ Dual-Color",
     "colors": {
-      "Black Blue": "#16085B",
-      "Black Gold": "#6B6D34",
-      "Black Green": "#184635",
-      "Black Purple": "#390A57",
-      "Black White": "#7F7F7F",
-      "Blue Green": "#56C2C3",
-      "Green Purple": "#725F7C",
-      "Pink Gold": "#FEA781",
-      "Red Blue": "#6A2E8A",
-      "Red Gold": "#F97E49"
-    }
+      "Black Blue": ["#1A1A1A", "#1F5FD0"],
+      "Black Gold": ["#1A1A1A", "#D4A514"],
+      "Black Green": ["#1A1A1A", "#1FA25A"],
+      "Black Purple": ["#1A1A1A", "#7A3FC4"],
+      "Black White": ["#1A1A1A", "#F5F5F5"],
+      "Blue Green": ["#1F5FD0", "#1FA25A"],
+      "Green Purple": ["#1FA25A", "#7A3FC4"],
+      "Pink Gold": ["#F07FB0", "#D4A514"],
+      "Red Blue": ["#D7202E", "#1F5FD0"],
+      "Red Gold": ["#D7202E", "#D4A514"]
+    },
+    "isApproximate": true
   },
   {
     "brand": "SUNLU",
     "material": "PLA",
     "line": "Silk PLA+ Four-Color",
     "colors": {
-      "Black Gray Red Yellow": "#906345",
-      "Blue Purple Orange Yellow": "#9A7161",
-      "Blue Purple Red Gold": "#9B4A4F",
-      "Red Yellow Green Black": "#8A7955"
-    }
+      "Black Gray Red Yellow": ["#1A1A1A", "#8E9297", "#D7202E", "#F7D21E"],
+      "Blue Purple Orange Yellow": ["#1F5FD0", "#7A3FC4", "#F5761A", "#F7D21E"],
+      "Blue Purple Red Gold": ["#1F5FD0", "#7A3FC4", "#D7202E", "#D4A514"],
+      "Red Yellow Green Black": ["#D7202E", "#F7D21E", "#1FA25A", "#1A1A1A"]
+    },
+    "isApproximate": true
   },
   {
     "brand": "SUNLU",
     "material": "PLA",
     "line": "Silk PLA+ Rainbow",
+    "isApproximate": true,
     "colors": {
-      "01": "#E5CFC9",
-      "02": "#D4C2D8",
-      "03": "#E9DFEF",
-      "04": "#E6DFE0",
-      "05": "#F2E8E1",
-      "06": "#CFD5D3"
+      "Silk Rainbow 01": ["#439298", "#BEAF33", "#C05D5F", "#A17490"],
+      "Silk Rainbow 02": ["#3E5DCA", "#AD3E62", "#7D50A0"],
+      "Silk Rainbow 03": ["#8D6DCD", "#F0CBE0", "#F58DC3"],
+      "Silk Rainbow 04": ["#2DB3F6", "#DA7CCE", "#EAB763", "#7BC4A5"],
+      "Silk Rainbow 05": ["#CDBA86", "#82CDBD", "#CD997F", "#D2809F"],
+      "Silk Rainbow 06": ["#2DA5E1", "#BD5B9B", "#61C191"]
     }
   },
   {
@@ -2341,11 +2428,20 @@
     "material": "PLA",
     "line": "Silk PLA+ Tri-Color",
     "colors": {
-      "Black Gold Purple": "#8E6676",
-      "Blue Green Purple": "#5B5E60",
-      "Orange Blue Green": "#667371",
-      "Red Yellow Blue": "#8E6676",
-      "Red Yellow Green": "#C0AC7C"
+      "Black Gold Purple": ["#1A1A1A", "#D4A514", "#7A3FC4"],
+      "Blue Green Purple": ["#1F5FD0", "#1FA25A", "#7A3FC4"],
+      "Orange Blue Green": ["#F5761A", "#1F5FD0", "#1FA25A"],
+      "Red Yellow Blue": ["#D7202E", "#F7D21E", "#1F5FD0"],
+      "Red Yellow Green": ["#D7202E", "#F7D21E", "#1FA25A"]
+    },
+    "isApproximate": true
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PLA",
+    "line": "Temperature Color Change PLA",
+    "colors": {
+      "Orange to White": ["#F67405", "#FFFFFF"]
     }
   },
   {
@@ -2497,6 +2593,36 @@
       "Verde Bebê V-Silk": "#8EBCA5",
       "Vermelho Marsala Velvet": "#9A2C46",
       "Lilás Bebê V-Silk": "#C1A6F6"
+    }
+  },
+  {
+    "brand": "Voolt3D",
+    "material": "PLA",
+    "line": "PLA Duo Color V-Silk",
+    "isApproximate": true,
+    "colors": {
+      "Dourado com Preto": ["#CEA31C", "#262424"],
+      "Azul com Preto": ["#1171C9", "#262424"],
+      "Dourado com Verde": ["#CEA31C", "#058142"],
+      "Dourado com Ametista": ["#CEA31C", "#742761"],
+      "Verde com Preto": ["#058142", "#262424"],
+      "Laranja com Preto": ["#FD6A03", "#262424"],
+      "Verde com Ametista": ["#058142", "#742761"],
+      "Rosa com Preto": ["#F01190", "#262424"],
+      "Azul Safira com Ametista": ["#112C99", "#742761"],
+      "Vermelho com Preto": ["#CF182A", "#262424"]
+    }
+  },
+  {
+    "brand": "Voolt3D",
+    "material": "PLA",
+    "line": "PLA Tri Color V-Silk",
+    "isApproximate": true,
+    "colors": {
+      "Azul / Laranja / Verde Neon": ["#1171C9", "#FD6A03", "#9AE829"],
+      "Azul Safira / Dourado / Verde": ["#112C99", "#CEA31C", "#058142"],
+      "Ametista / Azul Safira / Dourado": ["#742761", "#112C99", "#CEA31C"],
+      "Dourado / Rosa Choque / Verde": ["#CEA31C", "#D7043E", "#058142"]
     }
   }
 ]
