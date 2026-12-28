@@ -11,11 +11,14 @@ import {
   parseBackupText,
   type RestoreResult,
 } from '../../lib/backup';
+import type { OptionList } from '../../lib/filaments';
 import type { RetentionSettings } from '../../lib/retention';
 import { pickBackupText, shareBackupFile } from '../../services/backupFiles';
 import { sha256 } from '../../services/sha256';
 import { confirmAction } from '../common/confirmAction';
 import { DataSection, type DataStatus } from './DataSection';
+import { FilamentOptionsModal } from './FilamentOptionsModal';
+import { FilamentsSection } from './FilamentsSection';
 import { HousesSection } from './HousesSection';
 import { RemindersSection } from './RemindersSection';
 import { RetentionSection } from './RetentionSection';
@@ -30,6 +33,7 @@ export function MaintenanceScreen({
   retention: DeviceSetting<RetentionSettings>;
 }) {
   const [status, setStatus] = useState<DataStatus>(null);
+  const [openList, setOpenList] = useState<OptionList | null>(null);
 
   async function handleKeepDays(keepDays: number) {
     const expired = store.countExpiredOneOffs(keepDays);
@@ -95,29 +99,44 @@ export function MaintenanceScreen({
   }
 
   return (
-    <NestableScrollContainer contentContainerStyle={styles.content}>
-      <HousesSection
-        getDeleteBlock={store.getDeleteBlock}
-        houses={store.state.houses}
-        onAdd={() => store.addHouse(`Casa ${store.state.houses.length + 1}`)}
-        onDelete={store.deleteHouse}
-        onMove={store.moveHouse}
-        onRename={store.renameHouse}
-      />
-      <RemindersSection
-        hasPermission={reminders.hasPermission}
-        onSelectMinutes={reminders.setMinutesBefore}
-        onToggle={reminders.setEnabled}
-        settings={reminders.settings}
-      />
-      <RetentionSection keepDays={retention.value.keepDays} onSelect={handleKeepDays} />
-      <DataSection
-        onBackup={handleBackup}
-        onReset={handleReset}
-        onRestore={handleRestore}
-        status={status}
-      />
-    </NestableScrollContainer>
+    <>
+      <NestableScrollContainer contentContainerStyle={styles.content}>
+        <HousesSection
+          getDeleteBlock={store.getDeleteBlock}
+          houses={store.state.houses}
+          onAdd={() => store.addHouse(`Casa ${store.state.houses.length + 1}`)}
+          onDelete={store.deleteHouse}
+          onMove={store.moveHouse}
+          onRename={store.renameHouse}
+        />
+        <FilamentsSection onOpen={setOpenList} options={store.state} />
+        <RemindersSection
+          hasPermission={reminders.hasPermission}
+          onSelectMinutes={reminders.setMinutesBefore}
+          onToggle={reminders.setEnabled}
+          settings={reminders.settings}
+        />
+        <RetentionSection
+          keepDays={retention.value.keepDays}
+          onSelect={handleKeepDays}
+        />
+        <DataSection
+          onBackup={handleBackup}
+          onReset={handleReset}
+          onRestore={handleRestore}
+          status={status}
+        />
+      </NestableScrollContainer>
+      {/* Outside the scroll container, which would swallow the first tap in the window
+        while the keyboard is open. */}
+      {openList ? (
+        <FilamentOptionsModal
+          list={openList}
+          onClose={() => setOpenList(null)}
+          store={store}
+        />
+      ) : null}
+    </>
   );
 }
 

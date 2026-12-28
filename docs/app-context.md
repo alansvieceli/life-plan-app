@@ -16,6 +16,8 @@ One JSON state document in AsyncStorage (`houses`, `routines`, `oneOffs`, `shopp
 
 A task has a title, a date and a done flag (no time, duration or notification). It shows in the `Tarefas` block of its day in `Semana`; the day strip marks days with a pending task. Unfinished tasks from past days move to today on app start (after a successful read) and every time the app returns to the foreground; done tasks stay on their day. Rollover does not run after a restore or reset. A print item has a title, a link (`http://` or `https://` with a host, validated on save and on restore) and a printed flag; the link is only opened in the external browser, the app makes no network call. Pending print items are reordered in the `3D` tab with the same drag handle and screen reader actions as houses (`src/components/common/DragHandle.tsx`); printed items stay at the end, in stored order, without a handle. Print items are never deleted automatically.
 
+The `3D` tab has two views, `Modelos` (the print list) and `Filamentos` (spec 006). A filament has a type, a brand, a color name, a `#RRGGBB` color and whole spools (0 to 999); at zero it stays in the list, dimmed. Types and brands are registered in `Manutenção` > `Filamentos` (defaults: PLA, PETG, Voolt3D, ELEGOO); one in use cannot be deleted. Color names are searched in a catalog bundled with the app (`src/data/filamentCatalog.json`, search in `src/lib/filamentCatalog.ts`), with a palette as fallback; there is no network call. Filaments, types and brands are part of the state document and of the backup.
+
 ## Retention
 
 One-off activities and **done** tasks older than a configurable period are deleted automatically so data does not accumulate: on app start and when the period is shortened in `Manutenção` > `Histórico` (7, 10, 15, 30 or 60 days; default 10; a confirmation is asked when something would be deleted). A one-off or done task is deleted when its date is before today minus the period. Pending tasks, routines, houses, shopping items and print items are never affected. The setting (`@life-plan-app/retention/v1`) is a device setting outside the state document and the backup. Restoring a backup does not clean up until the next start.
@@ -30,6 +32,7 @@ The app schedules local notifications (no backend) `minutesBefore` minutes befor
 - Shopping list: items to buy, each assigned to one of the two houses.
 - Maintenance section: backup and restore of all local data.
 - Day tasks and 3D print list (spec 004).
+- Filament catalog (spec 006).
 
 ## Constraints
 

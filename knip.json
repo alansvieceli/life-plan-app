@@ -4,6 +4,7 @@
     "**/*.{js,jsx,ts,tsx}!",
     "!jest.setup.ts!",
     "!scripts/build-apk.js!",
+    "!scripts/build-filament-catalog.js!",
     "!src/lib/stateFixtures.ts!"
   ],
   "ignoreDependencies": ["expo-updates"]

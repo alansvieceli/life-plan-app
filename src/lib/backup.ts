@@ -16,7 +16,7 @@ const errors = {
   notBackup: 'Este arquivo não é um backup do Life Plan.',
   unsupportedVersion: 'Versão de backup não suportada.',
   tampered: 'Backup inválido: o conteúdo foi alterado ou está corrompido.',
-  references: 'Backup inválido: há itens ligados a casas que não existem.',
+  references: 'Backup inválido: há itens ligados a cadastros que não existem.',
 } as const;
 
 const pad = (value: number) => String(value).padStart(2, '0');

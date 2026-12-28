@@ -1,3 +1,4 @@
+import { isValidSpools, normalizeHex } from './filaments';
 import { isValidPriceCents } from './money';
 import { isValidUrl } from './printItems';
 
@@ -31,6 +32,18 @@ export type Task = { id: string; title: string; date: string; done: boolean };
 
 export type PrintItem = { id: string; title: string; url: string; printed: boolean };
 
+// A name registered in Manutenção: a filament type or a filament brand.
+export type NamedOption = { id: string; name: string };
+
+export type Filament = {
+  id: string;
+  typeId: string;
+  brandId: string;
+  colorName: string;
+  colorHex: string; // #RRGGBB
+  spools: number;
+};
+
 export type AppState = {
   houses: House[];
   routines: Routine[];
@@ -38,6 +51,9 @@ export type AppState = {
   shoppingItems: ShoppingItem[];
   tasks: Task[];
   printItems: PrintItem[];
+  filamentTypes: NamedOption[];
+  filamentBrands: NamedOption[];
+  filaments: Filament[];
 };
 
 export type StateCheck =
@@ -58,6 +74,15 @@ export function createDefaultState(): AppState {
     shoppingItems: [],
     tasks: [],
     printItems: [],
+    filamentTypes: [
+      { id: 'filament-type-default-1', name: 'PLA' },
+      { id: 'filament-type-default-2', name: 'PETG' },
+    ],
+    filamentBrands: [
+      { id: 'filament-brand-default-1', name: 'Voolt3D' },
+      { id: 'filament-brand-default-2', name: 'ELEGOO' },
+    ],
+    filaments: [],
   };
 }
 
@@ -107,7 +132,7 @@ function parseList<T>(value: unknown, parseItem: (item: unknown) => T | null) {
   return parsed;
 }
 
-function parseHouse(value: unknown): House | null {
+function parseNamed(value: unknown): NamedOption | null {
   if (!isRecord(value) || !isText(value.id) || !isText(value.name)) return null;
   return { id: value.id, name: value.name.trim() };
 }
@@ -212,20 +237,60 @@ function parsePrintItem(value: unknown): PrintItem | null {
   };
 }
 
+function parseFilament(value: unknown): Filament | null {
+  if (
+    !isRecord(value) ||
+    !isText(value.id) ||
+    !isText(value.typeId) ||
+    !isText(value.brandId) ||
+    !isText(value.colorName) ||
+    typeof value.colorHex !== 'string' ||
+    !isValidSpools(value.spools)
+  ) {
+    return null;
+  }
+  const colorHex = normalizeHex(value.colorHex);
+  if (colorHex === null) return null;
+  return {
+    id: value.id,
+    typeId: value.typeId,
+    brandId: value.brandId,
+    colorName: value.colorName.trim(),
+    colorHex,
+    spools: value.spools,
+  };
+}
+
 // Lists added after the first release are optional so older data still loads.
-function parseOptionalList<T>(value: unknown, parseItem: (item: unknown) => T | null) {
-  return value === undefined ? [] : parseList(value, parseItem);
+function parseOptionalList<T>(
+  value: unknown,
+  parseItem: (item: unknown) => T | null,
+  whenMissing: T[] = [],
+) {
+  return value === undefined ? whenMissing : parseList(value, parseItem);
 }
 
 export function validateAppState(value: unknown): StateCheck {
   if (!isRecord(value)) return { ok: false, reason: 'shape' };
 
-  const houses = parseList(value.houses, parseHouse);
+  const houses = parseList(value.houses, parseNamed);
   const routines = parseList(value.routines, parseRoutine);
   const oneOffs = parseList(value.oneOffs, parseOneOff);
   const shoppingItems = parseList(value.shoppingItems, parseShoppingItem);
   const tasks = parseOptionalList(value.tasks, parseTask);
   const printItems = parseOptionalList(value.printItems, parsePrintItem);
+  const defaults = createDefaultState();
+  const filamentTypes = parseOptionalList(
+    value.filamentTypes,
+    parseNamed,
+    defaults.filamentTypes,
+  );
+  const filamentBrands = parseOptionalList(
+    value.filamentBrands,
+    parseNamed,
+    defaults.filamentBrands,
+  );
+  const filaments = parseOptionalList(value.filaments, parseFilament);
   if (
     !houses ||
     houses.length === 0 ||
@@ -233,7 +298,10 @@ export function validateAppState(value: unknown): StateCheck {
     !oneOffs ||
     !shoppingItems ||
     !tasks ||
-    !printItems
+    !printItems ||
+    !filamentTypes ||
+    !filamentBrands ||
+    !filaments
   ) {
     return { ok: false, reason: 'shape' };
   }
@@ -242,9 +310,24 @@ export function validateAppState(value: unknown): StateCheck {
   if (!shoppingItems.every((item) => houseIds.has(item.houseId))) {
     return { ok: false, reason: 'references' };
   }
+  const typeIds = new Set(filamentTypes.map((type) => type.id));
+  const brandIds = new Set(filamentBrands.map((brand) => brand.id));
+  if (!filaments.every((f) => typeIds.has(f.typeId) && brandIds.has(f.brandId))) {
+    return { ok: false, reason: 'references' };
+  }
   return {
     ok: true,
-    state: { houses, routines, oneOffs, shoppingItems, tasks, printItems },
+    state: {
+      houses,
+      routines,
+      oneOffs,
+      shoppingItems,
+      tasks,
+      printItems,
+      filamentTypes,
+      filamentBrands,
+      filaments,
+    },
   };
 }
 

@@ -102,7 +102,7 @@ Rules:
   - `Este arquivo não é um backup do Life Plan.`
   - `Versão de backup não suportada.`
   - `Backup inválido: o conteúdo foi alterado ou está corrompido.`
-  - `Backup inválido: há itens ligados a casas que não existem.`
+  - `Backup inválido: há itens ligados a cadastros que não existem.`
 - Export uses `expo-file-system` + `expo-sharing`; import uses `expo-document-picker`.
 
 ## Branding

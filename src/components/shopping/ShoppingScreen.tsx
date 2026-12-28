@@ -16,6 +16,7 @@ import { ActionButton } from '../common/ActionButton';
 import { ChipRow } from '../common/ChipRow';
 import { confirmAction } from '../common/confirmAction';
 import { FloatingAddButton } from '../common/FloatingAddButton';
+import { GroupHeader } from '../common/GroupHeader';
 import { ShoppingItemFormModal } from './ShoppingItemFormModal';
 import { ShoppingItemRow } from './ShoppingItemRow';
 import { ShoppingSummary } from './ShoppingSummary';
@@ -82,14 +83,7 @@ export function ShoppingScreen({ store }: { store: AppStore }) {
         {groups.map((group) => (
           <View key={group.house.id}>
             {filter === ALL ? (
-              <View style={styles.groupHeader}>
-                <Text numberOfLines={1} style={styles.groupName}>
-                  {group.house.name}
-                </Text>
-                <Text adjustsFontSizeToFit numberOfLines={1} style={styles.groupTotal}>
-                  {subtotalOf(group.house.id)}
-                </Text>
-              </View>
+              <GroupHeader name={group.house.name} total={subtotalOf(group.house.id)} />
             ) : null}
             {group.items.map((item) => (
               <ShoppingItemRow
@@ -135,25 +129,6 @@ const styles = StyleSheet.create({
   content: {
     gap: 8,
     paddingBottom: 80,
-  },
-  groupHeader: {
-    alignItems: 'baseline',
-    flexDirection: 'row',
-    gap: 12,
-    marginBottom: 6,
-    marginTop: 8,
-  },
-  groupName: {
-    color: colors.textPrimary,
-    flex: 1,
-    ...typography.sectionTitle,
-  },
-  groupTotal: {
-    color: colors.textPrimary,
-    flexShrink: 0,
-    fontVariant: ['tabular-nums'],
-    ...typography.body,
-    fontWeight: '700',
   },
   empty: {
     color: colors.textSecondary,

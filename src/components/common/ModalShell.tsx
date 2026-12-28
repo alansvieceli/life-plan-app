@@ -9,18 +9,32 @@ import {
   View,
 } from 'react-native';
 
+import { useKeyboardVisible } from '../../hooks/useKeyboardVisible';
 import { colors } from '../../theme/colors';
 import { typography } from '../../theme/typography';
 import { IconButton } from './IconButton';
 
-type ModalShellProps = { title: string; onClose: () => void; children: ReactNode };
+type ModalShellProps = {
+  title: string;
+  onClose: () => void;
+  // Set while the window shows an inner step, such as the options of a SelectField.
+  onBack?: () => void;
+  children: ReactNode;
+};
 
-export function ModalShell({ title, onClose, children }: ModalShellProps) {
+export function ModalShell({ title, onClose, onBack, children }: ModalShellProps) {
+  const isKeyboardVisible = useKeyboardVisible();
   return (
-    <Modal animationType="fade" onRequestClose={onClose} transparent visible>
+    <Modal animationType="fade" onRequestClose={onBack ?? onClose} transparent visible>
       {/* The modal is its own Android window and edge-to-edge does not resize it, so
-          `softwareKeyboardLayoutMode: resize` has no effect here: lift the sheet. */}
-      <KeyboardAvoidingView behavior="padding" style={styles.overlay}>
+          `softwareKeyboardLayoutMode: resize` has no effect here: lift the sheet.
+          Enabled only with the keyboard open: on Android the hide event leaves the
+          height of the system bar behind as a gap. */}
+      <KeyboardAvoidingView
+        behavior="padding"
+        enabled={isKeyboardVisible}
+        style={styles.overlay}
+      >
         <Pressable
           accessibilityLabel="Fechar"
           onPress={onClose}
@@ -28,11 +42,16 @@ export function ModalShell({ title, onClose, children }: ModalShellProps) {
         />
         <View style={styles.card}>
           <View style={styles.header}>
+            {onBack ? (
+              <IconButton icon="chevron-back" label="Voltar" onPress={onBack} />
+            ) : null}
             <Text style={styles.title}>{title}</Text>
             <IconButton icon="close" label="Fechar" onPress={onClose} />
           </View>
+          {/* Each step starts at its top. */}
           <ScrollView
             contentContainerStyle={styles.body}
+            key={title}
             keyboardShouldPersistTaps="handled"
           >
             {children}
@@ -71,6 +90,7 @@ const styles = StyleSheet.create({
   },
   title: {
     color: colors.textPrimary,
+    flex: 1,
     ...typography.screenTitle,
   },
   body: {
