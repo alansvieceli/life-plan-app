@@ -31,6 +31,29 @@ describe('searchCatalog', () => {
     expect(lines.every((line) => line.includes('PLA+'))).toBe(true);
   });
 
+  it('finds a rainbow by the way the box names it, with its bands', () => {
+    for (const query of ['Silk-Arco-Íris 2', 'rainbow 02']) {
+      const [first] = searchCatalog('Sunlu', 'PLA Silk', query);
+      expect(first).toMatchObject({
+        name: 'Silk Rainbow 02',
+        line: 'Silk PLA+ Rainbow',
+      });
+      expect(first.hexes).toHaveLength(3);
+    }
+  });
+
+  it('finds two-color spools by either word, in any language', () => {
+    const duo = searchCatalog('Voolt3D', 'PLA', 'duo preto');
+    expect(duo.length).toBeGreaterThan(0);
+    expect(duo.every((color) => color.hexes.length === 2)).toBe(true);
+    const bicolor = searchCatalog('SUNLU', 'PLA Silk', 'bicolor azul');
+    expect(bicolor.map((color) => color.name)).toContain('Black Blue');
+  });
+
+  it('does not match every color by the material of the line', () => {
+    expect(names('SUNLU', 'PLA', 'pla')).toEqual([]);
+  });
+
   it('accepts the common misspelling of Voolt3D', () => {
     expect(names('Volt3D', 'PLA', 'azul velvet')[0]).toBe('Azul Velvet');
   });
@@ -69,7 +92,9 @@ describe('searchCatalog', () => {
     const found = searchCatalog('SUNLU', 'PLA', 'b');
     expect(found).toHaveLength(12);
     expect(new Set(found.map((color) => color.key)).size).toBe(12);
-    expect(found.every((color) => /^#[0-9A-F]{6}$/.test(color.hex))).toBe(true);
+    expect(
+      found.every((color) => color.hexes.every((hex) => /^#[0-9A-F]{6}$/.test(hex))),
+    ).toBe(true);
   });
 });
 

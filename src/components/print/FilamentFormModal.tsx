@@ -1,10 +1,14 @@
 import { useState } from 'react';
 import { Keyboard, StyleSheet, Text, TextInput, View } from 'react-native';
 
+import { useHexSlots } from '../../hooks/useHexSlots';
 import type { Filament, NamedOption } from '../../lib/appState';
+import type { CatalogColor } from '../../lib/filamentCatalog';
 import {
   clampSpools,
   type FilamentDraft,
+  filamentHexes,
+  MAX_COLORS,
   normalizeHex,
   sortedOptions,
 } from '../../lib/filaments';
@@ -20,6 +24,7 @@ import { SelectField } from '../common/SelectField';
 import { Stepper } from '../common/Stepper';
 import { ColorPalette } from './ColorPalette';
 import { ColorResults } from './ColorResults';
+import { ColorSlots } from './ColorSlots';
 
 type FilamentFormModalProps = {
   editing: Filament | null;
@@ -46,7 +51,7 @@ export function FilamentFormModal({
   const [typeId, setTypeId] = useState(editing?.typeId ?? null);
   const [brandId, setBrandId] = useState(editing?.brandId ?? null);
   const [colorName, setColorName] = useState(editing?.colorName ?? '');
-  const [hexText, setHexText] = useState(editing?.colorHex ?? '');
+  const slots = useHexSlots(editing ? filamentHexes(editing) : ['']);
   const [spools, setSpools] = useState(editing?.spools ?? 1);
   const [picking, setPicking] = useState<'type' | 'brand' | null>(null);
   const [isSearching, setIsSearching] = useState(false);
@@ -54,7 +59,6 @@ export function FilamentFormModal({
 
   const typeName = types.find((type) => type.id === typeId)?.name ?? null;
   const brandName = brands.find((brand) => brand.id === brandId)?.name ?? null;
-  const colorHex = normalizeHex(hexText);
 
   function openPicker(next: 'type' | 'brand') {
     Keyboard.dismiss();
@@ -68,10 +72,17 @@ export function FilamentFormModal({
     setError(null);
   }
 
-  function handleColor(hex: string, name = colorName) {
+  function handleCatalogColor(color: CatalogColor) {
     Keyboard.dismiss();
-    setColorName(name);
-    setHexText(hex);
+    setColorName(color.name);
+    slots.replaceAll(color.hexes);
+    setIsSearching(false);
+    setError(null);
+  }
+
+  function handlePaletteColor(hex: string) {
+    Keyboard.dismiss();
+    slots.changeActive(hex);
     setIsSearching(false);
     setError(null);
   }
@@ -80,9 +91,12 @@ export function FilamentFormModal({
     if (typeId === null || typeName === null) return setError('Escolha o tipo.');
     if (brandId === null || brandName === null) return setError('Escolha a marca.');
     if (colorName.trim() === '') return setError('Informe o nome da cor.');
-    if (hexText.trim() === '') return setError('Escolha a cor na paleta.');
-    if (colorHex === null) return setError('O código deve ser como #0A7BE0.');
-    onSave({ typeId, brandId, colorName, colorHex, spools });
+    if (slots.filledCount === 0) return setError('Escolha a cor na paleta.');
+    if (slots.validHexes.length < slots.filledCount) {
+      return setError('O código deve ser como #0A7BE0.');
+    }
+    const [colorHex, ...extraHexes] = slots.validHexes;
+    onSave({ typeId, brandId, colorName, colorHex, extraHexes, spools });
   }
 
   async function handleDelete() {
@@ -126,7 +140,7 @@ export function FilamentFormModal({
       </View>
       <Text style={formStyles.label}>Cor</Text>
       <View style={styles.colorField}>
-        <ColorSwatch hex={colorHex} size={24} />
+        <ColorSwatch hexes={slots.validHexes} size={24} />
         <TextInput
           accessibilityLabel="Nome da cor"
           autoCorrect={false}
@@ -143,24 +157,29 @@ export function FilamentFormModal({
       {isSearching ? (
         <ColorResults
           brandName={brandName ?? ''}
-          onSelect={(color) => handleColor(color.hex, color.name)}
+          onSelect={handleCatalogColor}
           query={colorName}
           typeName={typeName ?? ''}
         />
       ) : null}
-      <Text style={formStyles.label}>Ou escolha na paleta</Text>
-      <ColorPalette onSelect={(hex) => handleColor(hex)} selectedHex={colorHex} />
+      <Text style={formStyles.label}>Cores do filamento (até {MAX_COLORS})</Text>
+      <ColorSlots slots={slots} />
+      <Text style={formStyles.label}>Paleta</Text>
+      <ColorPalette
+        onSelect={handlePaletteColor}
+        selectedHex={normalizeHex(slots.activeText)}
+      />
       <Text style={formStyles.label}>Código da cor</Text>
       <TextInput
         accessibilityLabel="Código da cor"
         autoCapitalize="characters"
         autoCorrect={false}
         maxLength={7}
-        onChangeText={setHexText}
+        onChangeText={slots.changeActive}
         placeholder="#0A7BE0"
         placeholderTextColor={colors.textSecondary}
         style={formStyles.input}
-        value={hexText}
+        value={slots.activeText}
       />
       <Text style={formStyles.label}>Rolos</Text>
       <Stepper

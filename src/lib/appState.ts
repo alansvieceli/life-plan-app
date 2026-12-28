@@ -1,4 +1,4 @@
-import { isValidSpools, normalizeHex } from './filaments';
+import { isValidSpools, normalizeExtraHexes, normalizeHex } from './filaments';
 import { isValidPriceCents } from './money';
 import { isValidUrl } from './printItems';
 
@@ -41,6 +41,7 @@ export type Filament = {
   brandId: string;
   colorName: string;
   colorHex: string; // #RRGGBB
+  extraHexes?: string[]; // the 2nd to 4th colors of a multicolor spool
   spools: number;
 };
 
@@ -250,13 +251,15 @@ function parseFilament(value: unknown): Filament | null {
     return null;
   }
   const colorHex = normalizeHex(value.colorHex);
-  if (colorHex === null) return null;
+  const extraHexes = normalizeExtraHexes(value.extraHexes);
+  if (colorHex === null || extraHexes === null) return null;
   return {
     id: value.id,
     typeId: value.typeId,
     brandId: value.brandId,
     colorName: value.colorName.trim(),
     colorHex,
+    ...(extraHexes.length > 0 ? { extraHexes } : null),
     spools: value.spools,
   };
 }

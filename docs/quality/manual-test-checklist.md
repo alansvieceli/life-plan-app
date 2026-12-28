@@ -49,6 +49,7 @@ Verificações que os testes unitários não cobrem. Rode no emulador ou em um a
 - [ ] `3D` > `Filamentos`: o `+` abre `Novo filamento`; `Tipo` e `Marca` abrem a lista na mesma janela, e escolher volta sem perder o que foi preenchido.
 - [ ] Com o teclado aberto, o campo da cor e os primeiros resultados ficam visíveis, e o primeiro toque num resultado funciona. O campo do código também fica visível.
 - [ ] `azul` acha as cores da Voolt3D (`aproximada`) e, na ELEGOO, `Blue`. Marca fora do catálogo avisa e a paleta funciona.
+- [ ] Várias cores: `arco-íris 2` na SUNLU traz três faixas; `+` em `Cores do filamento` adiciona até quatro, a paleta muda a selecionada e a lixeira remove.
 - [ ] `−` e `+` mudam os rolos e o total do grupo; em 0 a linha fica apagada.
 - [ ] `Manutenção` > `Filamentos`: adicionar, renomear e excluir tipo e marca; um em uso não é excluído e o motivo aparece junto da linha; nome repetido é recusado.
 - [ ] Backup com filamentos restaura tudo; backup antigo abre com PLA, PETG, Voolt3D e ELEGOO.

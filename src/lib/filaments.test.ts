@@ -3,6 +3,7 @@ import {
   deleteFilament,
   deleteOption,
   type FilamentDraft,
+  filamentHexes,
   groupFilaments,
   isOptionInUse,
   normalizeHex,
@@ -132,6 +133,40 @@ describe('saveFilament', () => {
     const state = createSampleState();
     expect(saveFilament(state, null, 'f2', draft(changes))).toBe(state);
   });
+
+  it('keeps up to four colors, normalized', () => {
+    const next = saveFilament(
+      createSampleState(),
+      null,
+      'f2',
+      draft({ extraHexes: ['c0c0c0', '#00aa00', '#0000FF'] }),
+    );
+    expect(filamentHexes(next.filaments[1])).toEqual([
+      '#000000',
+      '#C0C0C0',
+      '#00AA00',
+      '#0000FF',
+    ]);
+  });
+
+  it('stores no extra colors for a single-color filament', () => {
+    const next = saveFilament(
+      createSampleState(),
+      null,
+      'f2',
+      draft({ extraHexes: [] }),
+    );
+    expect(next.filaments[1]).toEqual({ id: 'f2', ...draft() });
+    expect('extraHexes' in next.filaments[1]).toBe(false);
+  });
+
+  it.each([[['#12']], [['#111111', '#222222', '#333333', '#444444']]])(
+    'ignores a draft with invalid extra colors %p',
+    (extraHexes) => {
+      const state = createSampleState();
+      expect(saveFilament(state, null, 'f2', draft({ extraHexes }))).toBe(state);
+    },
+  );
 
   it('deletes only the given filament', () => {
     const two = saveFilament(createSampleState(), null, 'f2', draft());

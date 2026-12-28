@@ -23,7 +23,7 @@ export function ColorPalette({ selectedHex, onSelect }: ColorPaletteProps) {
             onPress={() => onSelect(color.hex)}
             style={[styles.cell, isSelected ? styles.cellSelected : null]}
           >
-            <ColorSwatch hex={color.hex} size={32} />
+            <ColorSwatch hexes={[color.hex]} size={32} />
           </Pressable>
         );
       })}

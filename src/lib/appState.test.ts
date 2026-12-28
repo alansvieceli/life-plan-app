@@ -115,6 +115,21 @@ describe('validateAppState', () => {
       (s) => ({ ...s, filaments: [{ ...s.filaments[0], colorHex: 'blue' }] }),
     ],
     [
+      'filament with a bad extra color',
+      (s) => ({ ...s, filaments: [{ ...s.filaments[0], extraHexes: ['blue'] }] }),
+    ],
+    [
+      'filament with extra colors that are not a list',
+      (s) => ({ ...s, filaments: [{ ...s.filaments[0], extraHexes: '#FFFFFF' }] }),
+    ],
+    [
+      'filament with more than four colors',
+      (s) => ({
+        ...s,
+        filaments: [{ ...s.filaments[0], extraHexes: Array(4).fill('#FFFFFF') }],
+      }),
+    ],
+    [
       'filament with a fraction of a spool',
       (s) => ({ ...s, filaments: [{ ...s.filaments[0], spools: 0.5 }] }),
     ],
@@ -150,6 +165,12 @@ describe('validateAppState', () => {
     expect(check.ok && check.state.filamentTypes).toEqual(defaults.filamentTypes);
     expect(check.ok && check.state.filamentBrands).toEqual(defaults.filamentBrands);
     expect(check.ok && check.state.filaments).toEqual([]);
+  });
+
+  it('keeps the extra colors of a multicolor filament', () => {
+    const sample = createSampleState();
+    sample.filaments[0].extraHexes = ['#BFC3C8'];
+    expect(validateAppState(sample)).toEqual({ ok: true, state: sample });
   });
 
   it('does not bring back types and brands the user deleted', () => {

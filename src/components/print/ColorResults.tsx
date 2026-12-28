@@ -51,13 +51,15 @@ export function ColorResults({
           onPress={() => onSelect(color)}
           style={styles.result}
         >
-          <ColorSwatch hex={color.hex} size={24} />
-          <Text numberOfLines={2} style={styles.name}>
-            {color.name}
-          </Text>
-          <Text numberOfLines={1} style={styles.detail}>
-            {color.isApproximate ? 'aproximada' : color.line}
-          </Text>
+          <ColorSwatch hexes={color.hexes} size={24} />
+          <View style={styles.texts}>
+            <Text numberOfLines={2} style={styles.name}>
+              {color.name}
+            </Text>
+            <Text numberOfLines={1} style={formStyles.note}>
+              {color.isApproximate ? `${color.line} · aproximada` : color.line}
+            </Text>
+          </View>
         </Pressable>
       ))}
     </View>
@@ -82,15 +84,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 6,
   },
+  texts: {
+    flex: 1,
+  },
   name: {
     color: colors.textPrimary,
-    flex: 1,
     ...typography.body,
-  },
-  detail: {
-    color: colors.textSecondary,
-    flexShrink: 1,
-    maxWidth: '45%',
-    ...typography.bodySmall,
   },
 });
