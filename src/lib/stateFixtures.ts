@@ -54,5 +54,6 @@ export function createSampleState(): AppState {
         spools: 2,
       },
     ],
+    filamentOrder: 'manual',
   };
 }

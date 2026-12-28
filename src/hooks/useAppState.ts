@@ -7,6 +7,7 @@ import {
   deleteFilament,
   deleteOption,
   type FilamentDraft,
+  moveFilament,
   type OptionList,
   saveFilament,
   saveOption,
@@ -133,6 +134,8 @@ export function useAppState() {
     clearPrintedItems: () => update(clearPrinted(state)),
     saveFilament: (id: string | null, draft: FilamentDraft) =>
       update(saveFilament(latest.current, id, createId('filament'), draft)),
+    moveFilament: (id: string, toIndex: number) =>
+      update(moveFilament(latest.current, id, toIndex)),
     changeFilamentSpools: (id: string, delta: number) =>
       update(changeSpools(latest.current, id, delta)),
     deleteFilament: (id: string) => update(deleteFilament(latest.current, id)),

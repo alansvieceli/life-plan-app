@@ -51,6 +51,9 @@ export function FilamentFormModal({
   const [typeId, setTypeId] = useState(editing?.typeId ?? null);
   const [brandId, setBrandId] = useState(editing?.brandId ?? null);
   const [colorName, setColorName] = useState(editing?.colorName ?? '');
+  const [line, setLine] = useState(editing?.line ?? '');
+  // A color without a line clears the one the catalog wrote, never a typed one.
+  const [isLineTyped, setIsLineTyped] = useState(editing?.line !== undefined);
   const slots = useHexSlots(editing ? filamentHexes(editing) : ['']);
   const [spools, setSpools] = useState(editing?.spools ?? 1);
   const [picking, setPicking] = useState<'type' | 'brand' | null>(null);
@@ -74,7 +77,11 @@ export function FilamentFormModal({
 
   function handleCatalogColor(color: CatalogColor) {
     Keyboard.dismiss();
-    setColorName(color.name);
+    setColorName(color.colorName);
+    if (color.productLine !== '' || !isLineTyped) {
+      setLine(color.productLine);
+      setIsLineTyped(false);
+    }
     slots.replaceAll(color.hexes);
     setIsSearching(false);
     setError(null);
@@ -96,7 +103,7 @@ export function FilamentFormModal({
       return setError('O código deve ser como #0A7BE0.');
     }
     const [colorHex, ...extraHexes] = slots.validHexes;
-    onSave({ typeId, brandId, colorName, colorHex, extraHexes, spools });
+    onSave({ typeId, brandId, colorName, colorHex, extraHexes, line, spools });
   }
 
   async function handleDelete() {
@@ -162,6 +169,19 @@ export function FilamentFormModal({
           typeName={typeName ?? ''}
         />
       ) : null}
+      <Text style={formStyles.label}>Linha (opcional)</Text>
+      <TextInput
+        accessibilityLabel="Linha"
+        autoCorrect={false}
+        onChangeText={(text) => {
+          setLine(text);
+          setIsLineTyped(text !== '');
+        }}
+        placeholder="Silk, PLA+, Velvet"
+        placeholderTextColor={colors.textSecondary}
+        style={formStyles.input}
+        value={line}
+      />
       <Text style={formStyles.label}>Cores do filamento (até {MAX_COLORS})</Text>
       <ColorSlots slots={slots} />
       <Text style={formStyles.label}>Paleta</Text>

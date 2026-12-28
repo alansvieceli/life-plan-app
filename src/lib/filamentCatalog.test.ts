@@ -50,6 +50,20 @@ describe('searchCatalog', () => {
     expect(bicolor.map((color) => color.name)).toContain('Black Blue');
   });
 
+  it.each([
+    ['Voolt3D', 'PLA', 'azul velvet', 'Azul', 'Velvet'],
+    ['Voolt3D', 'PLA', 'dourado preto', 'Dourado com Preto', 'Duo Color V-Silk'],
+    ['Voolt3D', 'PLA', 'branco dental', 'Branco Dental', ''],
+    ['SUNLU', 'PLA', 'Silk-Arco-Íris 2', 'Silk Rainbow 02', 'Silk Rainbow'],
+    ['SUNLU', 'PLA+', 'cinza', 'Grey', 'High Speed PLA+'],
+    ['ELEGOO', 'PETG', 'azul', 'Blue', ''],
+  ])('fills the form from %s %s "%s"', (brand, type, query, colorName, line) => {
+    expect(searchCatalog(brand, type, query)[0]).toMatchObject({
+      colorName,
+      productLine: line,
+    });
+  });
+
   it('does not match every color by the material of the line', () => {
     expect(names('SUNLU', 'PLA', 'pla')).toEqual([]);
   });

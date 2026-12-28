@@ -1,5 +1,5 @@
 import type { AppState } from './appState';
-import { moveById } from './moveById';
+import { moveInGroup } from './moveById';
 
 // A regex instead of `URL`: React Native's URL polyfill is incomplete.
 const URL_PATTERN = /^https?:\/\/[^\s/?#]+([/?#]\S*)?$/i;
@@ -52,12 +52,11 @@ export function clearPrinted(state: AppState): AppState {
 
 // `toIndex` counts pending items only; printed ones keep their stored position.
 export function movePrintItem(state: AppState, id: string, toIndex: number): AppState {
-  const pending = state.printItems.filter((item) => !item.printed);
-  const moved = moveById(pending, id, toIndex);
-  if (moved === pending) return state;
-  let next = 0;
-  return {
-    ...state,
-    printItems: state.printItems.map((item) => (item.printed ? item : moved[next++])),
-  };
+  const printItems = moveInGroup(
+    state.printItems,
+    (item) => !item.printed,
+    id,
+    toIndex,
+  );
+  return printItems === state.printItems ? state : { ...state, printItems };
 }

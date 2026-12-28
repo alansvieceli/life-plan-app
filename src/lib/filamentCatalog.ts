@@ -15,6 +15,9 @@ export type CatalogColor = {
   hexes: string[];
   line: string;
   isApproximate: boolean;
+  // What choosing the color writes in the form; productLine is '' when there is none.
+  colorName: string;
+  productLine: string;
 };
 
 const MAX_RESULTS = 12;
@@ -61,6 +64,22 @@ function wordsOf(text: string): string[] {
   return foldText(text)
     .split(/[^a-z0-9+]+/)
     .filter((word) => word !== '');
+}
+
+const FINISH_LINE =
+  /silk|matte|metallic|sparkle|wood|galaxy|marble|glow|pastel|rainbow|twinkling|translucent/i;
+const FINISH_IN_NAME = /^(.+) (Velvet|V-Silk|Wood|Cosmos)$/;
+
+// "Silk PLA+ Rainbow" reads "Silk Rainbow" under the PLA group; "PLA+" stays whole.
+// Voolt3D writes the line at the end of the color: "Azul Velvet".
+function formTexts(material: string, line: string, name: string) {
+  if (line === material) {
+    const match = FINISH_IN_NAME.exec(name);
+    return { colorName: match?.[1] ?? name, productLine: match?.[2] ?? '' };
+  }
+  if (!FINISH_LINE.test(line)) return { colorName: name, productLine: line };
+  const words = line.split(' ').filter((word) => word.replace('+', '') !== material);
+  return { colorName: name, productLine: words.join(' ') };
 }
 
 function brandKey(name: string): string {
@@ -135,6 +154,7 @@ export function searchCatalog(
           hexes: Array.isArray(value) ? value : [value],
           line: line.line,
           isApproximate: line.isApproximate === true,
+          ...formTexts(line.material, line.line, name),
         },
       });
     }

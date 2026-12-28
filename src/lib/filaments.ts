@@ -1,4 +1,5 @@
 import type { AppState, Filament, NamedOption } from './appState';
+import { moveInGroup } from './moveById';
 import { foldText } from './text';
 
 const MAX_SPOOLS = 999;
@@ -109,6 +110,7 @@ export function saveFilament(
   ) {
     return state;
   }
+  const line = draft.line?.trim();
   const saved: Filament = {
     id: id ?? newId,
     typeId: draft.typeId,
@@ -116,15 +118,28 @@ export function saveFilament(
     colorName,
     colorHex,
     ...(extraHexes.length > 0 ? { extraHexes } : null),
+    ...(line ? { line } : null),
     spools: draft.spools,
   };
-  return {
-    ...state,
-    filaments:
-      id === null
-        ? [...state.filaments, saved]
-        : state.filaments.map((filament) => (filament.id === id ? saved : filament)),
-  };
+  const current = state.filaments.find((filament) => filament.id === id);
+  // A new filament, or one that changed groups, goes to the top of its group.
+  const filaments =
+    current?.typeId === saved.typeId
+      ? state.filaments.map((filament) => (filament.id === id ? saved : filament))
+      : [saved, ...state.filaments.filter((filament) => filament.id !== id)];
+  return { ...state, filaments };
+}
+
+// Moves a filament among the ones of its type.
+export function moveFilament(state: AppState, id: string, toIndex: number): AppState {
+  const typeId = state.filaments.find((filament) => filament.id === id)?.typeId;
+  const filaments = moveInGroup(
+    state.filaments,
+    (filament) => filament.typeId === typeId,
+    id,
+    toIndex,
+  );
+  return filaments === state.filaments ? state : { ...state, filaments };
 }
 
 export function deleteFilament(state: AppState, id: string): AppState {
@@ -149,10 +164,19 @@ export function changeSpools(state: AppState, id: string, delta: number): AppSta
   };
 }
 
+// The order of the list before the user could arrange it.
+export function sortFilamentsByColor(
+  filaments: Filament[],
+  brands: NamedOption[],
+): Filament[] {
+  const brandNames = new Map(brands.map((b) => [b.id, b.name]));
+  const sortKey = (filament: Filament) =>
+    foldText(`${filament.colorName}\n${brandNames.get(filament.brandId)}`);
+  return [...filaments].sort((a, b) => sortKey(a).localeCompare(sortKey(b)));
+}
+
 export function groupFilaments(state: AppState): FilamentGroup[] {
   const brandNames = new Map(state.filamentBrands.map((b) => [b.id, b.name]));
-  const sortKey = (row: FilamentRowData) =>
-    foldText(`${row.filament.colorName}\n${row.brandName}`);
   return sortedOptions(state.filamentTypes)
     .map((type) => {
       const data = state.filaments
@@ -160,8 +184,7 @@ export function groupFilaments(state: AppState): FilamentGroup[] {
         .map((filament) => ({
           filament,
           brandName: brandNames.get(filament.brandId) ?? '',
-        }))
-        .sort((a, b) => sortKey(a).localeCompare(sortKey(b)));
+        }));
       const totalSpools = data.reduce((sum, row) => sum + row.filament.spools, 0);
       return { type, totalSpools, data };
     })

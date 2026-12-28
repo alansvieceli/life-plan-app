@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { type FilamentRowData, filamentHexes } from '../../lib/filaments';
@@ -9,14 +10,23 @@ import { Stepper } from '../common/Stepper';
 
 type FilamentRowProps = {
   row: FilamentRowData;
+  handle: ReactNode;
+  isActive: boolean;
   onEdit: () => void;
   onChangeSpools: (delta: number) => void;
 };
 
-export function FilamentRow({ row, onEdit, onChangeSpools }: FilamentRowProps) {
+export function FilamentRow({
+  row,
+  handle,
+  isActive,
+  onEdit,
+  onChangeSpools,
+}: FilamentRowProps) {
   const { filament, brandName } = row;
   return (
-    <View style={[listStyles.card, styles.row]}>
+    <View style={[listStyles.card, styles.row, isActive ? styles.active : null]}>
+      {handle}
       <Pressable
         accessibilityHint="Editar filamento"
         accessibilityRole="button"
@@ -29,7 +39,7 @@ export function FilamentRow({ row, onEdit, onChangeSpools }: FilamentRowProps) {
             {filament.colorName}
           </Text>
           <Text numberOfLines={1} style={styles.brand}>
-            {brandName}
+            {filament.line ? `${brandName} · ${filament.line}` : brandName}
           </Text>
         </View>
       </Pressable>
@@ -46,13 +56,15 @@ const styles = StyleSheet.create({
   row: {
     marginBottom: 6,
   },
+  active: {
+    elevation: 6,
+  },
   body: {
     alignItems: 'center',
     flex: 1,
     flexDirection: 'row',
     gap: 12,
     minHeight: 56,
-    paddingLeft: 12,
     paddingVertical: 8,
   },
   finished: {
