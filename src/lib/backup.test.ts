@@ -1,3 +1,4 @@
+import { createDefaultState } from './appState';
 import {
   backupFileName,
   createBackupText,
@@ -70,6 +71,34 @@ describe('backup with tasks and print items', () => {
       ok: true,
       state: { ...old, tasks: [], printItems: [] },
       message: 'Backup de 01/10/2026 restaurado.',
+    });
+  });
+
+  it('restores a backup written before filaments, with the default options', async () => {
+    const {
+      filamentTypes: _types,
+      filamentBrands: _brands,
+      filaments: _filaments,
+      ...old
+    } = createSampleState();
+    const text = await createBackupText(old as never, exportedAt, sha256);
+    const result = await parseBackupText(text, sha256);
+    const { filamentTypes, filamentBrands } = createDefaultState();
+    expect(result.ok && result.state).toEqual({
+      ...old,
+      filamentTypes,
+      filamentBrands,
+      filaments: [],
+    });
+  });
+
+  it('rejects a backup whose filament points to a missing brand', async () => {
+    const broken = createSampleState();
+    broken.filaments[0].brandId = 'nope';
+    const text = await createBackupText(broken, exportedAt, sha256);
+    expect(await parseBackupText(text, sha256)).toEqual({
+      ok: false,
+      error: 'Backup inválido: há itens ligados a cadastros que não existem.',
     });
   });
 
@@ -176,7 +205,7 @@ describe('parseBackupText rejections', () => {
     const text = await createBackupText(state, exportedAt, sha256);
     expect(await parseBackupText(text, sha256)).toEqual({
       ok: false,
-      error: 'Backup inválido: há itens ligados a casas que não existem.',
+      error: 'Backup inválido: há itens ligados a cadastros que não existem.',
     });
   });
 

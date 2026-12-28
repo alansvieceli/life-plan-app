@@ -1,0 +1,2502 @@
+[
+  {
+    "brand": "3D Fila",
+    "material": "PLA",
+    "line": "PLA",
+    "colors": {
+      "Amarelo": "#B59B1C",
+      "Amêndoa": "#CB8952",
+      "Azul": "#00678E",
+      "Azul Caneta": "#0D4272",
+      "Azul Claro": "#00A3C2",
+      "Azul Cobalto": "#014FA4",
+      "Branco": "#CDD2CF",
+      "Branco Gesso": "#E2E8EE",
+      "Bronze": "#9D4B01",
+      "Caucasiano": "#C9A992",
+      "Champanhe": "#EFBE71",
+      "Cinza": "#56585D",
+      "Cinza Prime": "#A09F9C",
+      "Dourado": "#9E8457",
+      "Laranja": "#E16F24",
+      "Laranja Tijolo": "#E38766",
+      "Lilás": "#787AB8",
+      "Marrom Chocolate": "#623828",
+      "Natural Transparente": "#ABA79A",
+      "Prata": "#8F8F8F",
+      "Preto": "#242322",
+      "Rosa": "#D06797",
+      "Rosa Salmão": "#B98E78",
+      "Roxo": "#523B71",
+      "Verde": "#78B635",
+      "Verde Escuro": "#057240",
+      "Verde Grama": "#47C691",
+      "Verde Militar": "#556C53",
+      "Vermelho": "#83342F",
+      "Vermelho Carros": "#B93D3B"
+    }
+  },
+  {
+    "brand": "Bambu Lab",
+    "material": "PETG",
+    "line": "PETG Basic",
+    "colors": {
+      "Black": "#000000",
+      "Dark Beige": "#DBC8B6",
+      "Dark Brown": "#502C1E",
+      "Gray": "#7F7E83",
+      "Green": "#009639",
+      "Lime Green": "#62AF41",
+      "Misty Blue": "#688197",
+      "Navy Blue": "#0086D6",
+      "Orange": "#FF671F",
+      "Pine Green": "#034638",
+      "Purple": "#990E95",
+      "Red": "#D6001C",
+      "Reflex Blue": "#001489",
+      "White": "#FFFFFF",
+      "Yellow": "#FCE300"
+    }
+  },
+  {
+    "brand": "Bambu Lab",
+    "material": "PETG",
+    "line": "PETG HF",
+    "colors": {
+      "Black": "#000000",
+      "Blue": "#002E96",
+      "Cream": "#F9DFB9",
+      "Dark Gray": "#515151",
+      "Forest Green": "#39541A",
+      "Gray": "#ADB1B2",
+      "Green": "#00AE42",
+      "Lake Blue": "#1F79E5",
+      "Lime Green": "#6EE53C",
+      "Orange": "#F75403",
+      "Peanut Brown": "#875718",
+      "Red": "#EB3A3A",
+      "White": "#FFFFFF",
+      "Yellow": "#FFD00B"
+    }
+  },
+  {
+    "brand": "Bambu Lab",
+    "material": "PETG",
+    "line": "PETG Matte",
+    "colors": {
+      "Avocado Green": "#BCE194",
+      "Baby Blue": "#B9D9EB",
+      "Black": "#000000",
+      "Gray": "#7F7E83",
+      "Lime": "#C0DF16",
+      "Pink": "#FABBCB",
+      "Violet": "#A7A4E0",
+      "White": "#FFFFFF"
+    }
+  },
+  {
+    "brand": "Bambu Lab",
+    "material": "PETG",
+    "line": "PETG Translucent",
+    "colors": {
+      "Clear": "#FFFFFF",
+      "Translucent Brown": "#C9A381",
+      "Translucent Gray": "#8E8E8E",
+      "Translucent Light Blue": "#61B0FF",
+      "Translucent Olive": "#748C45",
+      "Translucent Orange": "#FF911A",
+      "Translucent Pink": "#F9C1BD",
+      "Translucent Purple": "#D6ABFF",
+      "Translucent Teal": "#77EDD7"
+    }
+  },
+  {
+    "brand": "Bambu Lab",
+    "material": "PETG",
+    "line": "PETG-CF",
+    "colors": {
+      "Black": "#000000",
+      "Brick Red": "#9F332A",
+      "Indigo Blue": "#324585",
+      "Malachite Green": "#16B08E",
+      "Titan Gray": "#565656",
+      "Violet Purple": "#583061"
+    }
+  },
+  {
+    "brand": "Bambu Lab",
+    "material": "PLA",
+    "line": "PLA Aero",
+    "colors": {
+      "Gray": "#CDCDCB",
+      "White": "#FFFFFF"
+    }
+  },
+  {
+    "brand": "Bambu Lab",
+    "material": "PLA",
+    "line": "PLA Basic",
+    "colors": {
+      "Bambu Green": "#00AE42",
+      "Beige": "#F7E6DE",
+      "Black": "#000000",
+      "Blue": "#0A2989",
+      "Blue Gray": "#5B6579",
+      "Bright Green": "#BECF00",
+      "Bronze": "#847D48",
+      "Brown": "#9D432C",
+      "Cobalt Blue": "#0056B8",
+      "Cocoa Brown": "#6F5034",
+      "Cyan": "#0086D6",
+      "Dark Gray": "#545454",
+      "Gold": "#E4BD68",
+      "Gray": "#8E9089",
+      "Green": "#003B44",
+      "Hot Pink": "#F5547C",
+      "Indigo Purple": "#482960",
+      "Jade White": "#FFFFFF",
+      "Light Gray": "#D1D3D5",
+      "Magenta": "#EC008C",
+      "Maroon Red": "#9D2235",
+      "Mistletoe Green": "#3F8E43",
+      "Orange": "#FF6A13",
+      "Pink": "#F55A74",
+      "Pumpkin Orange": "#FF9016",
+      "Purple": "#5E43B7",
+      "Red": "#C12E1F",
+      "Silver": "#A6A9AA",
+      "Sunflower Yellow": "#FEC600",
+      "Turquoise": "#00B1B7",
+      "Yellow": "#F4EE2A"
+    }
+  },
+  {
+    "brand": "Bambu Lab",
+    "material": "PLA",
+    "line": "PLA Galaxy",
+    "colors": {
+      "Brown": "#684A43",
+      "Green": "#3B665E",
+      "Nebulae": "#424379",
+      "Purple": "#594177"
+    }
+  },
+  {
+    "brand": "Bambu Lab",
+    "material": "PLA",
+    "line": "PLA Glow",
+    "colors": {
+      "Blue": "#7AC0E9",
+      "Green": "#A1FFAC",
+      "Orange": "#FF9D5B",
+      "Pink": "#F17B8F",
+      "Yellow": "#F8FF80"
+    }
+  },
+  {
+    "brand": "Bambu Lab",
+    "material": "PLA",
+    "line": "PLA Lite",
+    "colors": {
+      "Red": "#C6001A",
+      "White": "#FFFFFF"
+    }
+  },
+  {
+    "brand": "Bambu Lab",
+    "material": "PLA",
+    "line": "PLA Marble",
+    "colors": {
+      "Red Granite": "#AD4E38",
+      "White Marble": "#F7F3F0"
+    }
+  },
+  {
+    "brand": "Bambu Lab",
+    "material": "PLA",
+    "line": "PLA Matte",
+    "colors": {
+      "Apple Green": "#C2E189",
+      "Ash Gray": "#9B9EA0",
+      "Bone White": "#CBC6B8",
+      "Caramel": "#AE835B",
+      "Charcoal": "#000000",
+      "Dark Blue": "#042F56",
+      "Dark Brown": "#7D6556",
+      "Dark Chocolate": "#4D3324",
+      "Dark Green": "#68724D",
+      "Dark Red": "#BB3D43",
+      "Desert Tan": "#E8DBB7",
+      "Grass Green": "#61C680",
+      "Ice Blue": "#A3D8E1",
+      "Ivory White": "#FFFFFF",
+      "Latte Brown": "#D3B7A7",
+      "Lemon Yellow": "#F7D959",
+      "Lilac purple": "#AE96D4",
+      "Mandarin Orange": "#F99963",
+      "Marine Blue": "#0078BF",
+      "Nardo Gray": "#757575",
+      "Plum": "#950051",
+      "Sakura Pink": "#E8AFCF",
+      "Scarlet Red": "#DE4343",
+      "Sky Blue": "#56B7E6",
+      "Terracotta": "#B15533"
+    }
+  },
+  {
+    "brand": "Bambu Lab",
+    "material": "PLA",
+    "line": "PLA Metal",
+    "colors": {
+      "Cobalt Blue": "#39699E",
+      "Copper Brown": "#AA6443",
+      "Iridium Gold": "#B39B84",
+      "Iron Gray": "#43403D",
+      "Oxide Green": "#1D7C6A"
+    }
+  },
+  {
+    "brand": "Bambu Lab",
+    "material": "PLA",
+    "line": "PLA Pure",
+    "colors": {
+      "Absolute Black": "#000000",
+      "Apricot": "#FFB673",
+      "Baby Blue": "#A4DBE8",
+      "Milky Pink": "#F7CED7",
+      "Pure White": "#FFFFFF"
+    }
+  },
+  {
+    "brand": "Bambu Lab",
+    "material": "PLA",
+    "line": "PLA Silk",
+    "colors": {
+      "Blue": "#147BD1",
+      "Copper": "#5E4B3C",
+      "Gold": "#E5B03D",
+      "Green": "#4CE4A0",
+      "Pink": "#EEB1C1",
+      "Purple": "#854CE4",
+      "Silver": "#EAECEB",
+      "White": "#FFFFFF"
+    }
+  },
+  {
+    "brand": "Bambu Lab",
+    "material": "PLA",
+    "line": "PLA Silk+",
+    "colors": {
+      "Baby Blue": "#A8C6EE",
+      "Blue": "#008BDA",
+      "Candy Green": "#018814",
+      "Candy Red": "#D02727",
+      "Champagne": "#F3CFB2",
+      "Gold": "#F4A925",
+      "Mint": "#96DCB9",
+      "Pink": "#F7ADA6",
+      "Purple": "#8671CB",
+      "Rose Gold": "#BA9594",
+      "Silver": "#C8C8C8",
+      "Titan Gray": "#5F6367",
+      "White": "#FFFFFF"
+    }
+  },
+  {
+    "brand": "Bambu Lab",
+    "material": "PLA",
+    "line": "PLA Sparkle",
+    "colors": {
+      "Alpine Green Sparkle": "#3F5443",
+      "Classic Gold Sparkle": "#CEA629",
+      "Crimson Red Sparkle": "#792B36",
+      "Onyx Black Sparkle": "#2D2B28",
+      "Royal Purple Sparkle": "#483D8B",
+      "Slate Gray Sparkle": "#8E9089"
+    }
+  },
+  {
+    "brand": "Bambu Lab",
+    "material": "PLA",
+    "line": "PLA Tough",
+    "colors": {
+      "Black": "#25282A",
+      "Gray": "#515A6C",
+      "Lavender Blue": "#6667AB",
+      "Light Blue": "#0085AD",
+      "Orange": "#FF7F41",
+      "Pine Green": "#00482B",
+      "Silver": "#898D8D",
+      "Vermilion Red": "#DD3C22",
+      "White": "#F9F7F4",
+      "Yellow": "#FEDB00"
+    }
+  },
+  {
+    "brand": "Bambu Lab",
+    "material": "PLA",
+    "line": "PLA Tough+",
+    "colors": {
+      "Black": "#000000",
+      "Cyan": "#009BD8",
+      "Gray": "#AFB1AE",
+      "Orange": "#DC3A27",
+      "Silver": "#959698",
+      "White": "#FFFFFF",
+      "Yellow": "#F4D53F"
+    }
+  },
+  {
+    "brand": "Bambu Lab",
+    "material": "PLA",
+    "line": "PLA Translucent",
+    "colors": {
+      "Blue": "#0047BB",
+      "Cherry Pink": "#F5B6CD",
+      "Ice Blue": "#B8CDE9",
+      "Lavender": "#B8ACD6",
+      "Light Jade": "#96D8AF",
+      "Mellow Yellow": "#F5DBAB",
+      "Orange": "#F74E02",
+      "Purple": "#8344B0",
+      "Red": "#B50011",
+      "Teal": "#009FA1"
+    }
+  },
+  {
+    "brand": "Bambu Lab",
+    "material": "PLA",
+    "line": "PLA Wood",
+    "colors": {
+      "Black Walnut": "#4F3F24",
+      "Classic Birch": "#918669",
+      "Clay Brown": "#995F11",
+      "Ochre Yellow": "#C98935",
+      "Rosewood": "#4C241C",
+      "White Oak": "#D6CCA3"
+    }
+  },
+  {
+    "brand": "Bambu Lab",
+    "material": "PLA",
+    "line": "PLA-CF",
+    "colors": {
+      "Black": "#000000",
+      "Burgundy Red": "#951E23",
+      "Iris Purple": "#69398E",
+      "Jeans Blue": "#6E88BC",
+      "Lava Gray": "#4D5054",
+      "Matcha Green": "#5C9748",
+      "Royal Blue": "#2842AD"
+    }
+  },
+  {
+    "brand": "Cliever",
+    "material": "PETG",
+    "line": "PETG",
+    "colors": {
+      "Branco": "#E4E4E6",
+      "Natural": "#D1D1D1",
+      "Preto": "#272A2E"
+    }
+  },
+  {
+    "brand": "Cliever",
+    "material": "PLA",
+    "line": "PLA Premium",
+    "colors": {
+      "Alumínio": "#717985",
+      "Amarelo": "#F5BF05",
+      "Amarelo Fluorescente": "#CEF902",
+      "Azul Céu": "#7BDECD",
+      "Azul Cobalto": "#023DD2",
+      "Azul Escuro Perolado": "#2B3544",
+      "Azul Metalizado": "#0A2B52",
+      "Bege Marfim": "#F9C7B2",
+      "Branco": "#F2F2F0",
+      "Branco Gesso": "#E8E8E6",
+      "Cinza": "#53585D",
+      "Creme": "#D9D2BC",
+      "Laranja": "#FC6F05",
+      "Laranja Fluorescente": "#FC513F",
+      "Lilás Aurora": "#D38EE1",
+      "Marmorizado": "#B8B9BD",
+      "Natural": "#E7D1B1",
+      "Preto": "#303032",
+      "Preto Perolado": "#1C1D1C",
+      "Rosa Fluorescente": "#DD0374",
+      "Rose Metalizado": "#9C6068",
+      "Roxo": "#622073",
+      "Terracota": "#E5755C",
+      "Verde": "#016732",
+      "Verde Fluorescente": "#16A429",
+      "Verde Tiffany": "#06C4C5",
+      "Vermelho": "#DE2126"
+    }
+  },
+  {
+    "brand": "Cliever",
+    "material": "PLA",
+    "line": "PLA Silk",
+    "colors": {
+      "Bronze": "#70523E",
+      "Gold": "#C19A28",
+      "Silver": "#76787E"
+    }
+  },
+  {
+    "brand": "Creality",
+    "material": "PETG",
+    "line": "CR-PETG",
+    "colors": {
+      "Army Green": "#005900",
+      "Beige": "#F5F5DC",
+      "Black": "#000000",
+      "Blue": "#0000FF",
+      "Brown": "#6B3E26",
+      "Green": "#00B55A",
+      "Grey": "#B5B5B5",
+      "Magenta": "#FF00FF",
+      "Orange": "#FF8000",
+      "Pink": "#FFA6D2",
+      "Purple": "#B705DC",
+      "Red": "#E20303",
+      "Technology Blue": "#09A4E5",
+      "Transparent": "#D9DAD1",
+      "Transparent Blue": "#06038D",
+      "Transparent Burgundy Red": "#800020",
+      "Transparent Green": "#4AAE7C",
+      "Transparent Wine Red": "#5C0A0A",
+      "White": "#FFFFFF",
+      "Yellow": "#FFFF00"
+    }
+  },
+  {
+    "brand": "Creality",
+    "material": "PETG",
+    "line": "EN-PETG",
+    "colors": {
+      "Black": "#000000",
+      "Blue": "#0068DA",
+      "Red": "#FF0000",
+      "White": "#FFFFFF"
+    }
+  },
+  {
+    "brand": "Creality",
+    "material": "PETG",
+    "line": "Hyper PETG",
+    "colors": {
+      "Black": "#030304",
+      "Blue": "#09176E",
+      "Green": "#52A66E",
+      "Grey": "#C9C6BE",
+      "Red": "#E70A10",
+      "Transparent": "#DCD6D3",
+      "White": "#EAE5E3",
+      "Yellow": "#FDEB64"
+    }
+  },
+  {
+    "brand": "Creality",
+    "material": "PETG",
+    "line": "PETG",
+    "colors": {
+      "Black": "#000000",
+      "Blue": "#0353BA",
+      "Digital Blue": "#0099E6",
+      "Gray": "#BCBFC2",
+      "Green": "#41A840",
+      "Pink": "#F4A0B1",
+      "Purple": "#AE96D4",
+      "Red": "#C01616",
+      "Translucent Light Pink": "#FFDDEE",
+      "Transparent": "#E4E7E5",
+      "Transparent Blue": "#0E21AE",
+      "White": "#FFFFFF"
+    }
+  },
+  {
+    "brand": "Creality",
+    "material": "PETG",
+    "line": "Soleyin Basic PETG",
+    "colors": {
+      "Black": "#000000",
+      "Brick Red": "#6D2222",
+      "Chamomile": "#E3744F",
+      "Fern Green": "#D5DD92",
+      "Ginkgo Yellow": "#CFD06C",
+      "Glacier Grey": "#838586",
+      "Lavender": "#DACBDD",
+      "Mangosteen Purple": "#713F56",
+      "Milk Tea Brown": "#CCAE88",
+      "Snow Mountain Blue": "#7CC6FF",
+      "Sunset Blue": "#023D79",
+      "White": "#F2F2F2"
+    }
+  },
+  {
+    "brand": "Creality",
+    "material": "PLA",
+    "line": "CR-PLA Carbon",
+    "colors": {
+      "Carbon": "#232323"
+    }
+  },
+  {
+    "brand": "Creality",
+    "material": "PLA",
+    "line": "Ender Fast PLA",
+    "colors": {
+      "Black": "#060707",
+      "Red": "#A70018",
+      "White": "#FAFEFE"
+    }
+  },
+  {
+    "brand": "Creality",
+    "material": "PLA",
+    "line": "Ender PLA+",
+    "colors": {
+      "Orange": "#D5552F"
+    }
+  },
+  {
+    "brand": "Creality",
+    "material": "PLA",
+    "line": "Hyper Luminous PLA",
+    "colors": {
+      "Blue": "#84BBDE",
+      "Green": "#76B16D",
+      "Pink": "#E38090",
+      "Yellow": "#EFEC8A"
+    }
+  },
+  {
+    "brand": "Creality",
+    "material": "PLA",
+    "line": "Hyper PLA",
+    "colors": {
+      "Apricot": "#EDCDB1",
+      "Black": "#282C2C",
+      "Blue": "#0081BF",
+      "Brown": "#BC6C55",
+      "Gold": "#DAB255",
+      "Green": "#40C04D",
+      "Grey": "#7A7C7D",
+      "Mountain Green": "#76B16D",
+      "Orange": "#FD9639",
+      "Orchid Pink": "#F2BDCD",
+      "Peach Fuzz": "#FFCBB7",
+      "Purple": "#B0347F",
+      "Red": "#C32D30",
+      "Skin": "#E1C09D",
+      "Very Peri": "#6768D2",
+      "Violet Tulip": "#7269F7",
+      "Viva Magenta": "#F26D97",
+      "White": "#FFFFFF",
+      "Yellow": "#FFE044"
+    }
+  },
+  {
+    "brand": "Creality",
+    "material": "PLA",
+    "line": "Hyper PLA-CF",
+    "colors": {
+      "Black": "#000000",
+      "Dark Green": "#3A4E53",
+      "Greyish Yellow": "#4A4846",
+      "Ochre": "#4D352A",
+      "Purple": "#645E83"
+    }
+  },
+  {
+    "brand": "Creality",
+    "material": "PLA",
+    "line": "Hyper Rainbow PLA",
+    "colors": {
+      "Spring Lake": "#92CCA8",
+      "Wild Blossom-Long": "#D7A7A8",
+      "Wild Blossom-Short": "#68B484"
+    }
+  },
+  {
+    "brand": "Creality",
+    "material": "PLA",
+    "line": "PLA",
+    "colors": {
+      "Apple Green": "#9AEE6C",
+      "Beige": "#EFE8D8",
+      "Black": "#000000",
+      "Blue": "#40B6E4",
+      "Deep Pink": "#FD64B3",
+      "Deep Red": "#D33D3D",
+      "Fluorescent Green": "#06B100",
+      "Fluorescent Orange": "#FF5F2E",
+      "Fluorescent Pink": "#F14147",
+      "Fluorescent Yellow": "#E4FF33",
+      "Gray": "#959FA1",
+      "Green": "#5AEB90",
+      "Grey": "#ACB1BA",
+      "Ivory White": "#E2DEDB",
+      "Jade Green": "#98FBCB",
+      "Navy Blue": "#005DA4",
+      "Red": "#D21B3C",
+      "Silver": "#C9D0D4",
+      "Upgrade + Jade Green": "#98FBCB",
+      "Violet": "#A048F2",
+      "White": "#FFFFFF",
+      "Wood": "#CAAC78",
+      "Yellow": "#FBE200"
+    }
+  },
+  {
+    "brand": "Creality",
+    "material": "PLA",
+    "line": "PLA CF",
+    "colors": {
+      "Black": "#000000"
+    }
+  },
+  {
+    "brand": "Creality",
+    "material": "PLA",
+    "line": "PLA CR-Wood",
+    "colors": {
+      "Wood": "#C1A48E"
+    }
+  },
+  {
+    "brand": "Creality",
+    "material": "PLA",
+    "line": "Silk PLA",
+    "colors": {
+      "Blue": "#0378D0",
+      "Gold": "#F6C500",
+      "Purple": "#8846AE",
+      "Red Copper": "#C06341",
+      "Silver": "#C9D0D4",
+      "White": "#FFFFFF"
+    }
+  },
+  {
+    "brand": "Creality",
+    "material": "PLA",
+    "line": "Soleyin Ultra PLA",
+    "colors": {
+      "Almond Purple": "#D1C9DC",
+      "Black": "#343A3C",
+      "Gray": "#AFC2CA",
+      "Greenery": "#B9B891",
+      "Light Green": "#AFE1D7",
+      "Matte Black": "#3B4143",
+      "Matte Fluonte": "#98B2D9",
+      "Matte Gray": "#B8CAD1",
+      "Matte Moonstone": "#53DEE6",
+      "Matte Rose Stone": "#D1BAE2",
+      "Matte White": "#FFFFFF",
+      "Ocean Blue": "#C6EBEB",
+      "Pineapple Yellow": "#E6DFA2",
+      "Rosehip": "#FF7F37",
+      "Strawberry Milk": "#FC574B",
+      "White": "#E2E4E4"
+    }
+  },
+  {
+    "brand": "Creality",
+    "material": "PLA",
+    "line": "Stardust Hyper PLA",
+    "colors": {
+      "Blue": "#283883",
+      "Brown": "#A9533F",
+      "Green": "#2F6F7A",
+      "Grey": "#A0A2AC",
+      "Pink": "#DA8879",
+      "Purple": "#4A3568",
+      "Yellow": "#D8C268"
+    }
+  },
+  {
+    "brand": "ELEGOO",
+    "material": "PETG",
+    "line": "PETG",
+    "colors": {
+      "Black": "#000000",
+      "Blue": "#2E56F1",
+      "Grey": "#9F9F9F",
+      "Olive Green": "#3C5415",
+      "Pink": "#F092B3",
+      "Red": "#C01616",
+      "Silver": "#848484",
+      "Transparent": "#FFFFFF",
+      "White": "#FFFFFF"
+    }
+  },
+  {
+    "brand": "ELEGOO",
+    "material": "PETG",
+    "line": "PETG HF",
+    "colors": {
+      "Beige": "#F4E0B8",
+      "Black": "#000000",
+      "Blue": "#2240AF",
+      "Brown": "#9E6A4B",
+      "Green": "#00B35F",
+      "Grey": "#8F949B",
+      "Orange": "#FD7C18",
+      "Red": "#EA140E",
+      "Space Grey": "#7E7E7E",
+      "Transparent": "#F3F3F3",
+      "White": "#FFFFFF",
+      "Yellow": "#FBEC07"
+    }
+  },
+  {
+    "brand": "ELEGOO",
+    "material": "PETG",
+    "line": "PETG PRO",
+    "colors": {
+      "Black": "#000000",
+      "Blue": "#2240AF",
+      "Burgundy Red": "#9C2129",
+      "Green": "#00B35F",
+      "Grey": "#8F949B",
+      "Light Blue": "#339BF7",
+      "Olive Green": "#25460F",
+      "Pink": "#F67599",
+      "Purple": "#603BA0",
+      "Red": "#EA140E",
+      "Silver": "#9F9F9F",
+      "White": "#FFFFFF",
+      "Yellow": "#FBEC07"
+    }
+  },
+  {
+    "brand": "ELEGOO",
+    "material": "PETG",
+    "line": "PETG Translucent",
+    "colors": {
+      "Translucent Blue": "#1C94E3",
+      "Translucent Green": "#00B5B8",
+      "Translucent Purple": "#E142EA"
+    }
+  },
+  {
+    "brand": "ELEGOO",
+    "material": "PETG",
+    "line": "PETG-CF",
+    "colors": {
+      "Black": "#000000",
+      "Blue": "#2E437D",
+      "Green": "#0F775F",
+      "Grey": "#858590",
+      "Purple": "#69419A",
+      "Red": "#AE494B"
+    }
+  },
+  {
+    "brand": "ELEGOO",
+    "material": "PETG",
+    "line": "PETG-GF",
+    "colors": {
+      "Black": "#0C0908",
+      "Grey": "#858590",
+      "White": "#FFFFFF"
+    }
+  },
+  {
+    "brand": "ELEGOO",
+    "material": "PETG",
+    "line": "RAPID PETG",
+    "colors": {
+      "Beige": "#F4E0B8",
+      "Black": "#000000",
+      "Blue": "#2240AF",
+      "Brown": "#9E6A4B",
+      "Green": "#00B35F",
+      "Grey": "#8F949B",
+      "Orange": "#FD7C18",
+      "Red": "#EA140E",
+      "Silver": "#9F9F9F",
+      "Space Grey": "#7E7E7E",
+      "Transparent": "#F3F3F3",
+      "White": "#FFFFFF",
+      "Yellow": "#FBEC07"
+    }
+  },
+  {
+    "brand": "ELEGOO",
+    "material": "PLA",
+    "line": "Galaxy PLA",
+    "colors": {
+      "Black": "#0D162C",
+      "Peacock Blue": "#1C506D",
+      "Purple": "#34276E"
+    }
+  },
+  {
+    "brand": "ELEGOO",
+    "material": "PLA",
+    "line": "PLA",
+    "colors": {
+      "Apple Green": "#C2DE31",
+      "Beige": "#F4E0B8",
+      "Black": "#000000",
+      "Blue": "#0E21AE",
+      "Bronze filled": "#895837",
+      "Brown": "#9E6A4B",
+      "Burgundy Red": "#98282F",
+      "Clear": "#E4E7E5",
+      "Cobalt Blue": "#1341D2",
+      "Cocoa Brown": "#665345",
+      "Cyan": "#3AA2FF",
+      "Dark Blue": "#2240AF",
+      "Galaxy Black": "#000000",
+      "Galaxy Peacock Blue": "#375680",
+      "Galaxy Purple": "#3A0A8C",
+      "Green": "#96EEA3",
+      "Grey": "#8F949B",
+      "Hot Pink": "#FF5D8E",
+      "Light Blue": "#0099E6",
+      "Marble": "#ACB1B1",
+      "Marble Brick Red": "#A5472C",
+      "Marble Cement Grey": "#6C6C6C",
+      "Neon Green": "#08E327",
+      "Orange": "#FD7C18",
+      "Pink": "#F9B0BD",
+      "Purple": "#603BA0",
+      "Red": "#EA140E",
+      "Sea Green": "#08B690",
+      "Silver": "#949597",
+      "Sky Blue": "#32D0EC",
+      "Space Grey": "#7E7E7E",
+      "Sunflower Yellow": "#FBB404",
+      "Translucent": "#F5F5F5",
+      "Turquoise Green": "#23C5C5",
+      "White": "#FFFFFF",
+      "Wood Color": "#B19870",
+      "Wood filled": "#9D8058",
+      "Yellow": "#FBEC07"
+    }
+  },
+  {
+    "brand": "ELEGOO",
+    "material": "PLA",
+    "line": "PLA Basic",
+    "colors": {
+      "Apple Green": "#C2DE31",
+      "Beige": "#F4E0B8",
+      "Black": "#000000",
+      "Blue": "#0E21AE",
+      "Bronze filled": "#895837",
+      "Brown": "#9E6A4B",
+      "Burgundy Red": "#98282F",
+      "Clear": "#E4E7E5",
+      "Cobalt Blue": "#1341D2",
+      "Cocoa Brown": "#665345",
+      "Copper Filled": "#7E4A2E",
+      "Cyan": "#3AA2FF",
+      "Dark Blue": "#2240AF",
+      "Green": "#96EEA3",
+      "Grey": "#8F949B",
+      "Hot Pink": "#FF5D8E",
+      "Light Blue": "#0099E6",
+      "Misty Blue": "#4A7BAF",
+      "Neon Green": "#08E327",
+      "Orange": "#FD7C18",
+      "Pink": "#F9B0BD",
+      "Purple": "#603BA0",
+      "Red": "#EA140E",
+      "Sea Green": "#08B690",
+      "Silver": "#949597",
+      "Sky Blue": "#32D0EC",
+      "Space Grey": "#7E7E7E",
+      "Sunflower Yellow": "#FBB404",
+      "Translucent": "#F5F5F5",
+      "Turquoise Green": "#23C5C5",
+      "White": "#FFFFFF",
+      "Wood Color": "#B19870",
+      "Wood filled": "#9D8058",
+      "Yellow": "#FBEC07"
+    }
+  },
+  {
+    "brand": "ELEGOO",
+    "material": "PLA",
+    "line": "PLA MATTE",
+    "colors": {
+      "Beige": "#F4E0B8",
+      "Black": "#000000",
+      "Brown": "#D1BDB0",
+      "Default": "#D8EEA3",
+      "Ice Blue": "#B3F3FD",
+      "Lavender Purple": "#9D85D1",
+      "Matte Black": "#090909",
+      "Matte White": "#F6F6F6",
+      "Mint Green": "#DBEBBA",
+      "Navy Blue": "#2D3F6F",
+      "Orange": "#F8C49C",
+      "Ruby Red": "#BB2C2E",
+      "Sakura Pink": "#F9C2D5",
+      "Slate Grey": "#969799",
+      "Sunshine Yellow": "#F7D863",
+      "Teal Green": "#74CDC7",
+      "White": "#FFFFFF"
+    }
+  },
+  {
+    "brand": "ELEGOO",
+    "material": "PLA",
+    "line": "PLA Metallic",
+    "colors": {
+      "Metallic Blue": "#2E4560",
+      "Metallic Bronze": "#4A2F26",
+      "Metallic Gold": "#6B5A4A",
+      "Metallic Green": "#34523F"
+    }
+  },
+  {
+    "brand": "ELEGOO",
+    "material": "PLA",
+    "line": "PLA Plus",
+    "colors": {
+      "Beige": "#F4E0B8",
+      "Black": "#000000",
+      "Brown": "#9E6A4B",
+      "Dark Blue": "#2240AF",
+      "Grey": "#8F949B",
+      "Neon Green": "#08E327",
+      "Orange": "#FD7C18",
+      "Pink": "#F9B0BD",
+      "Purple": "#603BA0",
+      "Red": "#EA140E",
+      "Sea Green": "#08B690",
+      "Sky Blue": "#32D0EC",
+      "Space Grey": "#7E7E7E",
+      "Translucent": "#F5F5F5",
+      "White": "#FFFFFF",
+      "Wood Color": "#B19870",
+      "Yellow": "#FBEC07"
+    }
+  },
+  {
+    "brand": "ELEGOO",
+    "material": "PLA",
+    "line": "PLA PRO",
+    "colors": {
+      "Black": "#000000",
+      "Blue": "#2240AF",
+      "Burgundy Red": "#9C2129",
+      "Green": "#08E327",
+      "Grey": "#8F949B",
+      "Light Blue": "#339BF7",
+      "Purple": "#603BA0",
+      "Silver": "#9F9F9F",
+      "White": "#FFFFFF",
+      "Yellow": "#FBEC07"
+    }
+  },
+  {
+    "brand": "ELEGOO",
+    "material": "PLA",
+    "line": "PLA Sparkle",
+    "colors": {
+      "Black": "#161616",
+      "Dark Grey": "#45474B",
+      "Gold": "#EFBC18",
+      "Green": "#113A2C",
+      "Purplish Grey": "#1A132A",
+      "Red": "#601815",
+      "Turquoise": "#097A7C"
+    }
+  },
+  {
+    "brand": "ELEGOO",
+    "material": "PLA",
+    "line": "PLA Wood",
+    "colors": {
+      "Oak/Light Brown": "#C4AC99",
+      "Rosewood": "#60433F",
+      "Tan Birch": "#DFD1C4",
+      "Teak": "#624133",
+      "Walnut": "#773F1A",
+      "Wood Filled": "#C8A36F"
+    }
+  },
+  {
+    "brand": "ELEGOO",
+    "material": "PLA",
+    "line": "PLA-CF",
+    "colors": {
+      "Black": "#000000",
+      "Brown": "#5C3D31",
+      "Carbon Fiber Blue": "#2E437D",
+      "Carbon Fiber Green": "#0F775F",
+      "Carbon Fiber Purple": "#69419A",
+      "Carbon Fiber Red": "#AE494B",
+      "Grey": "#858590"
+    }
+  },
+  {
+    "brand": "ELEGOO",
+    "material": "PLA",
+    "line": "RAPID PLA Plus",
+    "colors": {
+      "Beige": "#F4E0B8",
+      "Black": "#000000",
+      "Blue": "#2240AF",
+      "Brown": "#9E6A4B",
+      "Green": "#08E327",
+      "Grey": "#8F949B",
+      "Orange": "#FD7C18",
+      "Red": "#EA140E",
+      "Silver": "#9F9F9F",
+      "White": "#FFFFFF",
+      "Yellow": "#FBEC07"
+    }
+  },
+  {
+    "brand": "ELEGOO",
+    "material": "PLA",
+    "line": "Silk PLA",
+    "colors": {
+      "Black": "#4B4B4C",
+      "Black Green": "#668000",
+      "Blue Magenta": "#77398B",
+      "Bluish Purple": "#6054CF",
+      "Bronze": "#A45B27",
+      "Copper": "#B2744F",
+      "Coral Pink": "#FC8397",
+      "Gold": "#FFD10E",
+      "Golden Yellow": "#E1BB31",
+      "Holly Green": "#408E67",
+      "Mint Green": "#9AE0DD",
+      "Peach Pink": "#F7CFD4",
+      "Red": "#F2BBBE",
+      "Sakura Pink": "#FAEFF3",
+      "Silk Red Copper": "#E74804",
+      "Silver": "#C9D0D4",
+      "Sky Blue": "#62A0EA",
+      "True Red": "#C31C31",
+      "White": "#FFFFFF",
+      "Yellow Purple": "#E68080"
+    }
+  },
+  {
+    "brand": "eSUN",
+    "material": "PETG",
+    "line": "PETG",
+    "colors": {
+      "Black": "#000000",
+      "Blue": "#0353BA",
+      "Default": "#D9D8DE",
+      "Fire Engine Red": "#683384",
+      "Green": "#206233",
+      "Natural": "#A29EAD",
+      "Orange": "#F67405",
+      "Solid Black": "#222325",
+      "Solid Blue": "#021D72",
+      "Solid Gold": "#F7C641",
+      "Solid Green": "#0D9978",
+      "Solid Grey": "#1F2531",
+      "Solid Opaque Blue": "#485CC7",
+      "Solid Opaque Silver": "#ABACB0",
+      "Solid Opaque White": "#FFFFFF",
+      "Solid Orange": "#FF8133",
+      "Solid Purple": "#824FA2",
+      "Solid Red": "#FA343F",
+      "Solid Silver": "#B4B2BB",
+      "Solid White": "#ECE6EC",
+      "Solid Yellow": "#FDC505",
+      "Translucent Blue": "#040C40",
+      "Translucent Green": "#1F3D28",
+      "Translucent Magenta": "#6F0C0F",
+      "Translucent Yellow": "#BA7500"
+    }
+  },
+  {
+    "brand": "eSUN",
+    "material": "PETG",
+    "line": "PETG-Basic",
+    "colors": {
+      "Black": "#1D1D1F",
+      "Blue": "#1E1E6D",
+      "Clear": "#E2E2E4",
+      "Grey": "#35404E",
+      "Red": "#EB1003",
+      "Silver": "#84827E",
+      "Translucent Blue": "#2C2088",
+      "Translucent Green": "#124D2D",
+      "Translucent Orange": "#FD5F00",
+      "White": "#D7D6DA"
+    }
+  },
+  {
+    "brand": "eSUN",
+    "material": "PETG",
+    "line": "PETG-Matte",
+    "colors": {
+      "ALABASTER WHITE": "#DDCFC2",
+      "ALMOND YELLOW": "#E9E199",
+      "APRICOT": "#E68A1D",
+      "BLUE BRICK": "#4A6A8B",
+      "BRICK RED": "#9B5347",
+      "CONCRETE GREY": "#B7B7B5",
+      "DARK GREY": "#5F6366",
+      "EARTH BROWN": "#6B4423",
+      "LIGHT BLUE": "#169BEA",
+      "LIGHT KHAKI": "#C6C0A8",
+      "LILAC": "#C78DBF",
+      "MATCHA GREEN": "#989F4F",
+      "MINT GREEN": "#69C296",
+      "PEACH PINK": "#EEB9B3",
+      "TERRACOTTA": "#E2725B",
+      "WHITE": "#F6F6F6"
+    }
+  },
+  {
+    "brand": "eSUN",
+    "material": "PETG",
+    "line": "PETG+CF",
+    "colors": {
+      "Antique Brass": "#A38273",
+      "Black Red": "#2A1E20",
+      "Blackish Green": "#424C4B",
+      "Dark Grey": "#111419",
+      "Deep Blue": "#3C4354"
+    }
+  },
+  {
+    "brand": "eSUN",
+    "material": "PETG",
+    "line": "PETG+HS",
+    "colors": {
+      "Black": "#151B1B",
+      "Fire Engine Red": "#EA403E",
+      "Solid Blue": "#1066D9",
+      "Solid Green": "#02B795",
+      "Solid Grey": "#67798E",
+      "Solid Orange": "#FD9350",
+      "Solid Silver": "#787E7D",
+      "Solid Yellow": "#FBEB4E",
+      "Upgraded Solid Black": "#000000",
+      "Upgraded Solid Blue": "#2E56F1",
+      "Upgraded Solid Fire Engine Red": "#E20010",
+      "Upgraded Solid Green": "#018E63",
+      "Upgraded Solid Grey": "#55657C",
+      "Upgraded Solid Orange": "#FF8133",
+      "Upgraded Solid Red": "#E72F1D",
+      "Upgraded Solid Silver": "#ABACB0",
+      "Upgraded Solid White": "#FFFFFF",
+      "Upgraded Solid Yellow": "#FBE200"
+    }
+  },
+  {
+    "brand": "eSUN",
+    "material": "PETG",
+    "line": "Silk PETG",
+    "colors": {
+      "Transparent Natural": "#D9D8DE"
+    }
+  },
+  {
+    "brand": "eSUN",
+    "material": "PLA",
+    "line": "Dark Twinkling PLA Magic",
+    "colors": {
+      "Blue": "#323E4D",
+      "Gold": "#567575",
+      "Green": "#4B5356",
+      "Purple": "#3A3A39"
+    }
+  },
+  {
+    "brand": "eSUN",
+    "material": "PLA",
+    "line": "ePLA+HS",
+    "colors": {
+      "Black": "#272729"
+    }
+  },
+  {
+    "brand": "eSUN",
+    "material": "PLA",
+    "line": "Peak PLA",
+    "colors": {
+      "Green": "#00CC00",
+      "Green/Light Green": "#62E480"
+    }
+  },
+  {
+    "brand": "eSUN",
+    "material": "PLA",
+    "line": "PLA-Basic",
+    "colors": {
+      "Aqua": "#45DBEA",
+      "Barbie Pink": "#FD838E",
+      "Beige": "#FFE2CB",
+      "Black": "#393D47",
+      "Blue": "#1D57A5",
+      "Bone White": "#EFE1C8",
+      "Brown": "#634432",
+      "Cold White": "#F8F8FF",
+      "Dark Blue": "#3A4056",
+      "Fire Engine Red": "#912F46",
+      "Grape Purple": "#9949BE",
+      "Green": "#2CC84D",
+      "Grey": "#6F828E",
+      "Holly Green": "#33726D",
+      "Light Blue": "#489FDF",
+      "Light Grey": "#688197",
+      "Olive Green": "#727661",
+      "Orange": "#FF6A14",
+      "Peak Green": "#B6DE89",
+      "Pink": "#F65C87",
+      "Purple": "#9E007E",
+      "Red": "#DB4437",
+      "Silver": "#7E7E82",
+      "Sky Blue": "#63D0F9",
+      "White": "#FFFFFF",
+      "Yellow": "#FFEB17"
+    }
+  },
+  {
+    "brand": "eSUN",
+    "material": "PLA",
+    "line": "PLA-CF",
+    "colors": {
+      "Black": "#2D2F2C",
+      "Brown": "#756E5B",
+      "Green": "#2D3837",
+      "Purple": "#353541",
+      "Red": "#382618"
+    }
+  },
+  {
+    "brand": "eSUN",
+    "material": "PLA",
+    "line": "PLA-Chameleon",
+    "colors": {
+      "Galaxy Blue": "#3C5CAB",
+      "Nebula Purple": "#785AC7",
+      "Polaris": "#509483",
+      "Raspberry Red": "#F7574F",
+      "Tech Black": "#374248"
+    }
+  },
+  {
+    "brand": "eSUN",
+    "material": "PLA",
+    "line": "PLA-HS",
+    "colors": {
+      "Almond Yellow": "#E2D69A",
+      "Apricot": "#E7923F",
+      "Baby Blue": "#269EAC",
+      "Baby Pink": "#CE8A87",
+      "Beige": "#E8B99F",
+      "Black": "#121212",
+      "Blue": "#133DA3",
+      "Bone White": "#A88567",
+      "Brown": "#6A4A3D",
+      "Cold White": "#EFEEF3",
+      "Coral Orange": "#FD6C03",
+      "Dark Blue": "#1D2333",
+      "Fire Engine Red": "#A40F15",
+      "Gold": "#E39D3E",
+      "Grass Green": "#019537",
+      "Green": "#4B585E",
+      "Grey": "#7E8190",
+      "Haze Blue": "#508AB8",
+      "Holly Green": "#023933",
+      "Jade Green": "#03CAAD",
+      "Light Blue": "#29B9DE",
+      "Light Brown": "#B47F5F",
+      "Light Khaki": "#C9C3AB",
+      "Lilac": "#B368A9",
+      "Magenta": "#ED5973",
+      "Matcha Green": "#656E1D",
+      "Milky White": "#D4D3CF",
+      "Mint Green": "#85CFAA",
+      "Mustard Green": "#B7BA5F",
+      "Olive Green": "#6D6B5E",
+      "Orange": "#FF5216",
+      "Peach Pink": "#C89496",
+      "Peak Green": "#7AC163",
+      "Pine Green": "#43634E",
+      "Pink": "#FF7083",
+      "Purple": "#3B1D4F",
+      "Red": "#FE4A3B",
+      "RGB Blue": "#2D3AD4",
+      "RGB Green": "#4ED471",
+      "RGB Red": "#D81B00",
+      "Silver": "#757376",
+      "Space Blue": "#5CB5DF",
+      "Very Peri": "#867EC9",
+      "White": "#FEF8EC",
+      "Yellow": "#FAD900"
+    }
+  },
+  {
+    "brand": "eSUN",
+    "material": "PLA",
+    "line": "PLA-Lite",
+    "colors": {
+      "Black": "#101211",
+      "Blue": "#0D2C7C",
+      "Cold White": "#FFFFFF",
+      "Fire Engine Red": "#8B282D",
+      "Green": "#3E484A",
+      "Grey": "#1A3059",
+      "Orange": "#FC6401",
+      "Very Peri": "#675DF1",
+      "White": "#C2C1BD",
+      "Yellow": "#F6DC01"
+    }
+  },
+  {
+    "brand": "eSUN",
+    "material": "PLA",
+    "line": "PLA-Luminous",
+    "colors": {
+      "Luminous Blue": "#007BD5",
+      "Luminous Green": "#01DC8A"
+    }
+  },
+  {
+    "brand": "eSUN",
+    "material": "PLA",
+    "line": "PLA-Luminous Rainbow",
+    "colors": {
+      "Luminous Rainbow": "#52DDE6"
+    }
+  },
+  {
+    "brand": "eSUN",
+    "material": "PLA",
+    "line": "PLA-LW",
+    "colors": {
+      "Black": "#090909",
+      "Natural": "#BDBAAF"
+    }
+  },
+  {
+    "brand": "eSUN",
+    "material": "PLA",
+    "line": "PLA-Marble",
+    "colors": {
+      "Marble": "#A6A6AF"
+    }
+  },
+  {
+    "brand": "eSUN",
+    "material": "PLA",
+    "line": "PLA-Matte",
+    "colors": {
+      "Almond Yellow": "#F8F1D0",
+      "Black White": "#403C3C",
+      "Dark Grey": "#3F4964",
+      "Deep Black": "#202022",
+      "Green Blue": "#69B09C",
+      "Green Pink": "#BB989A",
+      "Green Purple": "#9CA89A",
+      "Lake Blue": "#A1D5E8",
+      "Light Blue": "#82E3EC",
+      "Light Khaki": "#F2F1E1",
+      "Lilac": "#D3A5CC",
+      "Matcha Green": "#BCBF8B",
+      "Milk White": "#EFEFEF",
+      "Milky White": "#FBFBF9",
+      "Mint Green": "#76A98B",
+      "Morandi Green": "#33586C",
+      "Morandi Purple": "#BD7480",
+      "Peach Pink": "#FCF4F6",
+      "Purple Blue": "#727FEA",
+      "Purple Yellow": "#976DA1",
+      "Rainbow": "#DDE5BE",
+      "Red Black": "#B95E5D",
+      "Red Blue": "#8E5B6D",
+      "Strawberry Red": "#FE7083",
+      "Tangerine": "#E86B4A"
+    }
+  },
+  {
+    "brand": "eSUN",
+    "material": "PLA",
+    "line": "PLA-Metal",
+    "colors": {
+      "Bronze": "#795C43",
+      "Gold": "#7C4828"
+    }
+  },
+  {
+    "brand": "eSUN",
+    "material": "PLA",
+    "line": "PLA-Silk",
+    "colors": {
+      "Blue": "#0544D3",
+      "Copper": "#C9774B",
+      "Cyan": "#1C74E0",
+      "Dark Yellow": "#FEA83B",
+      "Green": "#00F33B",
+      "Jacinth": "#E03F26",
+      "Lime": "#A3E60B",
+      "Purple": "#6120AC",
+      "Red": "#FC2922",
+      "Silver": "#ABACB0",
+      "Violet": "#E856A2",
+      "White": "#FFFFFF",
+      "Yellow": "#EFC614"
+    }
+  },
+  {
+    "brand": "eSUN",
+    "material": "PLA",
+    "line": "PLA-Silk Candy",
+    "colors": {
+      "Blue+Green": "#042B16",
+      "Red+Gold": "#FF4945",
+      "Red+Gold+Blue": "#C5532E",
+      "Red+Gold+Green": "#CCAA46",
+      "Silver+Black": "#6B747B",
+      "Silver+Blue": "#19479C"
+    }
+  },
+  {
+    "brand": "eSUN",
+    "material": "PLA",
+    "line": "PLA-Silk Magic",
+    "colors": {
+      "Black+Gold": "#B0A34E",
+      "Black+Green": "#004E35",
+      "Black+Purple": "#333137",
+      "Black+Red": "#712821",
+      "Black Gold": "#CE8D00",
+      "Blue+Red+Purple": "#AB5A97",
+      "Blue+Silver": "#042882",
+      "Brone+Purple+Green": "#C58C88",
+      "Bule+Orange+Green": "#7DD297",
+      "Dark Twinkling Blue": "#3B3F6B",
+      "Gold+Green+Black": "#334534",
+      "Gold+Red+Green": "#D96098",
+      "Gold+Silver": "#DDD9C8",
+      "Gold+Silver+Copper": "#BC5347",
+      "Green+Blue": "#195860",
+      "Purple+Gold": "#E9BC96",
+      "Red+Black+Gold": "#55414B",
+      "Red+Blue": "#868DD3",
+      "Red+Gold": "#EF3324",
+      "Red+Gold+Purple": "#BB7069",
+      "Red+Green": "#713B2C",
+      "Red+Green+Blue": "#B28C8C",
+      "Red+Yellow+Blue": "#5E2120"
+    }
+  },
+  {
+    "brand": "eSUN",
+    "material": "PLA",
+    "line": "PLA-Silk Metal",
+    "colors": {
+      "Bronze": "#A79E82",
+      "Copper": "#C74B0A",
+      "Gold": "#FDA90E",
+      "Silver": "#9DA5AD"
+    }
+  },
+  {
+    "brand": "eSUN",
+    "material": "PLA",
+    "line": "PLA-Silk Rainbow",
+    "colors": {
+      "CORAL": "#145559",
+      "DRAGON PALACE": "#ED8770",
+      "FLAMING MOUNTAIN": "#E89865",
+      "FOREST": "#00AB84",
+      "HUAGUO MOUNTAIN": "#AFB1C0",
+      "JADE POOL": "#7C8BAC",
+      "MOON PALACE": "#D4AFA7",
+      "MORNING GLORY": "#978092",
+      "RAINBOW A": "#042B16",
+      "SCORCHING SUN": "#C61F19",
+      "UNIVERSE": "#2A4A32"
+    }
+  },
+  {
+    "brand": "eSUN",
+    "material": "PLA",
+    "line": "PLA-ST",
+    "colors": {
+      "Black": "#060808",
+      "Grey": "#626D7E",
+      "Natural": "#E6E3DE"
+    }
+  },
+  {
+    "brand": "eSUN",
+    "material": "PLA",
+    "line": "PLA-Stars",
+    "colors": {
+      "Stars": "#1D6E58"
+    }
+  },
+  {
+    "brand": "eSUN",
+    "material": "PLA",
+    "line": "PLA-Wood",
+    "colors": {
+      "Wood": "#E2C4A1"
+    }
+  },
+  {
+    "brand": "eSUN",
+    "material": "PLA",
+    "line": "PLA+",
+    "colors": {
+      "Almond Yellow": "#F1EB9C",
+      "Apricot": "#FEAD77",
+      "Baby Blue": "#77C5D5",
+      "Baby Pink": "#E9A2B2",
+      "Beige": "#F1C6A6",
+      "Black": "#25282A",
+      "Blue": "#00358E",
+      "Blue Purple": "#A67DFF",
+      "Bone White": "#D1C1A8",
+      "Brown": "#785135",
+      "Cold White": "#F8F8FF",
+      "Cool White": "#EFEFEF",
+      "Coral Orange": "#FA6E36",
+      "Dark Blue": "#00263A",
+      "Dark Yellow": "#F3B400",
+      "e-LW Natural": "#F2EFE9",
+      "Fire Engine Red": "#A50034",
+      "Gold": "#D19000",
+      "Grass Green": "#61C680",
+      "Gray": "#91A0B6",
+      "Green": "#1C4538",
+      "Grey": "#606E81",
+      "Haze Blue": "#6299DF",
+      "Light Blue": "#28B5C7",
+      "Light Brown": "#A8714E",
+      "Light Khaki": "#D7D9D2",
+      "Lilac": "#D7B9E4",
+      "LW Black": "#000000",
+      "Magenta": "#DF1995",
+      "Marble": "#C3CCD5",
+      "Marble Natural": "#D9D8DE",
+      "Matcha Green": "#A9C47F",
+      "Milky White": "#D9E1E2",
+      "Mint Green": "#A2E4B8",
+      "Olive Green": "#4F5C43",
+      "Orange": "#FF6720",
+      "Peach Pink": "#F1BDC8",
+      "Peak Green": "#8EDD65",
+      "Periwinkle Blue": "#6068B2",
+      "Pine Green": "#0D5D3F",
+      "Pink": "#F65C87",
+      "Purple": "#500878",
+      "Red": "#DC3513",
+      "RGB Blue": "#0032A0",
+      "RGB Green": "#2CC84D",
+      "RGB Red": "#FF0000",
+      "Silver": "#9D9C9E",
+      "Space Blue": "#41B6E6",
+      "Warm White": "#E2DEDB",
+      "White": "#FFFFFF",
+      "Yellow": "#FEDD00"
+    }
+  },
+  {
+    "brand": "eSUN",
+    "material": "PLA",
+    "line": "PLA+ CMYK",
+    "colors": {
+      "Cyan": "#1CD5FC",
+      "Magenta": "#FD8FED",
+      "White": "#F5F6F1",
+      "Yellow": "#F6DE00"
+    }
+  },
+  {
+    "brand": "eSUN",
+    "material": "PLA",
+    "line": "UV Change PLA UV Color Change",
+    "colors": {
+      "Blue": "#7A82A4",
+      "Fuchsia": "#BD2E6C",
+      "Green": "#7E7855",
+      "Orange": "#EBC04D",
+      "Purple": "#977495",
+      "Red": "#E87A84",
+      "Yellow": "#F0C85E"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PETG",
+    "line": "High Speed Matte PETG",
+    "colors": {
+      "Black": "#000000",
+      "Blue": "#005BD3",
+      "Green": "#05AA3D",
+      "Grey": "#808080",
+      "Orange": "#FF8A00",
+      "Red": "#CB0018",
+      "White": "#FFFFFF"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PETG",
+    "line": "High Speed PETG",
+    "colors": {
+      "Black": "#000000",
+      "Blue": "#0353BA",
+      "Green": "#00CC00",
+      "Grey": "#6A6C6E",
+      "Mint Green": "#6FEEDB",
+      "Orange": "#DE6300",
+      "Pink": "#F297DA",
+      "Red": "#D33D3D",
+      "Sky Blue": "#40B6E4",
+      "White": "#FFFFFF",
+      "Yellow": "#FFFB00"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PETG",
+    "line": "Luminous Glow In The Dark PETG",
+    "colors": {
+      "Blue To Glow Blue": "#39B9DB",
+      "Green To Glow Green": "#00CC00",
+      "Red To Glow Red": "#F00C00",
+      "Yellow To Glow Yellow": "#E4FF33"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PETG",
+    "line": "Matte PETG CF",
+    "colors": {
+      "Black": "#000000"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PETG",
+    "line": "PETG",
+    "colors": {
+      "Beige": "#EAD8AB",
+      "Black": "#000000",
+      "Blue": "#363EE1",
+      "Bone White": "#FFFFFF",
+      "Brown Coffee": "#C37C4F",
+      "Ceramic": "#F4F9FF",
+      "Cherry Red": "#E2484B",
+      "Clear(Transparent)": "#D6D5D0",
+      "Coffee Brown": "#9A5630",
+      "Cyan": "#65FDFD",
+      "Green": "#05AA3D",
+      "Grey": "#808080",
+      "Klein Blue": "#282099",
+      "Lavender Purple": "#A54DCF",
+      "Lemon Yellow": "#E8D766",
+      "Magenta": "#A80DD1",
+      "Midnight": "#191970",
+      "Mint Green": "#44C2AD",
+      "Oak": "#C7955A",
+      "Olive Green": "#BAB86C",
+      "Oliver Green": "#BAB86C",
+      "Orange": "#E47147",
+      "Pink": "#F09BB5",
+      "Purple": "#8D65C7",
+      "Red": "#F61F1F",
+      "Roasted Chestnut": "#3E2B2E",
+      "Sakura Pink": "#FFB7C5",
+      "Silver": "#ABACB0",
+      "Sunny Orange": "#FF8A00",
+      "Transparent": "#E4E7E5",
+      "Transparent Blue": "#0378D0",
+      "Transparent Green": "#00CC00",
+      "Transparent Orange": "#FFB43F",
+      "Transparent Purple": "#5C50E0",
+      "Transparent Red": "#D33D3D",
+      "Transparent Yellow": "#E6C934",
+      "Vivid Yellow": "#FFE500",
+      "White": "#FFFFFF",
+      "Yellow": "#FFC347"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PETG",
+    "line": "PETG 2.0",
+    "colors": {
+      "Aqua Blue": "#00C3C3",
+      "Beige (Skin)": "#F4DBCD",
+      "BLACK": "#000000",
+      "Blush Pink": "#FFD3CD",
+      "Bone White": "#EBDFC5",
+      "Coffee Brown": "#5A331C",
+      "Cyan": "#009ED7",
+      "Green": "#1DAA27",
+      "Grey": "#6D7174",
+      "Lavender Purple(Purple)": "#8875CD",
+      "Magenta": "#C52E79",
+      "Oak (Wood)": "#BCA888",
+      "Peach Pink": "#FA9E89",
+      "Red": "#BC2726",
+      "Sunny Orange": "#FD8433",
+      "Vivid Yellow": "#EAC642",
+      "White": "#FFFFFF"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PETG",
+    "line": "PETG Carbon Fiber",
+    "colors": {
+      "Black": "#000000"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PETG",
+    "line": "PETG Glow In The Dark Filament",
+    "colors": {
+      "Blue": "#44C6F5",
+      "Green": "#2DF856",
+      "Red": "#D22D4C",
+      "White (White to Blue)": "#E9EBD6",
+      "White (White to Green)": "#E9EBD6",
+      "Yellow": "#D1E308"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PLA",
+    "line": "APLA",
+    "colors": {
+      "Black": "#000000",
+      "Cream White": "#000000",
+      "Dark Green(Oliver Green)": "#BAB86C",
+      "Grey": "#808080",
+      "Light Blue": "#A1E1EA",
+      "Olive Green": "#BAB86C"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PLA",
+    "line": "Fluorescent PLA",
+    "colors": {
+      "Blue": "#0378D0",
+      "Green": "#00CC00",
+      "Orange": "#F67405",
+      "Purple": "#6C47B2",
+      "Red": "#E03F26",
+      "Yellow": "#FFFB00"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PLA",
+    "line": "Glow PLA",
+    "colors": {
+      "Blue": "#0099E6",
+      "Green": "#00CC00",
+      "Red": "#F00C00",
+      "Yellow": "#E4FF33"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PLA",
+    "line": "High Speed Matte PLA",
+    "colors": {
+      "Black": "#1F2123",
+      "Cherry Red": "#FD404B",
+      "Chocolate": "#906557",
+      "Grey": "#63666A",
+      "Lemon Yellow": "#F2F0A1",
+      "Mint Green": "#00C7B1",
+      "Olive Green": "#5A6D3D",
+      "Sakura Pink": "#FFE0E8",
+      "Sky Blue": "#AEEAFF",
+      "Sunny Orange": "#FF8C54",
+      "White": "#FFFFF9"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PLA",
+    "line": "High Speed PLA",
+    "colors": {
+      "Black": "#000000",
+      "Blue": "#005BD3",
+      "Blue(Klein Blue)": "#005BD3",
+      "Green": "#05AA3D",
+      "Grey": "#808080",
+      "Marble Bone Beige": "#EFEFEF",
+      "Marble Cement Grey": "#ACB1BA",
+      "Marble Cool White": "#EFEFEF",
+      "Marble Light Cyan": "#D7EDE6",
+      "Marble Light Grey": "#E0E0DC",
+      "Meta Apple Green": "#84D18B",
+      "Meta Black": "#000000",
+      "Meta Cherry Red": "#FB6066",
+      "Meta Chocolate": "#6E4325",
+      "Meta Coffee": "#8E7451",
+      "Meta Cream White": "#EFE8D8",
+      "Meta Grey": "#6A6C6E",
+      "Meta Ice Blue": "#82E3EC",
+      "Meta Lemon Yellow": "#FCE575",
+      "Meta Mint Green": "#00A594",
+      "Meta Olive Green": "#6C8C59",
+      "Meta Sakura Pink": "#F4A0B1",
+      "Meta Sky Blue": "#39B9DB",
+      "Meta Sunny Orange": "#F47D59",
+      "Meta Taro Purple": "#AE96D4",
+      "Meta White": "#FFFFFF",
+      "Olive Green": "#BAB86C",
+      "Orange": "#FF8A00",
+      "Pink": "#FFC0CB",
+      "Red": "#F61F1F",
+      "White": "#FFFFFF",
+      "Yellow": "#F7EA48"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PLA",
+    "line": "High Speed PLA Marble",
+    "colors": {
+      "Ashen Concrete": "#757474",
+      "Brick Red": "#512424",
+      "Chestnut Brown": "#3E2B2E",
+      "Forest Green": "#DBE4DF",
+      "Oreo Marble": "#E1E1E1",
+      "Roasted Chestnut": "#3E2B2E",
+      "Shadow Storm": "#E1E1DF"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PLA",
+    "line": "High Speed PLA+",
+    "colors": {
+      "Black": "#000000",
+      "Blue": "#005BD3",
+      "Green": "#05AA3D",
+      "Grey": "#808080",
+      "Olive Green": "#BAB86C",
+      "Orange": "#FF8A00",
+      "Pink": "#FF8A00",
+      "Red": "#F61F1F",
+      "White": "#FFFFFF",
+      "Yellow": "#F7EA48"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PLA",
+    "line": "PLA",
+    "colors": {
+      "Beige": "#EAD8AB",
+      "Black": "#000000",
+      "Blue": "#0022FF",
+      "Blue Grey": "#4F7BBB",
+      "Bone White": "#FFFFFF",
+      "Brown": "#6E4325",
+      "Ceramic": "#F4F9FF",
+      "Ceramic White": "#F4F9FF",
+      "Cherry Red": "#F37672",
+      "Coffee": "#E7A662",
+      "Coffee Brown": "#9A5630",
+      "Coffee-Brown(Coffee)": "#9A5630",
+      "Cyan": "#65FDFD",
+      "Earth Green": "#3E4827",
+      "Gold": "#C9AB53",
+      "Grass Green": "#008476",
+      "Green": "#05AA3D",
+      "Grey": "#808080",
+      "Klein Blue": "#282099",
+      "Lavender Purple": "#A54DCF",
+      "Lemon Yellow": "#E4D47E",
+      "Light Gold": "#E3B145",
+      "Magenta": "#A80DD1",
+      "Magenta(Fuchsia)": "#DC58AC",
+      "Marble White Rock Stone": "#F5F5F4",
+      "Midnight": "#191970",
+      "Midnight Black": "#191970",
+      "Mint Green": "#46CCB4",
+      "Oak": "#C7955A",
+      "Oak(Wood)": "#C7955A",
+      "Olive Green": "#808000",
+      "Orange": "#FE7829",
+      "Pink": "#F4A0B1",
+      "Pink(Sakura Pink)": "#EEAFB8",
+      "Purple": "#A67DFF",
+      "Red": "#F61F1F",
+      "Roasted Chestnut": "#9D8C7C",
+      "Roasted Chestnut Black": "#242422",
+      "Silver": "#A1A4AB",
+      "Skin Beige": "#FEC8A4",
+      "Skin(Beige)": "#EAD8AB",
+      "Sky Blue": "#49C0DF",
+      "Sunny Orange": "#FF8A00",
+      "Transparent": "#A7A9AD",
+      "Transparent Blue": "#0066D9",
+      "Transparent Green": "#00CC00",
+      "Transparent Orange": "#FE6638",
+      "Transparent Purple": "#CE8BF0",
+      "Transparent Red": "#E20010",
+      "Transparent Yellow": "#EFCB2C",
+      "Transparent(Clear)": "#B9B8B2",
+      "Turquoise Cyan": "#36DBE7",
+      "Vivid Yellow": "#FFE500",
+      "White": "#FFFFFF",
+      "Wood Color": "#E6BA83",
+      "Yellow": "#FFC347"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PLA",
+    "line": "PLA Carbon Fiber",
+    "colors": {
+      "Black": "#000000"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PLA",
+    "line": "PLA CF",
+    "colors": {
+      "Black": "#000000"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PLA",
+    "line": "PLA Classic",
+    "colors": {
+      "Black": "#000000",
+      "Cherry Red": "#F4364C",
+      "Chocolate": "#7D4016",
+      "Grey": "#808080",
+      "Lemon Yellow": "#F0EC74",
+      "Mint Green": "#A8D5BA",
+      "Olive Green": "#BAB86C",
+      "Pri-Cyan": "#608AFF",
+      "Pri-Magenta": "#E364CD",
+      "Pri-White": "#EEEDF2",
+      "Pri-Yellow": "#F0EA02",
+      "Sakura Pink": "#F2D4D7",
+      "Sky Blue": "#00B5E2",
+      "Sunny Orange": "#FF8A00",
+      "White": "#FFFFFF"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PLA",
+    "line": "PLA Galaxy",
+    "colors": {
+      "Galaxy Green": "#31524B",
+      "Star Brown": "#735C5B",
+      "Stardust Purple": "#170542",
+      "Starlit Flow": "#3D566A"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PLA",
+    "line": "PLA Glow In The Dark",
+    "colors": {
+      "Blue": "#0092CB",
+      "Green": "#00BB31",
+      "Red": "#E4002B",
+      "Red Filament (Glow Orange)": "#E4002B",
+      "White Filament (Glow Blue)": "#0092CB",
+      "White Filament (Glow Green)": "#00BB31",
+      "White (White to Blue)": "#E8EBD6",
+      "White (White to Green)": "#E8EBD6",
+      "Yellow": "#F9E001",
+      "Yellow Filament (Glow Yellow)": "#F9E001"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PLA",
+    "line": "PLA Matte",
+    "colors": {
+      "Black": "#000000",
+      "Blue": "#005BD3",
+      "Bone White": "#E3E0D3",
+      "Bright Yellow": "#C4D62D",
+      "Clay": "#8B8372",
+      "Gray": "#6A6C6E",
+      "Green": "#08AA3D",
+      "Grey": "#808080",
+      "Klein Blue": "#1729AB",
+      "Light Blue": "#A1E1EA",
+      "Light Yellow": "#EBFF57",
+      "Ocean Blue": "#A6D4E8",
+      "Olive Green": "#BAB86C",
+      "Orange": "#FF8A2A",
+      "Pink": "#FFC0CB",
+      "Powder Blue": "#B8E5E5",
+      "Purple": "#A54DCF",
+      "Red": "#F61F1F",
+      "Sprout Green": "#DDF650",
+      "White": "#FFFFFF"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PLA",
+    "line": "PLA Matte Dual-Color",
+    "colors": {
+      "Black Blue": "#0D146E",
+      "Black Red": "#6A0611",
+      "Green Purple": "#578EB2",
+      "Orange Red": "#EB4C3F",
+      "Red Blue": "#7E1FA8",
+      "Red Yellow": "#E56428",
+      "Yellow Cyan": "#95CB70"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PLA",
+    "line": "PLA Pastel",
+    "colors": {
+      "Blue": "#B9D9EB",
+      "Lilac": "#CDC3D3",
+      "Lilac Pink": "#E8B3C3"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PLA",
+    "line": "PLA Rainbow",
+    "colors": {
+      "Rainbow01": "#9D563C",
+      "Rainbow02": "#8C6C9B",
+      "Rainbow03": "#A861AF",
+      "Rainbow04": "#A861AF"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PLA",
+    "line": "PLA Silk",
+    "colors": {
+      "Black": "#2F2F2F",
+      "Light Gold": "#E69E20",
+      "Silver": "#EAECF6"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PLA",
+    "line": "PLA Transparent Rainbow",
+    "colors": {
+      "01": "#ACA4A5",
+      "02": "#A8A1B9",
+      "03": "#B8A8C2",
+      "04": "#AAAAB0"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PLA",
+    "line": "PLA Twinkling",
+    "colors": {
+      "Black": "#000000",
+      "Blue": "#39B9DB",
+      "Twinkling Blue": "#87CBF2"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PLA",
+    "line": "PLA Wood",
+    "colors": {
+      "Cherry Wood": "#896662",
+      "Maple Wood": "#D1B597",
+      "Walnut": "#5A4741",
+      "Wood": "#B69B83"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PLA",
+    "line": "PLA-Meta",
+    "colors": {
+      "Apple Green": "#79D97C",
+      "Black": "#000000",
+      "Blue": "#005BD3",
+      "Bright Yellow": "#C4D600",
+      "Cherry Red": "#F4364C",
+      "Chocolate": "#7D4016",
+      "Clay": "#8B8372",
+      "Coffee": "#9B8058",
+      "Cream White": "#E6E2C7",
+      "Green": "#05AA3D",
+      "Grey": "#808080",
+      "Ice Blue": "#67D2DF",
+      "Lemon Yellow": "#F0EC74",
+      "Light Blue": "#A1E1EA",
+      "Mint Green": "#A8D5BA",
+      "Olive Green": "#BAB86C",
+      "Orange": "#FF8A00",
+      "Pink": "#FFC0CB",
+      "Powder Blue": "#BAE6E6",
+      "Purple": "#A54DCF",
+      "Red": "#F61F1F",
+      "Sakura Pink": "#F2D4D7",
+      "Sky Blue": "#00B5E2",
+      "Sunny Orange": "#FF8A00",
+      "Taro Purple": "#A54DCF",
+      "White": "#FFFFFF",
+      "Yellow": "#E2BD65"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PLA",
+    "line": "PLA+",
+    "colors": {
+      "Beige": "#EAD8AB",
+      "Beige(Skin)": "#EAD8AB",
+      "Black": "#090909",
+      "Blue": "#0066D9",
+      "Bluegrey": "#6299DF",
+      "Blue(Klein Blue)": "#282099",
+      "Bone White": "#FFFFFF",
+      "Ceramic": "#F4F9FF",
+      "Ceramic White": "#F4F9FF",
+      "Cherry Red": "#FE5953",
+      "Chocolate": "#6C4336",
+      "Coffee": "#E7A662",
+      "Coffee Brown": "#9A5630",
+      "Cyan": "#65FDFD",
+      "Gold": "#D39E11",
+      "Gold(Light Gold)": "#D39E11",
+      "GrassGreen": "#00A594",
+      "Green": "#05AA3D",
+      "Grey": "#4F5656",
+      "Klein Blue": "#282099",
+      "Lavender Purple": "#A80DD1",
+      "Lemon Yellow": "#D8C55C",
+      "Light Gold": "#E3B145",
+      "Magenta": "#A80DD1",
+      "Magenta(Fuchsia)": "#A80DD1",
+      "Midnight": "#191970",
+      "Midnight Black": "#191970",
+      "Mint Green": "#22BCA1",
+      "Oak": "#C7955A",
+      "Oak(Wood)": "#C7955A",
+      "Olive Green": "#808000",
+      "Orange": "#E66501",
+      "Pink": "#F297DA",
+      "Pure Yellow": "#FBE200",
+      "Purple": "#A67DFF",
+      "Purple(Lavender Purple)": "#A80DD1",
+      "Red": "#9F0D0F",
+      "Roasted Chestnut": "#3E2B2E",
+      "Roasted Chesnut Black": "#9D8C7C",
+      "Sakura Pink": "#F7A3B0",
+      "Silver": "#A4A7AC",
+      "Sky Blue": "#2BB7E1",
+      "Sunny Orange": "#FF8A00",
+      "Transparent": "#C9C7C3",
+      "Transparent Blue": "#2664E1",
+      "Transparent Green": "#4BDD4C",
+      "Transparent Orange": "#FC9978",
+      "Transparent Purple": "#D591F9",
+      "Transparent Red": "#FD6B67",
+      "Transparent Yellow": "#ECC82A",
+      "Transparent(Clear)": "#C9C7C3",
+      "Vivid Yellow": "#FFE500",
+      "White": "#EFEFEF",
+      "Wood": "#CAAC78",
+      "Yellow": "#FFC347"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PLA",
+    "line": "PLA+ 2.0",
+    "colors": {
+      "Beige": "#F0E0D6",
+      "Black": "#000000",
+      "Klein Blue": "#1729AB",
+      "Bone White": "#EEE7D4",
+      "Ceramic White": "#F4F9FF",
+      "Coffee Brown": "#362111",
+      "Cyan": "#00A3E0",
+      "Green": "#1DAA27",
+      "Grey": "#75787B",
+      "Lavender Purple": "#685BC7",
+      "Magenta": "#C52E79",
+      "Midnight": "#28334A",
+      "Oak (Wood)": "#C2B29A",
+      "Olive Green": "#5A6D3D",
+      "Red": "#BC2726",
+      "Roasted Chestnut Black": "#1D0E07",
+      "White": "#FFFFFF",
+      "Sunny Orange": "#ED7334",
+      "Vivid Yellow": "#EAC642",
+      "Lemon Yellow": "#FFF13F"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PLA",
+    "line": "Real Wood Fiber PLA",
+    "colors": {
+      "Cherry": "#BF8C81",
+      "Maple": "#ECCEA7",
+      "Walnut": "#5B4C49"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PLA",
+    "line": "Silk 2.0",
+    "colors": {
+      "Gold": "#F1BE48",
+      "Light Gilded Gold": "#AC906A",
+      "Streamer Blue": "#A7C6ED"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PLA",
+    "line": "Silk PLA+",
+    "colors": {
+      "Black": "#000000",
+      "Blue": "#005BD3",
+      "Brass": "#ED9B33",
+      "Bronze": "#6DB576",
+      "Candy Dandy": "#D25B73",
+      "Green": "#05AA3D",
+      "Grey": "#808080",
+      "Light Gold": "#F0B323",
+      "Pink": "#FFC0CB",
+      "Purple": "#A54DCF",
+      "Red": "#F61F1F",
+      "Red Copper": "#C26E60",
+      "Silver": "#D3D3D3",
+      "Solid Orange": "#FFAD00",
+      "White": "#FFFFFF",
+      "Yellow": "#F8E600"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PLA",
+    "line": "Silk PLA+ Dual-Color",
+    "colors": {
+      "Black Blue": "#16085B",
+      "Black Gold": "#6B6D34",
+      "Black Green": "#184635",
+      "Black Purple": "#390A57",
+      "Black White": "#7F7F7F",
+      "Blue Green": "#56C2C3",
+      "Green Purple": "#725F7C",
+      "Pink Gold": "#FEA781",
+      "Red Blue": "#6A2E8A",
+      "Red Gold": "#F97E49"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PLA",
+    "line": "Silk PLA+ Four-Color",
+    "colors": {
+      "Black Gray Red Yellow": "#906345",
+      "Blue Purple Orange Yellow": "#9A7161",
+      "Blue Purple Red Gold": "#9B4A4F",
+      "Red Yellow Green Black": "#8A7955"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PLA",
+    "line": "Silk PLA+ Rainbow",
+    "colors": {
+      "01": "#E5CFC9",
+      "02": "#D4C2D8",
+      "03": "#E9DFEF",
+      "04": "#E6DFE0",
+      "05": "#F2E8E1",
+      "06": "#CFD5D3"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PLA",
+    "line": "Silk PLA+ Tri-Color",
+    "colors": {
+      "Black Gold Purple": "#8E6676",
+      "Blue Green Purple": "#5B5E60",
+      "Orange Blue Green": "#667371",
+      "Red Yellow Blue": "#8E6676",
+      "Red Yellow Green": "#C0AC7C"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PLA",
+    "line": "Transparent Clear PLA",
+    "colors": {
+      "Blue": "#2F6EF0",
+      "Green": "#43A844",
+      "Red": "#B21E1F"
+    }
+  },
+  {
+    "brand": "SUNLU",
+    "material": "PLA",
+    "line": "Upgrade PLA",
+    "colors": {
+      "Black": "#000000",
+      "Blue": "#0E21AE",
+      "Coffee": "#A47C48",
+      "Gold": "#E3B145",
+      "Green": "#00CC00",
+      "Grey": "#8C9099",
+      "Olive Green": "#6C8C59",
+      "Orange": "#FF8400",
+      "Pink": "#F4A0B1",
+      "Pure Yellow": "#FBE200",
+      "Purple": "#7142A3",
+      "Red": "#ED1536",
+      "Silver": "#ABACB0",
+      "White": "#FFFFFF",
+      "Yellow": "#FFFB00"
+    }
+  },
+  {
+    "brand": "Voolt3D",
+    "material": "PETG",
+    "line": "PETG",
+    "isApproximate": true,
+    "colors": {
+      "Preto": "#1C1B1B",
+      "Branco Dental": "#E4E8F6",
+      "Natural Translúcido": "#B0AFB2",
+      "Vermelho": "#F60405",
+      "Cinza Claro": "#7D8CA2",
+      "Cinza Grafite": "#3E3F43",
+      "Verde": "#02C386",
+      "Laranja": "#FD6F02",
+      "Marrom": "#71321A",
+      "Azul": "#046FF8",
+      "Amarelo": "#FDD503",
+      "Verde Neon Translúcido": "#96EC11",
+      "Bege Caucasiano": "#DDAC8B",
+      "Marrom Cappuccino": "#B2734F",
+      "Vermelho Translúcido": "#D80A09",
+      "Rosa Cereja Neon Translúcido": "#FB3068",
+      "Roxo Translúcido": "#3A08A4",
+      "Verde Limão Translúcido": "#FCFB04",
+      "Preto Blackout": "#2F2B2D",
+      "Grafeno": "#201C1C",
+      "Azul Marinho Translúcido": "#0633CD",
+      "Laranja Neon Translúcido": "#FD6001",
+      "Amarelo Ouro Translúcido": "#F39E02",
+      "Laranja Translúcido": "#E74602",
+      "Fibra de Carbono": "#111011",
+      "Branco Blackout": "#E4EAFB",
+      "Azul Netuno Cosmos": "#171682",
+      "Verde Urano Cosmos": "#078E2E",
+      "Natural Cosmos": "#94948F",
+      "Vermelho Marte Cosmos": "#C3290E",
+      "Verde Oliva": "#546638"
+    }
+  },
+  {
+    "brand": "Voolt3D",
+    "material": "PLA",
+    "line": "PLA",
+    "isApproximate": true,
+    "colors": {
+      "Preto Velvet": "#3B3839",
+      "Branco Velvet": "#D9DDE1",
+      "Bege Caucasiano Velvet": "#CEB1A3",
+      "Dourado V-Silk": "#CEA31C",
+      "Vermelho Velvet": "#DB1944",
+      "Marrom Velvet": "#583A32",
+      "Rosa Bebê Velvet": "#F5B6BA",
+      "Branco Dental": "#DBE3E9",
+      "Verde Oliva Velvet": "#8BA070",
+      "Azul Velvet": "#0687F1",
+      "Preto": "#383333",
+      "Vermelho": "#EE0415",
+      "Fibra de Carbono": "#121012",
+      "Champagne V-Silk": "#BFA694",
+      "Azul Bebê V-Silk": "#85A7C2",
+      "Marrom Cappuccino Velvet": "#B48C76",
+      "Cinza Claro Velvet": "#9BA3AC",
+      "Amarelo Velvet": "#E2AF07",
+      "Branco Off White Velvet": "#E8E5E3",
+      "Laranja": "#EB590B",
+      "Bege Caucasiano": "#C6A38C",
+      "Verde Velvet": "#0CC68E",
+      "Rosa": "#F99DDB",
+      "Amarelo": "#FEDC03",
+      "Verde": "#1AA664",
+      "Marrom": "#452E28",
+      "Lilás Macaron Velvet": "#CCB3E0",
+      "Rosa V-Silk": "#F01190",
+      "Lilás V-Silk": "#553ECC",
+      "Bronze V-Silk": "#702B29",
+      "Rosa Ametista V-Silk": "#742761",
+      "Amarelo V-Silk": "#FDDD44",
+      "Roxo": "#C009DB",
+      "Azul": "#078DDD",
+      "Cinza Grafite Velvet": "#5C5954",
+      "Branco Pérola V-Silk": "#DADADA",
+      "Cinza Claro": "#A0ABB7",
+      "Inox V-Silk": "#424550",
+      "Verde V-Silk": "#058142",
+      "Dourado Ultra V-Silk": "#E19F17",
+      "Azul Macaron Velvet": "#A1D8E7",
+      "Verde Neon V-Silk": "#9AE829",
+      "Alumínio V-Silk": "#9598A4",
+      "Azul Safira V-Silk": "#112C99",
+      "Azul Cyan": "#32AFD4",
+      "Marrom Cappuccino": "#D19B7C",
+      "Rosa Choque V-Silk": "#D7043E",
+      "Cinza Grafite": "#666666",
+      "Rosa Púrpura": "#DF0789",
+      "Amarelo Macaron Velvet": "#F5DA8B",
+      "Marrom Caramelo": "#BA7438",
+      "Vermelho V-Silk": "#CF182A",
+      "Verde Macaron Velvet": "#BAE3CE",
+      "Vermelho Marsala": "#9D2A4A",
+      "Fóssil Velvet": "#E8D1AE",
+      "Verde Tiffany": "#04CFC0",
+      "Cobre V-Silk": "#C66919",
+      "Laranja Macaron Velvet": "#F99C7F",
+      "Rosa Bebê": "#F1B1B6",
+      "Azul Titanium V-Silk": "#2F4C74",
+      "Azul Sky V-Silk": "#1171C9",
+      "Azul Metalizado V-Silk": "#1D7399",
+      "Laranja V-Silk": "#FD6A03",
+      "Preto V-Silk": "#262424",
+      "Rosa Salmão Neon V-Silk": "#FD785D",
+      "Pinus Wood": "#C0A38D",
+      "Tabaco Wood": "#905E44",
+      "Roxo Velvet": "#9F43CB",
+      "Laranja Velvet": "#F58304",
+      "Verde Bebê V-Silk": "#8EBCA5",
+      "Vermelho Marsala Velvet": "#9A2C46",
+      "Lilás Bebê V-Silk": "#C1A6F6"
+    }
+  }
+]

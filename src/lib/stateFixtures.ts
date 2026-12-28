@@ -36,5 +36,23 @@ export function createSampleState(): AppState {
         printed: false,
       },
     ],
+    filamentTypes: [
+      { id: 'type-pla', name: 'PLA' },
+      { id: 'type-petg', name: 'PETG' },
+    ],
+    filamentBrands: [
+      { id: 'brand-voolt3d', name: 'Voolt3D' },
+      { id: 'brand-elegoo', name: 'ELEGOO' },
+    ],
+    filaments: [
+      {
+        id: 'filament-1',
+        typeId: 'type-pla',
+        brandId: 'brand-voolt3d',
+        colorName: 'Azul Velvet',
+        colorHex: '#0687F1',
+        spools: 2,
+      },
+    ],
   };
 }

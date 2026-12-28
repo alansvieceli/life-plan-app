@@ -10,6 +10,16 @@ describe('createDefaultState', () => {
     expect(state.shoppingItems).toEqual([]);
     expect(state.tasks).toEqual([]);
     expect(state.printItems).toEqual([]);
+    expect(state.filaments).toEqual([]);
+  });
+
+  it('starts with the filament types and brands the owner uses', () => {
+    const state = createDefaultState();
+    expect(state.filamentTypes.map((type) => type.name)).toEqual(['PLA', 'PETG']);
+    expect(state.filamentBrands.map((brand) => brand.name)).toEqual([
+      'Voolt3D',
+      'ELEGOO',
+    ]);
   });
 });
 
@@ -95,6 +105,23 @@ describe('validateAppState', () => {
       'print item printed not boolean',
       (s) => ({ ...s, printItems: [{ ...s.printItems[0], printed: 1 }] }),
     ],
+    ['filaments not an array', (s) => ({ ...s, filaments: {} })],
+    [
+      'filament type with blank name',
+      (s) => ({ ...s, filamentTypes: [{ id: 'type-pla', name: ' ' }] }),
+    ],
+    [
+      'filament with a bad color',
+      (s) => ({ ...s, filaments: [{ ...s.filaments[0], colorHex: 'blue' }] }),
+    ],
+    [
+      'filament with a fraction of a spool',
+      (s) => ({ ...s, filaments: [{ ...s.filaments[0], spools: 0.5 }] }),
+    ],
+    [
+      'filament with negative spools',
+      (s) => ({ ...s, filaments: [{ ...s.filaments[0], spools: -1 }] }),
+    ],
   ];
 
   it.each(invalidShapes)('rejects %s', (_name, mutate) => {
@@ -110,6 +137,41 @@ describe('validateAppState', () => {
     expect(check.ok && check.state.tasks).toEqual([]);
     expect(check.ok && check.state.printItems).toEqual([]);
   });
+
+  it('seeds types and brands in a state written before filaments existed', () => {
+    const {
+      filamentTypes: _types,
+      filamentBrands: _brands,
+      filaments: _filaments,
+      ...old
+    } = createSampleState();
+    const check = validateAppState(old);
+    const defaults = createDefaultState();
+    expect(check.ok && check.state.filamentTypes).toEqual(defaults.filamentTypes);
+    expect(check.ok && check.state.filamentBrands).toEqual(defaults.filamentBrands);
+    expect(check.ok && check.state.filaments).toEqual([]);
+  });
+
+  it('does not bring back types and brands the user deleted', () => {
+    const emptied = {
+      ...createSampleState(),
+      filamentTypes: [],
+      filamentBrands: [],
+      filaments: [],
+    };
+    const check = validateAppState(emptied);
+    expect(check.ok && check.state.filamentTypes).toEqual([]);
+    expect(check.ok && check.state.filamentBrands).toEqual([]);
+  });
+
+  it.each(['typeId', 'brandId'] as const)(
+    'rejects a filament that points to a missing %s',
+    (key) => {
+      const sample = createSampleState();
+      sample.filaments[0][key] = 'nope';
+      expect(validateAppState(sample)).toEqual({ ok: false, reason: 'references' });
+    },
+  );
 
   it('trims task titles and print item urls', () => {
     const sample = createSampleState();

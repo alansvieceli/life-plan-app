@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppHeader } from './components/common/AppHeader';
 import { TabBar, type TabItem } from './components/common/TabBar';
 import { MaintenanceScreen } from './components/maintenance/MaintenanceScreen';
-import { PrintScreen } from './components/print/PrintScreen';
+import { PrintTab } from './components/print/PrintTab';
 import { ShoppingScreen } from './components/shopping/ShoppingScreen';
 import { WeekScreen } from './components/week/WeekScreen';
 import { useAppState } from './hooks/useAppState';
@@ -104,7 +104,7 @@ export function LifePlanApp() {
       <View style={styles.content}>
         {activeTab === 'week' ? <WeekScreen store={store} /> : null}
         {activeTab === 'shopping' ? <ShoppingScreen store={store} /> : null}
-        {activeTab === 'print' ? <PrintScreen store={store} /> : null}
+        {activeTab === 'print' ? <PrintTab store={store} /> : null}
         {activeTab === 'maintenance' ? (
           <MaintenanceScreen
             reminders={reminders}

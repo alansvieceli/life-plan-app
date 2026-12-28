@@ -3,6 +3,15 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { type ActivityDraft, removeActivity, upsertActivity } from '../lib/activities';
 import { type AppState, createDefaultState, parseStoredState } from '../lib/appState';
 import {
+  changeSpools,
+  deleteFilament,
+  deleteOption,
+  type FilamentDraft,
+  type OptionList,
+  saveFilament,
+  saveOption,
+} from '../lib/filaments';
+import {
   addHouse,
   type DeleteBlock,
   deleteBlockReason,
@@ -122,6 +131,15 @@ export function useAppState() {
       update(movePrintItem(state, id, toIndex)),
     deletePrintItem: (id: string) => update(deletePrintItem(state, id)),
     clearPrintedItems: () => update(clearPrinted(state)),
+    saveFilament: (id: string | null, draft: FilamentDraft) =>
+      update(saveFilament(latest.current, id, createId('filament'), draft)),
+    changeFilamentSpools: (id: string, delta: number) =>
+      update(changeSpools(latest.current, id, delta)),
+    deleteFilament: (id: string) => update(deleteFilament(latest.current, id)),
+    saveFilamentOption: (list: OptionList, id: string | null, name: string) =>
+      update(saveOption(latest.current, list, id, createId('option'), name)),
+    deleteFilamentOption: (list: OptionList, id: string) =>
+      update(deleteOption(latest.current, list, id)),
     countExpiredOneOffs: (keepDays: number) =>
       countExpired(state, keepDays, new Date()),
     replaceState: update,
