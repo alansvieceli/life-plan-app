@@ -7,7 +7,9 @@ Let the user keep a list of the 3D printing filaments they own: type, brand, col
 ## Behavior
 
 - The `3D` tab has two views, `Modelos` (the print list of spec 004, unchanged) and `Filamentos`.
-- `Filamentos` groups the filaments by type, with the total of spools per group. Each row shows a rounded square with the color, the color name, the brand and the spools with `−` and `+`. At zero the row stays, dimmed, until the user deletes the filament.
+- `Filamentos` groups the filaments by type, with the total of spools per group. Each row shows a rounded square with the color, the color name, the brand with the product line (`SUNLU · Silk Rainbow`, cut to one text line) and the spools with `−` and `+`. At zero the row stays, dimmed, until the user deletes the filament.
+- The list keeps the order the user chose (added on 2026-12-28): the handle drags a filament within its type and the drop saves. A new filament goes to the top of its type; so does one whose type is changed. Any other edit keeps the place. Data from before this order opens in the alphabetical order it was shown in.
+- The product line (`Linha`: Silk, PLA+, Velvet) is optional free text (added on 2026-12-28). Choosing a color from the catalog fills it when the catalog has one, without the material the group already shows; for Voolt3D it comes from the end of the color name. A typed line is not erased by a color that has none.
 - The floating `+` adds and tapping a row edits, both in the same window (`ModalShell`), which stays above the keyboard. Deleting is inside the edit window, with a confirmation.
 - Type and brand are select fields: the options open in the same window and choosing one returns to the form with everything already typed.
 - Typing the color name searches the bundled catalog for the chosen brand and type. English names are also found by the Portuguese word. The palette or a `#RRGGBB` code sets the color when the catalog does not have it.
@@ -25,11 +27,12 @@ type Filament = {
   colorName: string;
   colorHex: string; // #RRGGBB
   extraHexes?: string[]; // 2nd to 4th colors of a multicolor spool
+  line?: string; // product line
   spools: number; // integer, 0..999
 };
 ```
 
-`AppState` gains `filamentTypes`, `filamentBrands` and `filaments`. They are optional when reading: data and backups from before this spec load with the default types (PLA, PETG) and brands (Voolt3D, ELEGOO). An empty list stays empty. A filament that points to a missing type or brand is rejected. The backup `formatVersion` stays 1.
+`AppState` gains `filamentTypes`, `filamentBrands` and `filaments`. They are optional when reading: data and backups from before this spec load with the default types (PLA, PETG) and brands (Voolt3D, ELEGOO). An empty list stays empty. A filament that points to a missing type or brand is rejected. `filamentOrder: 'manual'` marks data whose filaments are already in the user's order; without it the list is sorted once when read. The backup `formatVersion` stays 1.
 
 ## Color catalog
 
@@ -47,4 +50,4 @@ type Filament = {
 
 ## Non-goals
 
-Grams left, price, photos, barcode, more than four colors, manual ordering, link between a model and a filament.
+Grams left, price, photos, barcode, more than four colors, link between a model and a filament.

@@ -1,3 +1,4 @@
+import type { AppState } from './appState';
 import {
   changeSpools,
   deleteFilament,
@@ -6,6 +7,7 @@ import {
   filamentHexes,
   groupFilaments,
   isOptionInUse,
+  moveFilament,
   normalizeHex,
   optionNameError,
   saveFilament,
@@ -22,6 +24,16 @@ const draft = (changes: Partial<FilamentDraft> = {}): FilamentDraft => ({
   spools: 1,
   ...changes,
 });
+
+const petgIds = (state: AppState) =>
+  state.filaments.filter((f) => f.typeId === 'type-petg').map((f) => f.id);
+
+// The PLA sample plus three PETG, added in the order a, b, c.
+const petgState = () =>
+  ['a', 'b', 'c'].reduce(
+    (state, id) => saveFilament(state, null, id, draft()),
+    createSampleState(),
+  );
 
 describe('normalizeHex', () => {
   it.each([
@@ -109,15 +121,31 @@ describe('saveFilament', () => {
       'f2',
       draft({ colorName: ' Black ', colorHex: '#00aa00' }),
     );
-    expect(next.filaments[1]).toEqual({
+    expect(next.filaments[0]).toEqual({
       id: 'f2',
       ...draft({ colorHex: '#00AA00' }),
     });
   });
 
   it('updates in place', () => {
-    const next = saveFilament(createSampleState(), 'filament-1', 'x', draft());
-    expect(next.filaments).toEqual([{ id: 'filament-1', ...draft() }]);
+    const next = saveFilament(petgState(), 'b', 'x', draft({ colorName: 'White' }));
+    expect(petgIds(next)).toEqual(['c', 'b', 'a']);
+    expect(next.filaments[1].colorName).toBe('White');
+  });
+
+  it('puts a new filament, or one that changed type, at the top of its group', () => {
+    const state = petgState();
+    expect(petgIds(state)).toEqual(['c', 'b', 'a']);
+    const next = saveFilament(state, 'filament-1', 'x', draft());
+    expect(petgIds(next)).toEqual(['filament-1', 'c', 'b', 'a']);
+    expect(next.filaments).toHaveLength(4);
+  });
+
+  it('stores the line trimmed, and nothing when it is blank', () => {
+    const add = (line: string) =>
+      saveFilament(createSampleState(), null, 'f2', draft({ line })).filaments[0];
+    expect(add(' Silk ').line).toBe('Silk');
+    expect('line' in add('  ')).toBe(false);
   });
 
   const invalid: Partial<FilamentDraft>[] = [
@@ -141,7 +169,7 @@ describe('saveFilament', () => {
       'f2',
       draft({ extraHexes: ['c0c0c0', '#00aa00', '#0000FF'] }),
     );
-    expect(filamentHexes(next.filaments[1])).toEqual([
+    expect(filamentHexes(next.filaments[0])).toEqual([
       '#000000',
       '#C0C0C0',
       '#00AA00',
@@ -156,8 +184,8 @@ describe('saveFilament', () => {
       'f2',
       draft({ extraHexes: [] }),
     );
-    expect(next.filaments[1]).toEqual({ id: 'f2', ...draft() });
-    expect('extraHexes' in next.filaments[1]).toBe(false);
+    expect(next.filaments[0]).toEqual({ id: 'f2', ...draft() });
+    expect('extraHexes' in next.filaments[0]).toBe(false);
   });
 
   it.each([[['#12']], [['#111111', '#222222', '#333333', '#444444']]])(
@@ -195,8 +223,28 @@ describe('changeSpools', () => {
   });
 });
 
+describe('moveFilament', () => {
+  it('moves among the filaments of the same type only', () => {
+    let state = petgState();
+    state = saveFilament(state, null, 'pla', draft({ typeId: 'type-pla' }));
+    const next = moveFilament(state, 'c', 2);
+    expect(petgIds(next)).toEqual(['b', 'a', 'c']);
+    expect(groupFilaments(next)[1].data.map((row) => row.filament.id)).toEqual([
+      'pla',
+      'filament-1',
+    ]);
+  });
+
+  it('returns the same state when nothing moves', () => {
+    const state = petgState();
+    expect(moveFilament(state, 'c', 0)).toBe(state);
+    expect(moveFilament(state, 'c', -1)).toBe(state);
+    expect(moveFilament(state, 'nope', 1)).toBe(state);
+  });
+});
+
 describe('groupFilaments', () => {
-  it('groups by type with totals, sorted by color and then brand', () => {
+  it('groups by type with totals, in the stored order', () => {
     let state = createSampleState();
     state = saveFilament(state, null, 'f2', draft({ colorName: 'Preto', spools: 0 }));
     state = saveFilament(state, null, 'f3', draft({ colorName: 'Black', spools: 4 }));
@@ -210,8 +258,8 @@ describe('groupFilaments', () => {
       ['PLA', 2],
     ]);
     expect(groups[0].data.map((row) => [row.filament.id, row.brandName])).toEqual([
-      ['f3', 'ELEGOO'],
       ['f4', 'Voolt3D'],
+      ['f3', 'ELEGOO'],
       ['f2', 'ELEGOO'],
     ]);
   });

@@ -12,3 +12,17 @@ export function moveById<T extends { id: string }>(
   moved.splice(to, 0, item);
   return moved;
 }
+
+// Moves an item among the ones of its group; the others keep their places.
+export function moveInGroup<T extends { id: string }>(
+  items: T[],
+  isInGroup: (item: T) => boolean,
+  id: string,
+  toIndex: number,
+): T[] {
+  const group = items.filter(isInGroup);
+  const moved = moveById(group, id, toIndex);
+  if (moved === group) return items;
+  let next = 0;
+  return items.map((item) => (isInGroup(item) ? moved[next++] : item));
+}

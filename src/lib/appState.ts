@@ -1,4 +1,9 @@
-import { isValidSpools, normalizeExtraHexes, normalizeHex } from './filaments';
+import {
+  isValidSpools,
+  normalizeExtraHexes,
+  normalizeHex,
+  sortFilamentsByColor,
+} from './filaments';
 import { isValidPriceCents } from './money';
 import { isValidUrl } from './printItems';
 
@@ -42,6 +47,7 @@ export type Filament = {
   colorName: string;
   colorHex: string; // #RRGGBB
   extraHexes?: string[]; // the 2nd to 4th colors of a multicolor spool
+  line?: string; // the product line, such as Silk or PLA+
   spools: number;
 };
 
@@ -54,7 +60,9 @@ export type AppState = {
   printItems: PrintItem[];
   filamentTypes: NamedOption[];
   filamentBrands: NamedOption[];
-  filaments: Filament[];
+  filaments: Filament[]; // in the order the user chose
+  // Missing in data from when the list was always alphabetical.
+  filamentOrder: 'manual';
 };
 
 export type StateCheck =
@@ -84,6 +92,7 @@ export function createDefaultState(): AppState {
       { id: 'filament-brand-default-2', name: 'ELEGOO' },
     ],
     filaments: [],
+    filamentOrder: 'manual',
   };
 }
 
@@ -246,6 +255,7 @@ function parseFilament(value: unknown): Filament | null {
     !isText(value.brandId) ||
     !isText(value.colorName) ||
     typeof value.colorHex !== 'string' ||
+    (value.line !== undefined && typeof value.line !== 'string') ||
     !isValidSpools(value.spools)
   ) {
     return null;
@@ -253,6 +263,7 @@ function parseFilament(value: unknown): Filament | null {
   const colorHex = normalizeHex(value.colorHex);
   const extraHexes = normalizeExtraHexes(value.extraHexes);
   if (colorHex === null || extraHexes === null) return null;
+  const line = value.line?.trim();
   return {
     id: value.id,
     typeId: value.typeId,
@@ -260,6 +271,7 @@ function parseFilament(value: unknown): Filament | null {
     colorName: value.colorName.trim(),
     colorHex,
     ...(extraHexes.length > 0 ? { extraHexes } : null),
+    ...(line ? { line } : null),
     spools: value.spools,
   };
 }
@@ -329,7 +341,11 @@ export function validateAppState(value: unknown): StateCheck {
       printItems,
       filamentTypes,
       filamentBrands,
-      filaments,
+      filaments:
+        value.filamentOrder === 'manual'
+          ? filaments
+          : sortFilamentsByColor(filaments, filamentBrands),
+      filamentOrder: 'manual',
     },
   };
 }

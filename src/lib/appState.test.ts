@@ -130,6 +130,10 @@ describe('validateAppState', () => {
       }),
     ],
     [
+      'filament with a line that is not text',
+      (s) => ({ ...s, filaments: [{ ...s.filaments[0], line: 1 }] }),
+    ],
+    [
       'filament with a fraction of a spool',
       (s) => ({ ...s, filaments: [{ ...s.filaments[0], spools: 0.5 }] }),
     ],
@@ -171,6 +175,40 @@ describe('validateAppState', () => {
     const sample = createSampleState();
     sample.filaments[0].extraHexes = ['#BFC3C8'];
     expect(validateAppState(sample)).toEqual({ ok: true, state: sample });
+  });
+
+  it('keeps the product line of a filament', () => {
+    const sample = createSampleState();
+    sample.filaments[0].line = 'V-Silk';
+    expect(validateAppState(sample)).toEqual({ ok: true, state: sample });
+  });
+
+  it('starts older data in the alphabetical order it was shown in', () => {
+    const { filamentOrder: _order, ...old } = createSampleState();
+    const [blue] = old.filaments;
+    const named = (id: string, colorName: string, brandId = blue.brandId) => ({
+      ...blue,
+      id,
+      colorName,
+      brandId,
+    });
+    const filaments = [
+      named('1', 'Verde'),
+      named('2', 'Âmbar'),
+      named('3', 'azul'),
+      named('4', 'Azul', 'brand-elegoo'),
+    ];
+    const ids = (value: unknown) => {
+      const check = validateAppState(value);
+      return check.ok && check.state.filaments.map((f) => f.id);
+    };
+    expect(ids({ ...old, filaments })).toEqual(['2', '4', '3', '1']);
+    expect(ids({ ...old, filaments, filamentOrder: 'manual' })).toEqual([
+      '1',
+      '2',
+      '3',
+      '4',
+    ]);
   });
 
   it('does not bring back types and brands the user deleted', () => {
