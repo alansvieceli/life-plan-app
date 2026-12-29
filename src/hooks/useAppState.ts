@@ -59,8 +59,8 @@ export function useAppState() {
   const [loadFailed, setLoadFailed] = useState(false);
   // A failed read must never be followed by a save that overwrites the stored data.
   const canSave = useRef(true);
-  // Time-based actions (start-up cleanup, rollover) can fire in the same commit or from
-  // a listener registered earlier; they must see the latest state, not a stale render.
+  // Every action starts from this, never from the rendered state: two actions can fire
+  // before the next render, and the second would undo the first.
   const latest = useRef(state);
 
   useEffect(() => {
@@ -95,22 +95,25 @@ export function useAppState() {
     isLoaded,
     loadFailed,
     saveError,
-    addHouse: (name: string) => update(addHouse(state, createId('house'), name)),
-    renameHouse: (id: string, name: string) => update(renameHouse(state, id, name)),
-    moveHouse: (id: string, toIndex: number) => update(moveHouse(state, id, toIndex)),
-    deleteHouse: (id: string) => update(deleteHouse(state, id)),
+    addHouse: (name: string) =>
+      update(addHouse(latest.current, createId('house'), name)),
+    renameHouse: (id: string, name: string) =>
+      update(renameHouse(latest.current, id, name)),
+    moveHouse: (id: string, toIndex: number) =>
+      update(moveHouse(latest.current, id, toIndex)),
+    deleteHouse: (id: string) => update(deleteHouse(latest.current, id)),
     getDeleteBlock: (id: string): DeleteBlock | null => deleteBlockReason(state, id),
     addShoppingItem: (name: string, houseId: string, priceCents: number | null) =>
-      update(addItem(state, createId('item'), name, houseId, priceCents)),
+      update(addItem(latest.current, createId('item'), name, houseId, priceCents)),
     updateShoppingItem: (id: string, changes: ItemChanges) =>
-      update(updateItem(state, id, changes)),
-    toggleShoppingItem: (id: string) => update(toggleBought(state, id)),
-    deleteShoppingItem: (id: string) => update(deleteItem(state, id)),
-    clearBoughtItems: () => update(clearBought(state)),
+      update(updateItem(latest.current, id, changes)),
+    toggleShoppingItem: (id: string) => update(toggleBought(latest.current, id)),
+    deleteShoppingItem: (id: string) => update(deleteItem(latest.current, id)),
+    clearBoughtItems: () => update(clearBought(latest.current)),
     saveActivity: (id: string | null, draft: ActivityDraft) =>
-      update(upsertActivity(state, id ?? createId(draft.kind), draft)),
+      update(upsertActivity(latest.current, id ?? createId(draft.kind), draft)),
     deleteActivity: (kind: 'routine' | 'oneoff', id: string) =>
-      update(removeActivity(state, kind, id)),
+      update(removeActivity(latest.current, kind, id)),
     purgeOldOneOffs: (keepDays: number) => {
       const next = purgeOneOffs(latest.current, keepDays, new Date());
       if (next !== latest.current) update(next);
@@ -120,18 +123,18 @@ export function useAppState() {
       if (next !== latest.current) update(next);
     },
     addTask: (title: string, date: string) =>
-      update(addTask(state, createId('task'), title, date)),
+      update(addTask(latest.current, createId('task'), title, date)),
     updateTask: (id: string, title: string, date: string) =>
-      update(updateTask(state, id, title, date)),
-    toggleTask: (id: string) => update(toggleTask(state, id)),
-    deleteTask: (id: string) => update(deleteTask(state, id)),
+      update(updateTask(latest.current, id, title, date)),
+    toggleTask: (id: string) => update(toggleTask(latest.current, id)),
+    deleteTask: (id: string) => update(deleteTask(latest.current, id)),
     addPrintItem: (title: string, url: string) =>
-      update(addPrintItem(state, createId('print'), title, url)),
-    togglePrintItem: (id: string) => update(togglePrinted(state, id)),
+      update(addPrintItem(latest.current, createId('print'), title, url)),
+    togglePrintItem: (id: string) => update(togglePrinted(latest.current, id)),
     movePrintItem: (id: string, toIndex: number) =>
-      update(movePrintItem(state, id, toIndex)),
-    deletePrintItem: (id: string) => update(deletePrintItem(state, id)),
-    clearPrintedItems: () => update(clearPrinted(state)),
+      update(movePrintItem(latest.current, id, toIndex)),
+    deletePrintItem: (id: string) => update(deletePrintItem(latest.current, id)),
+    clearPrintedItems: () => update(clearPrinted(latest.current)),
     saveFilament: (id: string | null, draft: FilamentDraft) =>
       update(saveFilament(latest.current, id, createId('filament'), draft)),
     moveFilament: (id: string, toIndex: number) =>
